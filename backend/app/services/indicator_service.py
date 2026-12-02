@@ -2,7 +2,9 @@ import re
 
 from backend.app.schemas.indicators import DetectedIndicator
 from backend.app.services.negation_service import (
-    is_matched_action_negated,
+    find_action_token,
+    is_action_token_negated,
+    parse_text,
 )
 from backend.app.services.patterns.negation import NEGATION_PATTERNS
 from backend.app.services.patterns.secrecy import SECRECY_PATTERNS
@@ -94,17 +96,22 @@ def extract_threat_indicators(
 
     return detected_indicators
 
+
+
 def extract_sensitive_information_requests(
     message: str,
 ) -> list[DetectedIndicator]:
 
     detected_indicators = []
-
     clauses = split_into_clauses(message)
     resolved_clauses = resolve_sensitive_references(clauses)
 
     for clause in resolved_clauses:
+
+        doc = None
+
         for pattern in SENSITIVE_REQUEST_PATTERNS:
+
             matches = re.finditer(
                 pattern,
                 clause,
@@ -112,8 +119,22 @@ def extract_sensitive_information_requests(
             )
 
             for match in matches:
+
+                # Parse only when a match is found.
+                if doc is None:
+                    doc = parse_text(clause)
+
+                action_token = find_action_token(
+                    doc,
+                    match.start(),
+                    match.end(),
+                )
+
                 if (
-                    is_matched_action_negated(clause, match.start(), match.end()) 
+                    (
+                        action_token is not None
+                        and is_action_token_negated(action_token)
+                    )
                     or is_reported_content(clause, match.start())
                     or is_quoted_content(clause, match.start())
                     or is_educational_context(clause)
