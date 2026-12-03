@@ -8,3 +8,6 @@ streamlit
 requests
 python-dotenv
 spacy
+tldextract==5.4.0
+idna==3.20
+regex==2026.11.30
