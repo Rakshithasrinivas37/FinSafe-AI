@@ -33,7 +33,9 @@ jobs:
         pip install ruff pytest
 
     - name: Install spaCy English model
-      run: python -m spacy download en_core_web_sm
+      run: |
+        python -m spacy download en_core_web_sm
+        python -m spacy download en_core_web_lg
 
     - name: Run lint checks
       run: |
