@@ -7,6 +7,7 @@ from backend.app.services.privacy.custom_detectors import (
     detect_credential_spans,
     detect_duration_spans,
     detect_number_spans,
+    detect_url_reference_spans,
     detect_url_spans,
 )
 from backend.app.services.privacy.duration_normalizer import (
@@ -24,6 +25,17 @@ def get_replacement(
     message: str,
     span: DetectedSpan,
 ) -> str:
+
+    if span.category == "URL":
+        if not span.url_indices:
+            raise ValueError(
+                "URL span is missing occurrence indices"
+            )
+
+        return " ".join(
+            f"[URL_{index}]"
+            for index in span.url_indices
+        )
 
     if span.category == "DURATION":
         value = message[span.start:span.end]
@@ -75,6 +87,7 @@ def redact_message(message: str) -> str:
 
     spans = (
         detect_url_spans(message)
+        + detect_url_reference_spans(message)
         + detect_credential_spans(message)
         + detect_amount_spans(message)
         + detect_duration_spans(message)

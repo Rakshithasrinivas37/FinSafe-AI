@@ -8,6 +8,7 @@ class DetectedSpan:
     start: int
     end: int
     category: str
+    url_indices: tuple[int, ...] = ()
 
     def __post_init__(self) -> None:
         if self.start < 0:
@@ -23,4 +24,14 @@ class DetectedSpan:
         if not self.category.strip():
             raise ValueError(
                 "Category cannot be empty"
+            )
+
+        if any(index < 1 for index in self.url_indices):
+            raise ValueError(
+                "URL indices must be positive"
+            )
+
+        if self.url_indices and self.category != "URL":
+            raise ValueError(
+                "Only URL spans can contain URL indices"
             )

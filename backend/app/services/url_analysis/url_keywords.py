@@ -44,3 +44,10 @@ URL_KEYWORD_CATEGORIES = {
         "expires",
     }),
 }
+
+
+ALLOWED_URL_KEYWORDS = frozenset(
+    keyword
+    for keywords in URL_KEYWORD_CATEGORIES.values()
+    for keyword in keywords
+)
