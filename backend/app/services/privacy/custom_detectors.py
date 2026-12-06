@@ -4,6 +4,7 @@ from backend.app.services.privacy.patterns import (
     CREDENTIAL_PATTERN,
     DURATION_PATTERN,
     NUMBER_PATTERN,
+    URL_PLACEHOLDER_PATTERN,
 )
 from backend.app.services.url_analysis.url_extractor import (
     extract_url_spans,
@@ -80,13 +81,34 @@ def detect_number_spans(
 
 
 def detect_url_spans(message: str) -> list[DetectedSpan]:
-    """Detect complete URL spans for privacy protection."""
+    """Detect URL spans with their occurrence indices."""
 
     return [
         DetectedSpan(
             start=span.start,
             end=span.raw_end,
             category="URL",
+            url_indices=(index,),
         )
-        for span in extract_url_spans(message)
+        for index, span in enumerate(
+            extract_url_spans(message),
+            start=1,
+        )
+    ]
+
+
+def detect_url_reference_spans(
+    message: str,
+) -> list[DetectedSpan]:
+    """Detect user-supplied URL placeholder references."""
+
+    return [
+        DetectedSpan(
+            start=match.start(),
+            end=match.end(),
+            category="URL_REFERENCE",
+        )
+        for match in URL_PLACEHOLDER_PATTERN.finditer(
+            message
+        )
     ]

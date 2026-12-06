@@ -19,17 +19,27 @@ def merge_spans(
 ) -> DetectedSpan:
 
     if not spans_overlap(first, second):
-        raise ValueError("Cannot merge non-overlapping spans")
+        raise ValueError(
+            "Cannot merge non-overlapping spans"
+        )
 
     category = max(
         (first.category, second.category),
         key=lambda category: SPAN_PRIORITY[category],
     )
 
+    url_indices = tuple(
+        sorted(
+            set(first.url_indices)
+            | set(second.url_indices)
+        )
+    )
+
     return DetectedSpan(
         start=min(first.start, second.start),
         end=max(first.end, second.end),
         category=category,
+        url_indices=url_indices,
     )
 
 

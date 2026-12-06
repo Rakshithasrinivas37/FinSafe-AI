@@ -1,5 +1,7 @@
 import pytest
 
+from backend.app.schemas.redaction import DetectedSpan
+from backend.app.services.privacy import redaction_service
 from backend.app.services.privacy.redaction_service import (
     redact_message,
 )
@@ -88,55 +90,73 @@ def test_redact_message(message, expected):
 
 
 @pytest.mark.parametrize(
-    "message,expected",
+    "message, expected",
     [
         (
             "Visit https://example.com",
-            "Visit [URL]",
+            "Visit [URL_1]",
         ),
         (
             "Visit http://example.com",
-            "Visit [URL]",
+            "Visit [URL_1]",
         ),
         (
             "Visit www.example.com",
-            "Visit [URL]",
+            "Visit [URL_1]",
         ),
         (
             "Reset at https://example.com/?token=abcXYZ123",
-            "Reset at [URL]",
+            "Reset at [URL_1]",
         ),
         (
             "Visit https://user:password@example.com",
-            "Visit [URL]",
+            "Visit [URL_1]",
         ),
         (
             "Visit https://example.com/#sessionToken",
-            "Visit [URL]",
+            "Visit [URL_1]",
         ),
         (
             "Visit https://example.com.",
-            "Visit [URL]",
+            "Visit [URL_1]",
         ),
         (
             "Reset at https://example.com/?token=abcXYZ!",
-            "Reset at [URL]",
+            "Reset at [URL_1]",
         ),
         (
             "Visit https://example.com and https://example.org",
-            "Visit [URL] and [URL]",
+            "Visit [URL_1] and [URL_2]",
         ),
         (
             "Transfer $500 using https://example.com/pay",
-            "Transfer [AMOUNT] using [URL]",
+            "Transfer [AMOUNT] using [URL_1]",
         ),
         (
             "Visit https://[2001:db8::1]/reset?token=abc123",
-            "Visit [URL]",
+            "Visit [URL_1]",
         ),
         (
             "Visit https://example.com/?email=john@example.com",
-            "Visit [URL]",
+            "Visit [URL_1]",
+        ),
+        # Repeated URLs
+        (
+            "Visit https://example.com and https://example.com",
+            "Visit [URL_1] and [URL_2]",
+        ),
+        # URL parsing failure
+        (
+            "Visit https://example.com:99999",
+            "Visit [URL_1]",
+        ),
+        # Multiple URL occurrences
+        (
+            (
+                "Visit https://example.com or http://example.org "
+                "or www.example.net"
+            ),
+            "Visit [URL_1] or [URL_2] or [URL_3]",
         ),
     ],
 )
@@ -197,3 +217,72 @@ def test_redact_message_with_authentication_tokens(
     message, expected
 ):
     assert redact_message(message) == expected
+
+
+@pytest.mark.parametrize(
+    "message, expected",
+    [
+        (
+            "Visit [URL_1]",
+            "Visit [REDACTED_REFERENCE]",
+        ),
+        (
+            "Visit [URL_1] or https://example.com",
+            "Visit [REDACTED_REFERENCE] or [URL_1]",
+        ),
+        (
+            "Visit https://example.com or [URL_2]",
+            "Visit [URL_1] or [REDACTED_REFERENCE]",
+        ),
+        (
+            "Visit [URL] or [url_25]",
+            (
+                "Visit [REDACTED_REFERENCE] "
+                "or [REDACTED_REFERENCE]"
+            ),
+        ),
+    ],
+)
+def test_redact_url_placeholder_collisions(
+    message,
+    expected,
+):
+    assert redact_message(message) == expected
+
+
+def test_redact_url_with_overlapping_sensitive_information():
+    message = (
+        "Visit https://example.com/"
+        "?email=john@example.org&otp=123456"
+    )
+
+    assert redact_message(message) == "Visit [URL_1]"
+
+
+def test_redact_multiple_overlapping_urls(monkeypatch):
+    message = (
+        "Visit https://example.com "
+        "and https://example.org"
+    )
+
+    start = message.index("example.com")
+    end = message.index("example.org") + len("example")
+
+    def mock_detect_presidio_spans(message):
+        return [
+            DetectedSpan(
+                start=start,
+                end=end,
+                category="PERSON",
+            )
+        ]
+
+    monkeypatch.setattr(
+        redaction_service,
+        "detect_presidio_spans",
+        mock_detect_presidio_spans,
+    )
+
+    assert redact_message(message) == (
+        "Visit [URL_1] [URL_2]"
+    )

@@ -67,3 +67,8 @@ AMOUNT_PATTERN = re.compile(
     rf"|\b{AMOUNT_VALUE}\s*{CURRENCY_WORDS}\b",
     re.IGNORECASE,
 )
+
+URL_PLACEHOLDER_PATTERN = re.compile(
+    r"\[URL(?:_[0-9]+)?\]",
+    flags=re.IGNORECASE,
+)
