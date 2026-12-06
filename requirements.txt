@@ -11,3 +11,4 @@ spacy
 tldextract==5.4.0
 idna==3.20
 regex==2026.11.30
+presidio_analyzer==2.2.366
