@@ -1,4 +1,5 @@
 import re
+from dataclasses import dataclass
 
 URL_PATTERN = re.compile(
     r"\b(?:https?://|www\.)[^\s<>\"']+",
@@ -12,6 +13,14 @@ CLOSING_DELIMITERS = {
     "]": "[",
     "}": "{",
 }
+
+
+@dataclass(frozen=True)
+class URLSpan:
+    url: str
+    start: int
+    end: int
+    raw_end: int
 
 
 def trim_trailing_punctuation(url: str) -> str:
@@ -43,15 +52,35 @@ def trim_trailing_punctuation(url: str) -> str:
     return url
 
 
-def extract_urls(message: str) -> list[str]:
-    """Extract HTTP, HTTPS and www-prefixed URLs."""
+def extract_url_spans(message: str) -> list[URLSpan]:
+    """Extract URLs with their original character positions."""
 
-    urls = []
+    spans = []
 
     for match in URL_PATTERN.finditer(message):
         url = trim_trailing_punctuation(match.group())
 
-        if url:
-            urls.append(url)
+        if not url:
+            continue
 
-    return urls
+        start = match.start()
+
+        spans.append(
+            URLSpan(
+                url=url,
+                start=start,
+                end=start + len(url),
+                raw_end=match.end(),
+            )
+        )
+
+    return spans
+
+
+def extract_urls(message: str) -> list[str]:
+    """Extract URLs from a message."""
+
+    return [
+        span.url
+        for span in extract_url_spans(message)
+    ]

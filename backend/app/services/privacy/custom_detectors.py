@@ -5,6 +5,9 @@ from backend.app.services.privacy.patterns import (
     DURATION_PATTERN,
     NUMBER_PATTERN,
 )
+from backend.app.services.url_analysis.url_extractor import (
+    extract_url_spans,
+)
 
 
 def detect_amount_spans(
@@ -73,4 +76,17 @@ def detect_number_spans(
             category="NUMBER",
         )
         for match in NUMBER_PATTERN.finditer(message)
+    ]
+
+
+def detect_url_spans(message: str) -> list[DetectedSpan]:
+    """Detect complete URL spans for privacy protection."""
+
+    return [
+        DetectedSpan(
+            start=span.start,
+            end=span.raw_end,
+            category="URL",
+        )
+        for span in extract_url_spans(message)
     ]
