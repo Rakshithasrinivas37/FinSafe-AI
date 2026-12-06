@@ -20,10 +20,24 @@ DURATION_VALUE_PATTERN = re.compile(
 )
 
 CREDENTIAL_KEYWORDS = (
-    r"(?:otp|pin|password|passcode|cvv|"
+    r"(?:"
+    r"otp|"
+    r"pin|"
+    r"password|"
+    r"passcode|"
+    r"cvv|"
     r"verification\s+code|"
     r"authentication\s+code|"
-    r"security\s+code)"
+    r"security\s+code|"
+    r"access\s+token|"
+    r"refresh\s+token|"
+    r"authentication\s+token|"
+    r"session\s+(?:id|token)|"
+    r"api\s+key|"
+    r"recovery\s+code|"
+    r"backup\s+code|"
+    r"client\s+secret"
+    r")"
 )
 
 CREDENTIAL_PATTERN = re.compile(
