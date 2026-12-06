@@ -7,6 +7,7 @@ from backend.app.services.privacy.custom_detectors import (
     detect_credential_spans,
     detect_duration_spans,
     detect_number_spans,
+    detect_url_spans,
 )
 from backend.app.services.privacy.duration_normalizer import (
     classify_duration,
@@ -73,7 +74,8 @@ def redact_message(message: str) -> str:
         return message
 
     spans = (
-        detect_credential_spans(message)
+        detect_url_spans(message)
+        + detect_credential_spans(message)
         + detect_amount_spans(message)
         + detect_duration_spans(message)
         + detect_number_spans(message)

@@ -85,3 +85,60 @@ from backend.app.services.privacy.redaction_service import (
 )
 def test_redact_message(message, expected):
     assert redact_message(message) == expected
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        (
+            "Visit https://example.com",
+            "Visit [URL]",
+        ),
+        (
+            "Visit http://example.com",
+            "Visit [URL]",
+        ),
+        (
+            "Visit www.example.com",
+            "Visit [URL]",
+        ),
+        (
+            "Reset at https://example.com/?token=abcXYZ123",
+            "Reset at [URL]",
+        ),
+        (
+            "Visit https://user:password@example.com",
+            "Visit [URL]",
+        ),
+        (
+            "Visit https://example.com/#sessionToken",
+            "Visit [URL]",
+        ),
+        (
+            "Visit https://example.com.",
+            "Visit [URL]",
+        ),
+        (
+            "Reset at https://example.com/?token=abcXYZ!",
+            "Reset at [URL]",
+        ),
+        (
+            "Visit https://example.com and https://example.org",
+            "Visit [URL] and [URL]",
+        ),
+        (
+            "Transfer $500 using https://example.com/pay",
+            "Transfer [AMOUNT] using [URL]",
+        ),
+        (
+            "Visit https://[2001:db8::1]/reset?token=abc123",
+            "Visit [URL]",
+        ),
+        (
+            "Visit https://example.com/?email=john@example.com",
+            "Visit [URL]",
+        ),
+    ],
+)
+def test_redact_message_with_urls(message, expected):
+    assert redact_message(message) == expected
