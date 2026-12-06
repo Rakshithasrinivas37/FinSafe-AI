@@ -142,3 +142,58 @@ def test_redact_message(message, expected):
 )
 def test_redact_message_with_urls(message, expected):
     assert redact_message(message) == expected
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        (
+            "Your access token is abcXYZ123.",
+            "Your access token is [CREDENTIAL].",
+        ),
+        (
+            "API key: sk_test_abcXYZ",
+            "API key: [CREDENTIAL]",
+        ),
+        (
+            "Session ID: xyzABC123",
+            "Session ID: [CREDENTIAL]",
+        ),
+        (
+            "Your recovery code is ABCD-EFGH.",
+            "Your recovery code is [CREDENTIAL].",
+        ),
+        (
+            "Refresh token=abcXYZ123",
+            "Refresh token=[CREDENTIAL]",
+        ),
+        (
+            "Client secret: secret_abcXYZ",
+            "Client secret: [CREDENTIAL]",
+        ),
+        (
+            "Authentication token: abcXYZ",
+            "Authentication token: [CREDENTIAL]",
+        ),
+        (
+            "Your backup code is ABCD-EFGH.",
+            "Your backup code is [CREDENTIAL].",
+        ),
+        (
+            "Never share your access token.",
+            "Never share your access token.",
+        ),
+        (
+            "Do not disclose your API key.",
+            "Do not disclose your API key.",
+        ),
+        (
+            "Please provide your session ID.",
+            "Please provide your session ID.",
+        ),
+    ],
+)
+def test_redact_message_with_authentication_tokens(
+    message, expected
+):
+    assert redact_message(message) == expected
