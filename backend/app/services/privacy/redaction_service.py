@@ -2,6 +2,9 @@ from backend.app.schemas.redaction import DetectedSpan
 from backend.app.services.privacy.constants import (
     REDACTION_PLACEHOLDERS,
 )
+from backend.app.services.privacy.credential_context_filter import (
+    filter_credential_context_spans,
+)
 from backend.app.services.privacy.custom_detectors import (
     detect_amount_spans,
     detect_credential_spans,
@@ -81,20 +84,27 @@ def apply_redaction(
 def collect_redaction_spans(
     message: str,
 ) -> list[DetectedSpan]:
-    """Collect and resolve sensitive information spans."""
 
     if not message.strip():
         return []
 
-    spans = [
-        *detect_url_spans(message),
-        *detect_url_reference_spans(message),
-        *detect_credential_spans(message),
-        *detect_amount_spans(message),
-        *detect_duration_spans(message),
-        *detect_number_spans(message),
-        *detect_presidio_spans(message),
-    ]
+    spans: list[DetectedSpan] = []
+
+    spans.extend(detect_url_spans(message))
+    spans.extend(detect_url_reference_spans(message))
+    spans.extend(detect_credential_spans(message))
+    spans.extend(detect_amount_spans(message))
+    spans.extend(detect_duration_spans(message))
+    spans.extend(detect_number_spans(message))
+
+    presidio_spans = detect_presidio_spans(message)
+
+    filtered_presidio_spans = filter_credential_context_spans(
+        message=message,
+        spans=presidio_spans,
+    )
+
+    spans.extend(filtered_presidio_spans)
 
     return resolve_redaction_spans(spans)
 
