@@ -19,6 +19,8 @@ DURATION_VALUE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+CREDENTIAL_SEPARATOR = r"[\s_-]+"
+
 CREDENTIAL_KEYWORDS = (
     r"(?:"
     r"otp|"
@@ -26,25 +28,52 @@ CREDENTIAL_KEYWORDS = (
     r"password|"
     r"passcode|"
     r"cvv|"
-    r"verification\s+code|"
-    r"authentication\s+code|"
-    r"security\s+code|"
-    r"access\s+token|"
-    r"refresh\s+token|"
-    r"authentication\s+token|"
-    r"session\s+(?:id|token)|"
-    r"api\s+key|"
-    r"recovery\s+code|"
-    r"backup\s+code|"
-    r"client\s+secret"
+    rf"verification{CREDENTIAL_SEPARATOR}code|"
+    rf"authentication{CREDENTIAL_SEPARATOR}code|"
+    rf"security{CREDENTIAL_SEPARATOR}code|"
+    rf"access{CREDENTIAL_SEPARATOR}token|"
+    rf"refresh{CREDENTIAL_SEPARATOR}token|"
+    rf"authentication{CREDENTIAL_SEPARATOR}token|"
+    rf"session{CREDENTIAL_SEPARATOR}id|"
+    rf"session{CREDENTIAL_SEPARATOR}token|"
+    rf"api{CREDENTIAL_SEPARATOR}key|"
+    rf"recovery{CREDENTIAL_SEPARATOR}code|"
+    rf"backup{CREDENTIAL_SEPARATOR}code|"
+    rf"client{CREDENTIAL_SEPARATOR}secret"
     r")"
 )
 
 CREDENTIAL_PATTERN = re.compile(
-    rf"\b{CREDENTIAL_KEYWORDS}\s*"
-    r"(?:is\s+|:\s*|=\s*)"
+    rf"\b(?P<keyword>{CREDENTIAL_KEYWORDS})[ \t]*"
+    r"(?:is[ \t]+|:[ \t]*|=[ \t]*)"
     r"(?P<credential>[^\s,;]+)",
-    re.IGNORECASE,
+    flags=re.IGNORECASE,
+)
+
+QUOTED_CREDENTIAL_PATTERN = re.compile(
+    rf"\b{CREDENTIAL_KEYWORDS}[ \t]*"
+    r"(?:is[ \t]+|:[ \t]*|=[ \t]*)"
+    r"(?P<quote>['\"])"
+    r"(?P<credential>[^\r\n]+?)"
+    r"(?P=quote)",
+    flags=re.IGNORECASE,
+)
+
+STRUCTURED_CREDENTIAL_PATTERN = re.compile(
+    rf"\b{CREDENTIAL_KEYWORDS}[ \t]*"
+    r"[:=][ \t]*"
+    r"(?![ \t'\"])"
+    r"(?P<credential>[^,\r\n;]+?)"
+    rf"(?=[ \t]+\b{CREDENTIAL_KEYWORDS}"
+    r"[ \t]*[:=]|[,;\r\n]|$)",
+    flags=re.IGNORECASE,
+)
+
+AUTHORIZATION_HEADER_PATTERN = re.compile(
+    r"\bauthorization[ \t]*:[ \t]*"
+    r"(?:bearer|basic)[ \t]+"
+    r"(?P<credential>[A-Za-z0-9._~+/-]+=*)",
+    flags=re.IGNORECASE,
 )
 
 AMOUNT_VALUE = r"\d+(?:,\d{3})*(?:\.\d+)?"

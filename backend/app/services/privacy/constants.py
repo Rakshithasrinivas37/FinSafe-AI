@@ -49,3 +49,13 @@ DURATION_UNIT_SECONDS = {
     "month": 2592000,
     "year": 31536000,
 }
+
+NUMERIC_CREDENTIAL_KEYWORDS = frozenset({
+    "otp",
+    "pin",
+    "cvv",
+    "passcode",
+    "verification code",
+    "authentication code",
+    "security code",
+})

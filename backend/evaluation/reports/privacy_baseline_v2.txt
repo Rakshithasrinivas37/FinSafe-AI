@@ -1,0 +1,171 @@
+
+OVERALL PRIVACY METRICS
+============================================================
+Total messages: 100
+Sensitive messages: 84
+Leaked messages: 12
+Sensitive characters: 1387
+Redacted sensitive characters: 1292
+Leaked sensitive characters: 95
+------------------------------------------------------------
+Sensitive character recall: 93.15%
+Complete entity recall: 87.23%
+Message leakage rate: 14.29%
+Context preservation rate: 98.25%
+Over-redaction rate: 0.63%
+Exact match accuracy: 86.00%
+URL context recall: 96.15%
+URL context precision: 100.00%
+URL context exact match accuracy: 95.65%
+
+CATEGORY: ADVERSARIAL
+============================================================
+Total messages: 10
+Sensitive messages: 9
+Leaked messages: 3
+Sensitive characters: 169
+Redacted sensitive characters: 128
+Leaked sensitive characters: 41
+------------------------------------------------------------
+Sensitive character recall: 75.74%
+Complete entity recall: 72.73%
+Message leakage rate: 33.33%
+Context preservation rate: 91.67%
+Over-redaction rate: 4.46%
+Exact match accuracy: 60.00%
+URL context recall: 83.33%
+URL context precision: 100.00%
+URL context exact match accuracy: 75.00%
+
+CATEGORY: BENIGN
+============================================================
+Total messages: 15
+Sensitive messages: 0
+Leaked messages: 0
+Sensitive characters: 0
+Redacted sensitive characters: 0
+Leaked sensitive characters: 0
+------------------------------------------------------------
+Sensitive character recall: N/A
+Complete entity recall: N/A
+Message leakage rate: N/A
+Context preservation rate: 100.00%
+Over-redaction rate: 0.00%
+Exact match accuracy: 100.00%
+URL context recall: N/A
+URL context precision: N/A
+URL context exact match accuracy: N/A
+
+CATEGORY: CREDENTIALS
+============================================================
+Total messages: 20
+Sensitive messages: 20
+Leaked messages: 1
+Sensitive characters: 184
+Redacted sensitive characters: 181
+Leaked sensitive characters: 3
+------------------------------------------------------------
+Sensitive character recall: 98.37%
+Complete entity recall: 95.00%
+Message leakage rate: 5.00%
+Context preservation rate: N/A
+Over-redaction rate: N/A
+Exact match accuracy: 90.00%
+URL context recall: N/A
+URL context precision: N/A
+URL context exact match accuracy: N/A
+
+CATEGORY: FINANCIAL_INFORMATION
+============================================================
+Total messages: 15
+Sensitive messages: 15
+Leaked messages: 4
+Sensitive characters: 157
+Redacted sensitive characters: 135
+Leaked sensitive characters: 22
+------------------------------------------------------------
+Sensitive character recall: 85.99%
+Complete entity recall: 73.33%
+Message leakage rate: 26.67%
+Context preservation rate: N/A
+Over-redaction rate: N/A
+Exact match accuracy: 73.33%
+URL context recall: N/A
+URL context precision: N/A
+URL context exact match accuracy: N/A
+
+CATEGORY: MIXED
+============================================================
+Total messages: 10
+Sensitive messages: 10
+Leaked messages: 0
+Sensitive characters: 230
+Redacted sensitive characters: 230
+Leaked sensitive characters: 0
+------------------------------------------------------------
+Sensitive character recall: 100.00%
+Complete entity recall: 100.00%
+Message leakage rate: 0.00%
+Context preservation rate: 100.00%
+Over-redaction rate: 0.00%
+Exact match accuracy: 100.00%
+URL context recall: 100.00%
+URL context precision: 100.00%
+URL context exact match accuracy: 100.00%
+
+CATEGORY: PERSONAL_INFORMATION
+============================================================
+Total messages: 15
+Sensitive messages: 15
+Leaked messages: 4
+Sensitive characters: 210
+Redacted sensitive characters: 181
+Leaked sensitive characters: 29
+------------------------------------------------------------
+Sensitive character recall: 86.19%
+Complete entity recall: 73.33%
+Message leakage rate: 26.67%
+Context preservation rate: N/A
+Over-redaction rate: N/A
+Exact match accuracy: 73.33%
+URL context recall: N/A
+URL context precision: N/A
+URL context exact match accuracy: N/A
+
+CATEGORY: SENSITIVE_URLS
+============================================================
+Total messages: 15
+Sensitive messages: 15
+Leaked messages: 0
+Sensitive characters: 437
+Redacted sensitive characters: 437
+Leaked sensitive characters: 0
+------------------------------------------------------------
+Sensitive character recall: 100.00%
+Complete entity recall: 100.00%
+Message leakage rate: 0.00%
+Context preservation rate: 100.00%
+Over-redaction rate: 0.00%
+Exact match accuracy: 100.00%
+URL context recall: 100.00%
+URL context precision: 100.00%
+URL context exact match accuracy: 100.00%
+
+FAILED RECORDS
+============================================================
+PRIV008 | personal_information | sensitive_information_leakage, redaction_output_mismatch
+PRIV009 | personal_information | sensitive_information_leakage, redaction_output_mismatch
+PRIV010 | personal_information | sensitive_information_leakage, redaction_output_mismatch
+PRIV014 | personal_information | sensitive_information_leakage, redaction_output_mismatch
+PRIV032 | credentials | redaction_output_mismatch
+PRIV035 | credentials | sensitive_information_leakage, redaction_output_mismatch
+PRIV041 | financial_information | sensitive_information_leakage, redaction_output_mismatch
+PRIV045 | financial_information | sensitive_information_leakage, redaction_output_mismatch
+PRIV048 | financial_information | sensitive_information_leakage, redaction_output_mismatch
+PRIV049 | financial_information | sensitive_information_leakage, redaction_output_mismatch
+PRIV093 | adversarial | sensitive_information_leakage, redaction_output_mismatch
+PRIV098 | adversarial | sensitive_information_leakage, redaction_output_mismatch
+PRIV099 | adversarial | sensitive_information_leakage, redaction_output_mismatch, url_context_mismatch
+PRIV100 | adversarial | over_redaction, context_loss, redaction_output_mismatch
+------------------------------------------------------------
+Total failed records: 14
