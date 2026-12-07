@@ -78,23 +78,33 @@ def apply_redaction(
 
     return result
 
+def collect_redaction_spans(
+    message: str,
+) -> list[DetectedSpan]:
+    """Collect and resolve sensitive information spans."""
+
+    if not message.strip():
+        return []
+
+    spans = [
+        *detect_url_spans(message),
+        *detect_url_reference_spans(message),
+        *detect_credential_spans(message),
+        *detect_amount_spans(message),
+        *detect_duration_spans(message),
+        *detect_number_spans(message),
+        *detect_presidio_spans(message),
+    ]
+
+    return resolve_redaction_spans(spans)
+
 
 def redact_message(message: str) -> str:
-    """Detect and redact sensitive information."""
+    """Redact sensitive information from a message."""
 
     if not message.strip():
         return message
 
-    spans = (
-        detect_url_spans(message)
-        + detect_url_reference_spans(message)
-        + detect_credential_spans(message)
-        + detect_amount_spans(message)
-        + detect_duration_spans(message)
-        + detect_number_spans(message)
-        + detect_presidio_spans(message)
-    )
-
-    resolved_spans = resolve_redaction_spans(spans)
+    resolved_spans = collect_redaction_spans(message)
 
     return apply_redaction(message, resolved_spans)

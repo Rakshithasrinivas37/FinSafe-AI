@@ -286,3 +286,5 @@ def test_redact_multiple_overlapping_urls(monkeypatch):
     assert redact_message(message) == (
         "Visit [URL_1] [URL_2]"
     )
+
+
