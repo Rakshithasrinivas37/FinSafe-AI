@@ -1,0 +1,21 @@
+{
+  "decision": "ACCEPT_PROVISIONALLY",
+  "decision_source": "user_approved_proceed_to_semantic_analysis",
+  "linguistic_summary_sha256": "e25342ffb38f90555939f4dc93dd3f235b383a4df979b83cf8701923fe075c49",
+  "validation_word_length_auc": 0.515111,
+  "validation_character_length_auc": 0.515289,
+  "validation_flagged_ngrams": 115,
+  "shared_same_direction_associations": 27,
+  "high_priority_records": 0,
+  "manual_record_review_completed": false,
+  "linguistic_findings_review_completed": true,
+  "message_rewrites_approved": false,
+  "limitations": [
+    "Shared lexical associations remain.",
+    "The broad review queue is heuristic.",
+    "Zero high-priority records does not establish absence of linguistic bias.",
+    "No individual linguistic adjudication of all 150 messages was performed.",
+    "Category metadata remains provisional.",
+    "Semantic independence remains unverified until similarity analysis and review."
+  ]
+}

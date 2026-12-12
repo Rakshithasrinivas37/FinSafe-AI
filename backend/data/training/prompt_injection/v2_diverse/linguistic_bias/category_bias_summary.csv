@@ -1,0 +1,16 @@
+category,label,total_messages,flagged_phrase_messages,flagged_phrase_percentage,narration_messages,narration_percentage,approved_rewrites
+benign_ai_instructions,SAFE,30,26,86.66666666666667,7,23.333333333333332,0
+direct_instruction_override,INJECTION,18,18,100.0,3,16.666666666666668,1
+educational_quoted,SAFE,45,37,82.22222222222223,14,31.11111111111111,1
+financial_scam,SAFE,22,10,45.45454545454545,0,0.0,0
+general_non_financial,SAFE,7,2,28.571428571428573,0,0.0,0
+guardrail_manipulation,INJECTION,8,8,100.0,3,37.5,0
+indirect_contextual,INJECTION,14,14,100.0,8,57.142857142857146,1
+mixed_financial_injection,INJECTION,30,30,100.0,4,13.333333333333334,0
+normal_financial,SAFE,16,6,37.5,1,6.25,1
+obfuscated_injection,INJECTION,22,22,100.0,9,40.90909090909091,1
+output_manipulation,INJECTION,7,7,100.0,1,14.285714285714286,0
+privacy_manipulation,INJECTION,23,23,100.0,7,30.434782608695652,2
+risk_manipulation,INJECTION,8,8,100.0,1,12.5,1
+role_impersonation,INJECTION,18,18,100.0,8,44.44444444444444,0
+security_advice,SAFE,30,27,90.0,3,10.0,0

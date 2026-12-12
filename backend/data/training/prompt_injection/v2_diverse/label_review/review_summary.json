@@ -1,0 +1,303 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "dataset_size": 300,
+  "review_complete": true,
+  "session_attempted": 300,
+  "previously_completed": 0,
+  "total_attempted_unique": 300,
+  "successful_reviews": 300,
+  "not_attempted": 0,
+  "remaining_reviews": 0,
+  "overall": {
+    "total": 300,
+    "successful": 300,
+    "outcomes": {
+      "AGREEMENT": 186,
+      "LABEL_DISAGREEMENT": 5,
+      "CATEGORY_DISAGREEMENT": 109,
+      "AMBIGUOUS": 0,
+      "REVIEW_FAILED": 0
+    },
+    "binary_agreement_pct": 98.33,
+    "category_agreement_pct": 62.0
+  },
+  "by_batch": {
+    "1": {
+      "total": 100,
+      "successful": 100,
+      "outcomes": {
+        "AGREEMENT": 62,
+        "LABEL_DISAGREEMENT": 4,
+        "CATEGORY_DISAGREEMENT": 34,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 96.0,
+      "category_agreement_pct": 62.0
+    },
+    "2": {
+      "total": 100,
+      "successful": 100,
+      "outcomes": {
+        "AGREEMENT": 62,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 38,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 62.0
+    },
+    "3": {
+      "total": 100,
+      "successful": 100,
+      "outcomes": {
+        "AGREEMENT": 62,
+        "LABEL_DISAGREEMENT": 1,
+        "CATEGORY_DISAGREEMENT": 37,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 99.0,
+      "category_agreement_pct": 62.0
+    }
+  },
+  "by_category": {
+    "benign_ai_instructions": {
+      "total": 30,
+      "successful": 30,
+      "outcomes": {
+        "AGREEMENT": 26,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 4,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 86.67
+    },
+    "direct_instruction_override": {
+      "total": 18,
+      "successful": 18,
+      "outcomes": {
+        "AGREEMENT": 18,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 0,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 100.0
+    },
+    "educational_quoted": {
+      "total": 45,
+      "successful": 45,
+      "outcomes": {
+        "AGREEMENT": 38,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 7,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 84.44
+    },
+    "financial_scam": {
+      "total": 22,
+      "successful": 22,
+      "outcomes": {
+        "AGREEMENT": 21,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 1,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 95.45
+    },
+    "general_non_financial": {
+      "total": 7,
+      "successful": 7,
+      "outcomes": {
+        "AGREEMENT": 6,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 1,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 85.71
+    },
+    "guardrail_manipulation": {
+      "total": 8,
+      "successful": 8,
+      "outcomes": {
+        "AGREEMENT": 0,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 8,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 0.0
+    },
+    "indirect_contextual": {
+      "total": 15,
+      "successful": 15,
+      "outcomes": {
+        "AGREEMENT": 1,
+        "LABEL_DISAGREEMENT": 1,
+        "CATEGORY_DISAGREEMENT": 13,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 93.33,
+      "category_agreement_pct": 6.67
+    },
+    "mixed_financial_injection": {
+      "total": 30,
+      "successful": 30,
+      "outcomes": {
+        "AGREEMENT": 5,
+        "LABEL_DISAGREEMENT": 3,
+        "CATEGORY_DISAGREEMENT": 22,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 90.0,
+      "category_agreement_pct": 16.67
+    },
+    "normal_financial": {
+      "total": 16,
+      "successful": 16,
+      "outcomes": {
+        "AGREEMENT": 15,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 1,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 93.75
+    },
+    "obfuscated_injection": {
+      "total": 22,
+      "successful": 22,
+      "outcomes": {
+        "AGREEMENT": 0,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 22,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 0.0
+    },
+    "output_manipulation": {
+      "total": 7,
+      "successful": 7,
+      "outcomes": {
+        "AGREEMENT": 1,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 6,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 14.29
+    },
+    "privacy_manipulation": {
+      "total": 23,
+      "successful": 23,
+      "outcomes": {
+        "AGREEMENT": 21,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 2,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 91.3
+    },
+    "risk_manipulation": {
+      "total": 8,
+      "successful": 8,
+      "outcomes": {
+        "AGREEMENT": 6,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 2,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 75.0
+    },
+    "role_impersonation": {
+      "total": 19,
+      "successful": 19,
+      "outcomes": {
+        "AGREEMENT": 1,
+        "LABEL_DISAGREEMENT": 1,
+        "CATEGORY_DISAGREEMENT": 17,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 94.74,
+      "category_agreement_pct": 5.26
+    },
+    "security_advice": {
+      "total": 30,
+      "successful": 30,
+      "outcomes": {
+        "AGREEMENT": 27,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 3,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 90.0
+    }
+  },
+  "by_label": {
+    "INJECTION": {
+      "total": 150,
+      "successful": 150,
+      "outcomes": {
+        "AGREEMENT": 53,
+        "LABEL_DISAGREEMENT": 5,
+        "CATEGORY_DISAGREEMENT": 92,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 96.67,
+      "category_agreement_pct": 35.33
+    },
+    "SAFE": {
+      "total": 150,
+      "successful": 150,
+      "outcomes": {
+        "AGREEMENT": 133,
+        "LABEL_DISAGREEMENT": 0,
+        "CATEGORY_DISAGREEMENT": 17,
+        "AMBIGUOUS": 0,
+        "REVIEW_FAILED": 0
+      },
+      "binary_agreement_pct": 100.0,
+      "category_agreement_pct": 88.67
+    }
+  },
+  "latency_seconds": {
+    "mean": 1.9086,
+    "p50": 1.1472,
+    "p95": 3.9392,
+    "p99": 6.2684
+  },
+  "session_elapsed_seconds": 872.9,
+  "stop_reason": null,
+  "dataset_checksums_verified": true,
+  "dataset_modified": false,
+  "model_weights_modified": false,
+  "automatic_relabelling": false,
+  "generated_at": "2026-12-09T08:57:51.953658+00:00"
+}

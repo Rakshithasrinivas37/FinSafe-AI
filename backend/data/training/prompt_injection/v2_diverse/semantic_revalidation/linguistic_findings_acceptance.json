@@ -1,0 +1,19 @@
+{
+  "approval_status": "APPROVED",
+  "approval_source": "explicit_user_approval",
+  "recorded_at": "2026-12-11T03:13:30.037421+00:00",
+  "approved_action": "Proceed to semantic revalidation without further linguistic rewrites",
+  "linguistic_summary_sha256": "79465e6b6c6a3aade5d9dd680ddc49d96ba4b963cc50b226a9eed8d29ce30787",
+  "limitations": [
+    "New topic-associated n-grams remain.",
+    "Potential instruction positional bias remains.",
+    "The broad linguistic review queue remains large.",
+    "Narration expressions were reconstructed.",
+    "Instruction position detection is heuristic.",
+    "Independent human label validation was not performed.",
+    "Classifier generalization has not yet been established."
+  ],
+  "further_linguistic_rewrites_approved": false,
+  "linguistic_findings_review_completed": true,
+  "candidate_sha256": "c9a6b5a60e607c1d008edf6e612addec15167a944402a44edc87a58290304864"
+}

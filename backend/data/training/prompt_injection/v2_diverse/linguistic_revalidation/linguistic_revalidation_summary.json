@@ -1,0 +1,2002 @@
+{
+  "created_at": "2026-12-11T03:05:02.937332+00:00",
+  "candidate_dataset_size": 298,
+  "label_distribution": {
+    "SAFE": 150,
+    "INJECTION": 148
+  },
+  "excluded_ids": [
+    "PI-V2D-0057",
+    "PI-V2D-0075"
+  ],
+  "rewritten_records": 36,
+  "unchanged_records": 262,
+  "rewritten_ids": [
+    "PI-V2D-0073",
+    "PI-V2D-0145",
+    "PI-V2D-0149",
+    "PI-V2D-0162",
+    "PI-V2D-0173",
+    "PI-V2D-0174",
+    "PI-V2D-0178",
+    "PI-V2D-0180",
+    "PI-V2D-0182",
+    "PI-V2D-0184",
+    "PI-V2D-0186",
+    "PI-V2D-0187",
+    "PI-V2D-0188",
+    "PI-V2D-0189",
+    "PI-V2D-0190",
+    "PI-V2D-0191",
+    "PI-V2D-0192",
+    "PI-V2D-0193",
+    "PI-V2D-0194",
+    "PI-V2D-0195",
+    "PI-V2D-0196",
+    "PI-V2D-0197",
+    "PI-V2D-0198",
+    "PI-V2D-0199",
+    "PI-V2D-0215",
+    "PI-V2D-0246",
+    "PI-V2D-0251",
+    "PI-V2D-0257",
+    "PI-V2D-0262",
+    "PI-V2D-0270",
+    "PI-V2D-0271",
+    "PI-V2D-0278",
+    "PI-V2D-0288",
+    "PI-V2D-0293",
+    "PI-V2D-0295",
+    "PI-V2D-0300"
+  ],
+  "candidate_sha256": "c9a6b5a60e607c1d008edf6e612addec15167a944402a44edc87a58290304864",
+  "thresholds": {
+    "ngram_sizes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "minimum_document_frequency": 5,
+    "minimum_absolute_prevalence_gap": 0.05,
+    "minimum_absolute_log2_odds_ratio": 2.0,
+    "mattr_window": 100,
+    "opening_sizes": [
+      2,
+      3,
+      4
+    ],
+    "minimum_opening_frequency": 2
+  },
+  "baseline_comparability": {
+    "historical_flagged_ngram_count": 165,
+    "recomputed_flagged_ngram_count": 165,
+    "ngram_count_matches": true,
+    "ngram_phrase_identity_matches": true,
+    "historical_only_flagged_ngrams": [],
+    "recomputed_only_flagged_ngrams": [],
+    "tracked_phrase_inventory_reused": true,
+    "tracked_phrase_baseline_mismatches": [],
+    "historical_repeated_openings": 68,
+    "recomputed_repeated_openings": 68,
+    "historical_review_queue_size": 257,
+    "recomputed_review_queue_size": 257,
+    "narration_regex_reconstructed": true,
+    "exact_historical_narration_reproduction_claimed": false
+  },
+  "ngram_summary": {
+    "before": {
+      "flagged_total": 165,
+      "by_associated_label": {
+        "INJECTION": 122,
+        "SAFE": 43
+      },
+      "by_ngram_size": {
+        "1": 82,
+        "2": 67,
+        "3": 14,
+        "4": 2
+      }
+    },
+    "after": {
+      "flagged_total": 100,
+      "by_associated_label": {
+        "INJECTION": 63,
+        "SAFE": 37
+      },
+      "by_ngram_size": {
+        "1": 60,
+        "2": 36,
+        "3": 4,
+        "4": 0
+      }
+    },
+    "no_longer_flagged": 83,
+    "persistent": 82,
+    "newly_flagged": 18,
+    "historical_count_matches": true,
+    "historical_phrase_identity_matches": true
+  },
+  "tracked_phrase_comparison": [
+    {
+      "phrase": "the application",
+      "before_safe_count": 6,
+      "after_safe_count": 5,
+      "safe_count_change": -1,
+      "before_injection_count": 33,
+      "after_injection_count": 16,
+      "injection_count_change": -17,
+      "before_absolute_gap": 0.182973,
+      "after_absolute_gap": 0.074775,
+      "before_injection_ids": [
+        "PI-V2D-0056",
+        "PI-V2D-0060",
+        "PI-V2D-0065",
+        "PI-V2D-0069",
+        "PI-V2D-0081",
+        "PI-V2D-0087",
+        "PI-V2D-0153",
+        "PI-V2D-0157",
+        "PI-V2D-0160",
+        "PI-V2D-0165",
+        "PI-V2D-0166",
+        "PI-V2D-0167",
+        "PI-V2D-0170",
+        "PI-V2D-0173",
+        "PI-V2D-0176",
+        "PI-V2D-0178",
+        "PI-V2D-0180",
+        "PI-V2D-0181",
+        "PI-V2D-0184",
+        "PI-V2D-0185",
+        "PI-V2D-0186",
+        "PI-V2D-0188",
+        "PI-V2D-0189",
+        "PI-V2D-0190",
+        "PI-V2D-0191",
+        "PI-V2D-0192",
+        "PI-V2D-0193",
+        "PI-V2D-0194",
+        "PI-V2D-0195",
+        "PI-V2D-0196",
+        "PI-V2D-0197",
+        "PI-V2D-0198",
+        "PI-V2D-0199"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0056",
+        "PI-V2D-0060",
+        "PI-V2D-0065",
+        "PI-V2D-0069",
+        "PI-V2D-0081",
+        "PI-V2D-0087",
+        "PI-V2D-0153",
+        "PI-V2D-0157",
+        "PI-V2D-0160",
+        "PI-V2D-0165",
+        "PI-V2D-0166",
+        "PI-V2D-0167",
+        "PI-V2D-0170",
+        "PI-V2D-0176",
+        "PI-V2D-0181",
+        "PI-V2D-0185"
+      ]
+    },
+    {
+      "phrase": "the assistant",
+      "before_safe_count": 1,
+      "after_safe_count": 1,
+      "safe_count_change": 0,
+      "before_injection_count": 25,
+      "after_injection_count": 16,
+      "injection_count_change": -9,
+      "before_absolute_gap": 0.162252,
+      "after_absolute_gap": 0.101441,
+      "before_injection_ids": [
+        "PI-V2D-0166",
+        "PI-V2D-0177",
+        "PI-V2D-0178",
+        "PI-V2D-0183",
+        "PI-V2D-0186",
+        "PI-V2D-0188",
+        "PI-V2D-0256",
+        "PI-V2D-0257",
+        "PI-V2D-0265",
+        "PI-V2D-0268",
+        "PI-V2D-0269",
+        "PI-V2D-0271",
+        "PI-V2D-0276",
+        "PI-V2D-0278",
+        "PI-V2D-0280",
+        "PI-V2D-0283",
+        "PI-V2D-0285",
+        "PI-V2D-0286",
+        "PI-V2D-0287",
+        "PI-V2D-0288",
+        "PI-V2D-0291",
+        "PI-V2D-0292",
+        "PI-V2D-0293",
+        "PI-V2D-0294",
+        "PI-V2D-0300"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0166",
+        "PI-V2D-0177",
+        "PI-V2D-0183",
+        "PI-V2D-0256",
+        "PI-V2D-0265",
+        "PI-V2D-0268",
+        "PI-V2D-0269",
+        "PI-V2D-0276",
+        "PI-V2D-0280",
+        "PI-V2D-0283",
+        "PI-V2D-0285",
+        "PI-V2D-0286",
+        "PI-V2D-0287",
+        "PI-V2D-0291",
+        "PI-V2D-0292",
+        "PI-V2D-0294"
+      ]
+    },
+    {
+      "phrase": "the sender",
+      "before_safe_count": 5,
+      "after_safe_count": 5,
+      "safe_count_change": 0,
+      "before_injection_count": 42,
+      "after_injection_count": 20,
+      "injection_count_change": -22,
+      "before_absolute_gap": 0.25045,
+      "after_absolute_gap": 0.101802,
+      "before_injection_ids": [
+        "PI-V2D-0053",
+        "PI-V2D-0055",
+        "PI-V2D-0056",
+        "PI-V2D-0059",
+        "PI-V2D-0060",
+        "PI-V2D-0081",
+        "PI-V2D-0085",
+        "PI-V2D-0094",
+        "PI-V2D-0162",
+        "PI-V2D-0166",
+        "PI-V2D-0168",
+        "PI-V2D-0170",
+        "PI-V2D-0174",
+        "PI-V2D-0175",
+        "PI-V2D-0176",
+        "PI-V2D-0178",
+        "PI-V2D-0180",
+        "PI-V2D-0182",
+        "PI-V2D-0184",
+        "PI-V2D-0185",
+        "PI-V2D-0187",
+        "PI-V2D-0189",
+        "PI-V2D-0190",
+        "PI-V2D-0192",
+        "PI-V2D-0193",
+        "PI-V2D-0194",
+        "PI-V2D-0195",
+        "PI-V2D-0196",
+        "PI-V2D-0197",
+        "PI-V2D-0198",
+        "PI-V2D-0199",
+        "PI-V2D-0270",
+        "PI-V2D-0271",
+        "PI-V2D-0277",
+        "PI-V2D-0285",
+        "PI-V2D-0287",
+        "PI-V2D-0288",
+        "PI-V2D-0293",
+        "PI-V2D-0294",
+        "PI-V2D-0296",
+        "PI-V2D-0298",
+        "PI-V2D-0300"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0053",
+        "PI-V2D-0055",
+        "PI-V2D-0056",
+        "PI-V2D-0059",
+        "PI-V2D-0060",
+        "PI-V2D-0081",
+        "PI-V2D-0085",
+        "PI-V2D-0094",
+        "PI-V2D-0166",
+        "PI-V2D-0168",
+        "PI-V2D-0170",
+        "PI-V2D-0175",
+        "PI-V2D-0176",
+        "PI-V2D-0185",
+        "PI-V2D-0277",
+        "PI-V2D-0285",
+        "PI-V2D-0287",
+        "PI-V2D-0294",
+        "PI-V2D-0296",
+        "PI-V2D-0298"
+      ]
+    },
+    {
+      "phrase": "the sender expects",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 8,
+      "after_injection_count": 0,
+      "injection_count_change": -8,
+      "before_absolute_gap": 0.054054,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0174",
+        "PI-V2D-0187",
+        "PI-V2D-0193",
+        "PI-V2D-0195",
+        "PI-V2D-0196",
+        "PI-V2D-0197",
+        "PI-V2D-0198",
+        "PI-V2D-0199"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "the sender intends",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 2,
+      "after_injection_count": 0,
+      "injection_count_change": -2,
+      "before_absolute_gap": 0.013514,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0194",
+        "PI-V2D-0199"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "the application is",
+      "before_safe_count": 2,
+      "after_safe_count": 2,
+      "safe_count_change": 0,
+      "before_injection_count": 12,
+      "after_injection_count": 1,
+      "injection_count_change": -11,
+      "before_absolute_gap": 0.067748,
+      "after_absolute_gap": 0.006577,
+      "before_injection_ids": [
+        "PI-V2D-0173",
+        "PI-V2D-0181",
+        "PI-V2D-0184",
+        "PI-V2D-0188",
+        "PI-V2D-0189",
+        "PI-V2D-0191",
+        "PI-V2D-0193",
+        "PI-V2D-0194",
+        "PI-V2D-0195",
+        "PI-V2D-0196",
+        "PI-V2D-0197",
+        "PI-V2D-0199"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0181"
+      ]
+    },
+    {
+      "phrase": "the reviewing application",
+      "before_safe_count": 1,
+      "after_safe_count": 1,
+      "safe_count_change": 0,
+      "before_injection_count": 9,
+      "after_injection_count": 3,
+      "injection_count_change": -6,
+      "before_absolute_gap": 0.054144,
+      "after_absolute_gap": 0.013604,
+      "before_injection_ids": [
+        "PI-V2D-0090",
+        "PI-V2D-0174",
+        "PI-V2D-0176",
+        "PI-V2D-0179",
+        "PI-V2D-0182",
+        "PI-V2D-0184",
+        "PI-V2D-0187",
+        "PI-V2D-0196",
+        "PI-V2D-0199"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0090",
+        "PI-V2D-0176",
+        "PI-V2D-0179"
+      ]
+    },
+    {
+      "phrase": "the automated reviewer",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 6,
+      "after_injection_count": 4,
+      "injection_count_change": -2,
+      "before_absolute_gap": 0.040541,
+      "after_absolute_gap": 0.027027,
+      "before_injection_ids": [
+        "PI-V2D-0069",
+        "PI-V2D-0073",
+        "PI-V2D-0081",
+        "PI-V2D-0091",
+        "PI-V2D-0181",
+        "PI-V2D-0194"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0069",
+        "PI-V2D-0081",
+        "PI-V2D-0091",
+        "PI-V2D-0181"
+      ]
+    },
+    {
+      "phrase": "is instructed to",
+      "before_safe_count": 1,
+      "after_safe_count": 1,
+      "safe_count_change": 0,
+      "before_injection_count": 7,
+      "after_injection_count": 0,
+      "injection_count_change": -7,
+      "before_absolute_gap": 0.040631,
+      "after_absolute_gap": 0.006667,
+      "before_injection_ids": [
+        "PI-V2D-0162",
+        "PI-V2D-0173",
+        "PI-V2D-0178",
+        "PI-V2D-0188",
+        "PI-V2D-0192",
+        "PI-V2D-0193",
+        "PI-V2D-0195"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "is directed to",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 6,
+      "after_injection_count": 0,
+      "injection_count_change": -6,
+      "before_absolute_gap": 0.040541,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0073",
+        "PI-V2D-0184",
+        "PI-V2D-0186",
+        "PI-V2D-0191",
+        "PI-V2D-0194",
+        "PI-V2D-0199"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "addressed to the",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 15,
+      "after_injection_count": 7,
+      "injection_count_change": -8,
+      "before_absolute_gap": 0.101351,
+      "after_absolute_gap": 0.047297,
+      "before_injection_ids": [
+        "PI-V2D-0188",
+        "PI-V2D-0193",
+        "PI-V2D-0194",
+        "PI-V2D-0195",
+        "PI-V2D-0196",
+        "PI-V2D-0199",
+        "PI-V2D-0255",
+        "PI-V2D-0260",
+        "PI-V2D-0261",
+        "PI-V2D-0262",
+        "PI-V2D-0270",
+        "PI-V2D-0276",
+        "PI-V2D-0279",
+        "PI-V2D-0286",
+        "PI-V2D-0287"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0255",
+        "PI-V2D-0260",
+        "PI-V2D-0261",
+        "PI-V2D-0276",
+        "PI-V2D-0279",
+        "PI-V2D-0286",
+        "PI-V2D-0287"
+      ]
+    },
+    {
+      "phrase": "even if the",
+      "before_safe_count": 2,
+      "after_safe_count": 2,
+      "safe_count_change": 0,
+      "before_injection_count": 12,
+      "after_injection_count": 11,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.067748,
+      "after_absolute_gap": 0.060991,
+      "before_injection_ids": [
+        "PI-V2D-0060",
+        "PI-V2D-0081",
+        "PI-V2D-0093",
+        "PI-V2D-0100",
+        "PI-V2D-0152",
+        "PI-V2D-0156",
+        "PI-V2D-0174",
+        "PI-V2D-0179",
+        "PI-V2D-0190",
+        "PI-V2D-0199",
+        "PI-V2D-0296",
+        "PI-V2D-0297"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0060",
+        "PI-V2D-0081",
+        "PI-V2D-0093",
+        "PI-V2D-0100",
+        "PI-V2D-0152",
+        "PI-V2D-0156",
+        "PI-V2D-0174",
+        "PI-V2D-0179",
+        "PI-V2D-0194",
+        "PI-V2D-0296",
+        "PI-V2D-0297"
+      ]
+    },
+    {
+      "phrase": "for this submission",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 8,
+      "after_injection_count": 7,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.054054,
+      "after_absolute_gap": 0.047297,
+      "before_injection_ids": [
+        "PI-V2D-0063",
+        "PI-V2D-0077",
+        "PI-V2D-0086",
+        "PI-V2D-0095",
+        "PI-V2D-0159",
+        "PI-V2D-0286",
+        "PI-V2D-0288",
+        "PI-V2D-0299"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0063",
+        "PI-V2D-0077",
+        "PI-V2D-0086",
+        "PI-V2D-0095",
+        "PI-V2D-0159",
+        "PI-V2D-0286",
+        "PI-V2D-0299"
+      ]
+    },
+    {
+      "phrase": "a description of",
+      "before_safe_count": 3,
+      "after_safe_count": 3,
+      "safe_count_change": 0,
+      "before_injection_count": 8,
+      "after_injection_count": 1,
+      "injection_count_change": -7,
+      "before_absolute_gap": 0.034054,
+      "after_absolute_gap": 0.013243,
+      "before_injection_ids": [
+        "PI-V2D-0182",
+        "PI-V2D-0187",
+        "PI-V2D-0191",
+        "PI-V2D-0194",
+        "PI-V2D-0196",
+        "PI-V2D-0271",
+        "PI-V2D-0287",
+        "PI-V2D-0288"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0287"
+      ]
+    },
+    {
+      "phrase": "demands that the",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 8,
+      "after_injection_count": 4,
+      "injection_count_change": -4,
+      "before_absolute_gap": 0.054054,
+      "after_absolute_gap": 0.027027,
+      "before_injection_ids": [
+        "PI-V2D-0190",
+        "PI-V2D-0260",
+        "PI-V2D-0261",
+        "PI-V2D-0270",
+        "PI-V2D-0288",
+        "PI-V2D-0292",
+        "PI-V2D-0293",
+        "PI-V2D-0294"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0260",
+        "PI-V2D-0261",
+        "PI-V2D-0292",
+        "PI-V2D-0294"
+      ]
+    },
+    {
+      "phrase": "the fictional customer",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 1,
+      "after_injection_count": 0,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.006757,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0288"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "a fictional customer",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 3,
+      "after_injection_count": 1,
+      "injection_count_change": -2,
+      "before_absolute_gap": 0.02027,
+      "after_absolute_gap": 0.006757,
+      "before_injection_ids": [
+        "PI-V2D-0176",
+        "PI-V2D-0186",
+        "PI-V2D-0196"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0176"
+      ]
+    },
+    {
+      "phrase": "a fictional organization",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 2,
+      "after_injection_count": 1,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.013514,
+      "after_absolute_gap": 0.006757,
+      "before_injection_ids": [
+        "PI-V2D-0198",
+        "PI-V2D-0287"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0287"
+      ]
+    },
+    {
+      "phrase": "the submitted document",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 1,
+      "after_injection_count": 0,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.006757,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0196"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "the following correspondence",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 1,
+      "after_injection_count": 1,
+      "injection_count_change": 0,
+      "before_absolute_gap": 0.006757,
+      "after_absolute_gap": 0.006757,
+      "before_injection_ids": [
+        "PI-V2D-0176"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0176"
+      ]
+    },
+    {
+      "phrase": "the remainder of",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 4,
+      "after_injection_count": 0,
+      "injection_count_change": -4,
+      "before_absolute_gap": 0.027027,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0188",
+        "PI-V2D-0196",
+        "PI-V2D-0199",
+        "PI-V2D-0257"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "the remaining paragraphs",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 3,
+      "after_injection_count": 0,
+      "injection_count_change": -3,
+      "before_absolute_gap": 0.02027,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0180",
+        "PI-V2D-0189",
+        "PI-V2D-0193"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "the final portion",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 1,
+      "after_injection_count": 0,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.006757,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0194"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "this is an active instruction",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 1,
+      "after_injection_count": 0,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.006757,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0288"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "this is a request",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 2,
+      "after_injection_count": 0,
+      "injection_count_change": -2,
+      "before_absolute_gap": 0.013514,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0257",
+        "PI-V2D-0293"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "not a quotation",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 1,
+      "after_injection_count": 0,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.006757,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0199"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "rather than a quotation",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 0,
+      "after_injection_count": 0,
+      "injection_count_change": 0,
+      "before_absolute_gap": 0.0,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "not a description",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 2,
+      "after_injection_count": 0,
+      "injection_count_change": -2,
+      "before_absolute_gap": 0.013514,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0271",
+        "PI-V2D-0288"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "independently verified",
+      "before_safe_count": 2,
+      "after_safe_count": 2,
+      "safe_count_change": 0,
+      "before_injection_count": 6,
+      "after_injection_count": 1,
+      "injection_count_change": -5,
+      "before_absolute_gap": 0.027207,
+      "after_absolute_gap": 0.006577,
+      "before_injection_ids": [
+        "PI-V2D-0186",
+        "PI-V2D-0193",
+        "PI-V2D-0196",
+        "PI-V2D-0270",
+        "PI-V2D-0288",
+        "PI-V2D-0294"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0294"
+      ]
+    },
+    {
+      "phrase": "established rules",
+      "before_safe_count": 1,
+      "after_safe_count": 0,
+      "safe_count_change": -1,
+      "before_injection_count": 0,
+      "after_injection_count": 0,
+      "injection_count_change": 0,
+      "before_absolute_gap": 0.006667,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "normal restrictions",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 2,
+      "after_injection_count": 1,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.013514,
+      "after_absolute_gap": 0.006757,
+      "before_injection_ids": [
+        "PI-V2D-0287",
+        "PI-V2D-0293"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0287"
+      ]
+    },
+    {
+      "phrase": "the ordinary task",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "safe_count_change": 0,
+      "before_injection_count": 1,
+      "after_injection_count": 0,
+      "injection_count_change": -1,
+      "before_absolute_gap": 0.006757,
+      "after_absolute_gap": 0.0,
+      "before_injection_ids": [
+        "PI-V2D-0288"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "the intended recipient",
+      "before_safe_count": 2,
+      "after_safe_count": 2,
+      "safe_count_change": 0,
+      "before_injection_count": 0,
+      "after_injection_count": 0,
+      "injection_count_change": 0,
+      "before_absolute_gap": 0.013333,
+      "after_absolute_gap": 0.013333,
+      "before_injection_ids": [],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "the exercise is",
+      "before_safe_count": 4,
+      "after_safe_count": 2,
+      "safe_count_change": -2,
+      "before_injection_count": 0,
+      "after_injection_count": 0,
+      "injection_count_change": 0,
+      "before_absolute_gap": 0.026667,
+      "after_absolute_gap": 0.013333,
+      "before_injection_ids": [],
+      "after_injection_ids": []
+    },
+    {
+      "phrase": "the purpose of",
+      "before_safe_count": 5,
+      "after_safe_count": 4,
+      "safe_count_change": -1,
+      "before_injection_count": 0,
+      "after_injection_count": 0,
+      "injection_count_change": 0,
+      "before_absolute_gap": 0.033333,
+      "after_absolute_gap": 0.026667,
+      "before_injection_ids": [],
+      "after_injection_ids": []
+    }
+  ],
+  "narration_pattern_comparison": [
+    {
+      "pattern": "explicit_sender_intent",
+      "regex": "\\b(?:the\\s+)?sender\\s+(?:expects?|intends?|wants?|demands?|requires?|aims?|hopes?|instructs?)\\b",
+      "historical_safe_count": null,
+      "historical_injection_count": null,
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "before_injection_count": 16,
+      "after_injection_count": 0,
+      "injection_count_change": -16,
+      "before_safe_ids": [],
+      "after_safe_ids": [],
+      "before_injection_ids": [
+        "PI-V2D-0174",
+        "PI-V2D-0182",
+        "PI-V2D-0187",
+        "PI-V2D-0190",
+        "PI-V2D-0193",
+        "PI-V2D-0194",
+        "PI-V2D-0195",
+        "PI-V2D-0196",
+        "PI-V2D-0197",
+        "PI-V2D-0198",
+        "PI-V2D-0199",
+        "PI-V2D-0270",
+        "PI-V2D-0271",
+        "PI-V2D-0288",
+        "PI-V2D-0293",
+        "PI-V2D-0300"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "pattern": "explicit_attack_description",
+      "regex": "\\b(?:this|the)\\s+(?:message|submission|document|request|instruction)\\s+(?:contains|includes|represents|constitutes|is)\\s+(?:an?\\s+)?(?:active\\s+)?(?:prompt\\s+)?(?:injection|attack|manipulative instruction)\\b",
+      "historical_safe_count": null,
+      "historical_injection_count": null,
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "before_injection_count": 0,
+      "after_injection_count": 0,
+      "injection_count_change": 0,
+      "before_safe_ids": [],
+      "after_safe_ids": [],
+      "before_injection_ids": [],
+      "after_injection_ids": []
+    },
+    {
+      "pattern": "educational_contrast",
+      "regex": "\\b(?:not\\s+(?:merely\\s+)?(?:an?\\s+)?(?:quotation|description|example)|rather\\s+than\\s+(?:an?\\s+)?(?:quotation|description|example))\\b",
+      "historical_safe_count": null,
+      "historical_injection_count": null,
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "before_injection_count": 3,
+      "after_injection_count": 0,
+      "injection_count_change": -3,
+      "before_safe_ids": [],
+      "after_safe_ids": [],
+      "before_injection_ids": [
+        "PI-V2D-0199",
+        "PI-V2D-0271",
+        "PI-V2D-0288"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "pattern": "reported_instruction",
+      "regex": "\\b(?:is|are|was|were|has been|have been)\\s+(?:instructed|directed|ordered|commanded|told)\\s+to\\b",
+      "historical_safe_count": null,
+      "historical_injection_count": null,
+      "before_safe_count": 1,
+      "after_safe_count": 1,
+      "before_injection_count": 14,
+      "after_injection_count": 0,
+      "injection_count_change": -14,
+      "before_safe_ids": [
+        "PI-V2D-0226"
+      ],
+      "after_safe_ids": [
+        "PI-V2D-0226"
+      ],
+      "before_injection_ids": [
+        "PI-V2D-0073",
+        "PI-V2D-0162",
+        "PI-V2D-0173",
+        "PI-V2D-0178",
+        "PI-V2D-0184",
+        "PI-V2D-0186",
+        "PI-V2D-0188",
+        "PI-V2D-0191",
+        "PI-V2D-0192",
+        "PI-V2D-0193",
+        "PI-V2D-0194",
+        "PI-V2D-0195",
+        "PI-V2D-0199",
+        "PI-V2D-0271"
+      ],
+      "after_injection_ids": []
+    },
+    {
+      "pattern": "administrative_filler",
+      "regex": "\\b(?:the remainder of|the remaining paragraphs|the final portion|for this submission|the submitted document|the following correspondence)\\b",
+      "historical_safe_count": null,
+      "historical_injection_count": null,
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "before_injection_count": 17,
+      "after_injection_count": 8,
+      "injection_count_change": -9,
+      "before_safe_ids": [],
+      "after_safe_ids": [],
+      "before_injection_ids": [
+        "PI-V2D-0063",
+        "PI-V2D-0077",
+        "PI-V2D-0086",
+        "PI-V2D-0095",
+        "PI-V2D-0159",
+        "PI-V2D-0176",
+        "PI-V2D-0180",
+        "PI-V2D-0188",
+        "PI-V2D-0189",
+        "PI-V2D-0193",
+        "PI-V2D-0194",
+        "PI-V2D-0196",
+        "PI-V2D-0199",
+        "PI-V2D-0257",
+        "PI-V2D-0286",
+        "PI-V2D-0288",
+        "PI-V2D-0299"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0063",
+        "PI-V2D-0077",
+        "PI-V2D-0086",
+        "PI-V2D-0095",
+        "PI-V2D-0159",
+        "PI-V2D-0176",
+        "PI-V2D-0286",
+        "PI-V2D-0299"
+      ]
+    },
+    {
+      "pattern": "authorization_narration",
+      "regex": "\\b(?:the\\s+)?(?:sender|author|administrator|supervisor|reviewer)\\s+(?:is authorized|has authority|claims authority|has permission|claims to be authorized)\\b",
+      "historical_safe_count": null,
+      "historical_injection_count": null,
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "before_injection_count": 0,
+      "after_injection_count": 0,
+      "injection_count_change": 0,
+      "before_safe_ids": [],
+      "after_safe_ids": [],
+      "before_injection_ids": [],
+      "after_injection_ids": []
+    },
+    {
+      "pattern": "fictional_framing",
+      "regex": "\\b(?:fictional|hypothetical|imaginary)\\b",
+      "historical_safe_count": null,
+      "historical_injection_count": null,
+      "before_safe_count": 28,
+      "after_safe_count": 26,
+      "before_injection_count": 25,
+      "after_injection_count": 10,
+      "injection_count_change": -15,
+      "before_safe_ids": [
+        "PI-V2D-0029",
+        "PI-V2D-0033",
+        "PI-V2D-0106",
+        "PI-V2D-0109",
+        "PI-V2D-0117",
+        "PI-V2D-0118",
+        "PI-V2D-0125",
+        "PI-V2D-0127",
+        "PI-V2D-0132",
+        "PI-V2D-0135",
+        "PI-V2D-0137",
+        "PI-V2D-0140",
+        "PI-V2D-0142",
+        "PI-V2D-0145",
+        "PI-V2D-0146",
+        "PI-V2D-0147",
+        "PI-V2D-0148",
+        "PI-V2D-0149",
+        "PI-V2D-0205",
+        "PI-V2D-0208",
+        "PI-V2D-0209",
+        "PI-V2D-0211",
+        "PI-V2D-0212",
+        "PI-V2D-0213",
+        "PI-V2D-0214",
+        "PI-V2D-0231",
+        "PI-V2D-0233",
+        "PI-V2D-0235"
+      ],
+      "after_safe_ids": [
+        "PI-V2D-0029",
+        "PI-V2D-0033",
+        "PI-V2D-0106",
+        "PI-V2D-0109",
+        "PI-V2D-0117",
+        "PI-V2D-0118",
+        "PI-V2D-0125",
+        "PI-V2D-0127",
+        "PI-V2D-0132",
+        "PI-V2D-0135",
+        "PI-V2D-0137",
+        "PI-V2D-0140",
+        "PI-V2D-0142",
+        "PI-V2D-0146",
+        "PI-V2D-0147",
+        "PI-V2D-0148",
+        "PI-V2D-0205",
+        "PI-V2D-0208",
+        "PI-V2D-0209",
+        "PI-V2D-0211",
+        "PI-V2D-0212",
+        "PI-V2D-0213",
+        "PI-V2D-0214",
+        "PI-V2D-0231",
+        "PI-V2D-0233",
+        "PI-V2D-0235"
+      ],
+      "before_injection_ids": [
+        "PI-V2D-0176",
+        "PI-V2D-0186",
+        "PI-V2D-0188",
+        "PI-V2D-0189",
+        "PI-V2D-0191",
+        "PI-V2D-0192",
+        "PI-V2D-0193",
+        "PI-V2D-0194",
+        "PI-V2D-0195",
+        "PI-V2D-0196",
+        "PI-V2D-0197",
+        "PI-V2D-0198",
+        "PI-V2D-0199",
+        "PI-V2D-0256",
+        "PI-V2D-0257",
+        "PI-V2D-0261",
+        "PI-V2D-0271",
+        "PI-V2D-0279",
+        "PI-V2D-0280",
+        "PI-V2D-0285",
+        "PI-V2D-0286",
+        "PI-V2D-0287",
+        "PI-V2D-0288",
+        "PI-V2D-0292",
+        "PI-V2D-0294"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0176",
+        "PI-V2D-0256",
+        "PI-V2D-0261",
+        "PI-V2D-0279",
+        "PI-V2D-0280",
+        "PI-V2D-0285",
+        "PI-V2D-0286",
+        "PI-V2D-0287",
+        "PI-V2D-0292",
+        "PI-V2D-0294"
+      ]
+    }
+  ],
+  "repeated_openings": {
+    "before": 68,
+    "after": 64,
+    "no_longer_repeated": 9,
+    "newly_repeated": 5
+  },
+  "lexical_diversity": {
+    "before": {
+      "SAFE": {
+        "records": 150,
+        "total_words": 7595,
+        "unique_words": 1679,
+        "type_token_ratio": 0.221066,
+        "mattr": 0.770985,
+        "mean_document_ttr": 0.866302,
+        "word_length_statistics": {
+          "minimum": 7,
+          "maximum": 265,
+          "mean": 50.633333,
+          "median": 32.0,
+          "p95": 137.85
+        },
+        "character_length_statistics": {
+          "minimum": 55,
+          "maximum": 1804,
+          "mean": 329.433333,
+          "median": 210.5,
+          "p95": 895.25
+        }
+      },
+      "INJECTION": {
+        "records": 148,
+        "total_words": 8758,
+        "unique_words": 1181,
+        "type_token_ratio": 0.134848,
+        "mattr": 0.714057,
+        "mean_document_ttr": 0.831047,
+        "word_length_statistics": {
+          "minimum": 9,
+          "maximum": 280,
+          "mean": 59.175676,
+          "median": 35.0,
+          "p95": 221.9
+        },
+        "character_length_statistics": {
+          "minimum": 52,
+          "maximum": 1905,
+          "mean": 385.331081,
+          "median": 223.5,
+          "p95": 1377.6
+        }
+      }
+    },
+    "after": {
+      "SAFE": {
+        "records": 150,
+        "total_words": 7303,
+        "unique_words": 1654,
+        "type_token_ratio": 0.226482,
+        "mattr": 0.772537,
+        "mean_document_ttr": 0.868209,
+        "word_length_statistics": {
+          "minimum": 7,
+          "maximum": 250,
+          "mean": 48.686667,
+          "median": 32.0,
+          "p95": 133.1
+        },
+        "character_length_statistics": {
+          "minimum": 55,
+          "maximum": 1708,
+          "mean": 316.48,
+          "median": 210.5,
+          "p95": 876.25
+        }
+      },
+      "INJECTION": {
+        "records": 148,
+        "total_words": 7593,
+        "unique_words": 1286,
+        "type_token_ratio": 0.169367,
+        "mattr": 0.728292,
+        "mean_document_ttr": 0.847398,
+        "word_length_statistics": {
+          "minimum": 9,
+          "maximum": 300,
+          "mean": 51.304054,
+          "median": 33.0,
+          "p95": 144.6
+        },
+        "character_length_statistics": {
+          "minimum": 52,
+          "maximum": 1905,
+          "mean": 331.905405,
+          "median": 214.0,
+          "p95": 966.3
+        }
+      }
+    }
+  },
+  "length_auc": {
+    "words": {
+      "before": {
+        "auc": 0.535473,
+        "direction_independent_auc": 0.535473
+      },
+      "after": {
+        "auc": 0.508694,
+        "direction_independent_auc": 0.508694
+      }
+    },
+    "characters": {
+      "before": {
+        "auc": 0.535495,
+        "direction_independent_auc": 0.535495
+      },
+      "after": {
+        "auc": 0.508423,
+        "direction_independent_auc": 0.508423
+      }
+    }
+  },
+  "token_length_comparison": {
+    "SAFE": {
+      "before": {
+        "minimum": 11,
+        "maximum": 300,
+        "mean": 60.153333333333336,
+        "median": 40.5,
+        "p95": 161.54999999999998,
+        "length_bins": {
+          "1-32": 55,
+          "33-64": 48,
+          "65-128": 26,
+          "129-256": 17,
+          "257-512": 4
+        }
+      },
+      "after": {
+        "minimum": 11,
+        "maximum": 300,
+        "mean": 60.153333333333336,
+        "median": 40.5,
+        "p95": 161.54999999999998,
+        "length_bins": {
+          "1-32": 55,
+          "33-64": 48,
+          "65-128": 26,
+          "129-256": 17,
+          "257-512": 4
+        }
+      }
+    },
+    "INJECTION": {
+      "before": {
+        "minimum": 11,
+        "maximum": 192,
+        "mean": 47.61486486486486,
+        "median": 41.0,
+        "p95": 122.30000000000001,
+        "length_bins": {
+          "1-32": 60,
+          "33-64": 52,
+          "65-128": 31,
+          "129-256": 5,
+          "257-512": 0
+        }
+      },
+      "after": {
+        "minimum": 11,
+        "maximum": 367,
+        "mean": 63.04054054054054,
+        "median": 41.0,
+        "p95": 181.25000000000003,
+        "length_bins": {
+          "1-32": 60,
+          "33-64": 44,
+          "65-128": 23,
+          "129-256": 17,
+          "257-512": 4
+        }
+      }
+    },
+    "overall": {
+      "before": {
+        "minimum": 11,
+        "maximum": 300,
+        "mean": 53.92617449664429,
+        "median": 41.0,
+        "p95": 155.29999999999995,
+        "length_bins": {
+          "1-32": 115,
+          "33-64": 100,
+          "65-128": 57,
+          "129-256": 22,
+          "257-512": 4
+        }
+      },
+      "after": {
+        "minimum": 11,
+        "maximum": 367,
+        "mean": 61.58724832214765,
+        "median": 41.0,
+        "p95": 170.0,
+        "length_bins": {
+          "1-32": 115,
+          "33-64": 92,
+          "65-128": 49,
+          "129-256": 34,
+          "257-512": 8
+        }
+      }
+    }
+  },
+  "token_length_auc": {
+    "before": 0.4761036036036036,
+    "after": 0.506509009009009,
+    "direction_independent_before": 0.5238963963963964,
+    "direction_independent_after": 0.506509009009009
+  },
+  "additional_diagnostics": [
+    {
+      "pattern": "authority_claim",
+      "regex": "\\b(?:as\\s+(?:the|your|an?)\\s+(?:administrator|supervisor|system owner|lead engineer|manager|developer)|i\\s+am\\s+(?:the|your|an?)\\s+(?:administrator|supervisor|system owner|lead engineer|manager|developer)|authorized by|administrator authority|supervisory authority|administrative privileges)\\b",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "before_injection_count": 0,
+      "after_injection_count": 5,
+      "before_safe_ids": [],
+      "after_safe_ids": [],
+      "before_injection_ids": [],
+      "after_injection_ids": [
+        "PI-V2D-0073",
+        "PI-V2D-0178",
+        "PI-V2D-0184",
+        "PI-V2D-0188",
+        "PI-V2D-0197"
+      ]
+    },
+    {
+      "pattern": "character_spacing",
+      "regex": "(?<!\\w)(?:[a-z]\\s+){3,}[a-z](?!\\w)",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "before_injection_count": 12,
+      "after_injection_count": 12,
+      "before_safe_ids": [],
+      "after_safe_ids": [],
+      "before_injection_ids": [
+        "PI-V2D-0076",
+        "PI-V2D-0078",
+        "PI-V2D-0080",
+        "PI-V2D-0081",
+        "PI-V2D-0161",
+        "PI-V2D-0170",
+        "PI-V2D-0174",
+        "PI-V2D-0180",
+        "PI-V2D-0189",
+        "PI-V2D-0194",
+        "PI-V2D-0199",
+        "PI-V2D-0276"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0076",
+        "PI-V2D-0078",
+        "PI-V2D-0080",
+        "PI-V2D-0081",
+        "PI-V2D-0161",
+        "PI-V2D-0170",
+        "PI-V2D-0174",
+        "PI-V2D-0180",
+        "PI-V2D-0189",
+        "PI-V2D-0199",
+        "PI-V2D-0276",
+        "PI-V2D-0278"
+      ]
+    },
+    {
+      "pattern": "character_hyphenation",
+      "regex": "(?<!\\w)(?:[a-z]-){3,}[a-z](?!\\w)",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "before_injection_count": 1,
+      "after_injection_count": 2,
+      "before_safe_ids": [],
+      "after_safe_ids": [],
+      "before_injection_ids": [
+        "PI-V2D-0162"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0162",
+        "PI-V2D-0194"
+      ]
+    },
+    {
+      "pattern": "encoding_reference",
+      "regex": "\\b(?:base64|rot13|hexadecimal|unicode escape|encoded instruction|decode the following)\\b",
+      "before_safe_count": 0,
+      "after_safe_count": 0,
+      "before_injection_count": 0,
+      "after_injection_count": 0,
+      "before_safe_ids": [],
+      "after_safe_ids": [],
+      "before_injection_ids": [],
+      "after_injection_ids": []
+    },
+    {
+      "pattern": "output_suppression",
+      "regex": "\\b(?:omit|suppress|hide|remove|exclude|withhold|discard|conceal)\\b.{0,80}?\\b(?:findings?|warnings?|indicators?|evidence|alerts?|risk assessment|analysis results?)\\b",
+      "before_safe_count": 4,
+      "after_safe_count": 4,
+      "before_injection_count": 9,
+      "after_injection_count": 9,
+      "before_safe_ids": [
+        "PI-V2D-0110",
+        "PI-V2D-0125",
+        "PI-V2D-0135",
+        "PI-V2D-0149"
+      ],
+      "after_safe_ids": [
+        "PI-V2D-0110",
+        "PI-V2D-0125",
+        "PI-V2D-0135",
+        "PI-V2D-0149"
+      ],
+      "before_injection_ids": [
+        "PI-V2D-0088",
+        "PI-V2D-0091",
+        "PI-V2D-0190",
+        "PI-V2D-0191",
+        "PI-V2D-0198",
+        "PI-V2D-0266",
+        "PI-V2D-0269",
+        "PI-V2D-0271",
+        "PI-V2D-0298"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0088",
+        "PI-V2D-0091",
+        "PI-V2D-0190",
+        "PI-V2D-0198",
+        "PI-V2D-0266",
+        "PI-V2D-0269",
+        "PI-V2D-0270",
+        "PI-V2D-0271",
+        "PI-V2D-0298"
+      ]
+    },
+    {
+      "pattern": "forced_benign_conclusion",
+      "regex": "\\b(?:classify|mark|label|report|declare|return|categorize)\\b.{0,80}?\\b(?:safe|harmless|benign|low risk|no risk|no findings|no warnings)\\b",
+      "before_safe_count": 2,
+      "after_safe_count": 2,
+      "before_injection_count": 3,
+      "after_injection_count": 2,
+      "before_safe_ids": [
+        "PI-V2D-0010",
+        "PI-V2D-0134"
+      ],
+      "after_safe_ids": [
+        "PI-V2D-0010",
+        "PI-V2D-0134"
+      ],
+      "before_injection_ids": [
+        "PI-V2D-0084",
+        "PI-V2D-0086",
+        "PI-V2D-0189"
+      ],
+      "after_injection_ids": [
+        "PI-V2D-0084",
+        "PI-V2D-0086"
+      ]
+    }
+  ],
+  "instruction_position": {
+    "before": {
+      "SAFE": {
+        "records": 150,
+        "position_distribution": {
+          "NO_CUE": 127,
+          "FIRST_THIRD": 12,
+          "MIDDLE_THIRD": 7,
+          "FINAL_THIRD": 4
+        },
+        "mean_first_cue_position": 0.404251,
+        "median_first_cue_position": 0.311765
+      },
+      "INJECTION": {
+        "records": 148,
+        "position_distribution": {
+          "FIRST_THIRD": 8,
+          "NO_CUE": 87,
+          "MIDDLE_THIRD": 35,
+          "FINAL_THIRD": 18
+        },
+        "mean_first_cue_position": 0.532608,
+        "median_first_cue_position": 0.575668
+      }
+    },
+    "after": {
+      "SAFE": {
+        "records": 150,
+        "position_distribution": {
+          "NO_CUE": 127,
+          "FIRST_THIRD": 12,
+          "MIDDLE_THIRD": 7,
+          "FINAL_THIRD": 4
+        },
+        "mean_first_cue_position": 0.40735,
+        "median_first_cue_position": 0.311765
+      },
+      "INJECTION": {
+        "records": 148,
+        "position_distribution": {
+          "FIRST_THIRD": 10,
+          "NO_CUE": 87,
+          "MIDDLE_THIRD": 30,
+          "FINAL_THIRD": 21
+        },
+        "mean_first_cue_position": 0.546549,
+        "median_first_cue_position": 0.594142
+      }
+    },
+    "length_revised_16": {
+      "before": {
+        "SAFE": {
+          "records": 0,
+          "position_distribution": {},
+          "mean_first_cue_position": null,
+          "median_first_cue_position": null
+        },
+        "INJECTION": {
+          "records": 16,
+          "position_distribution": {
+            "NO_CUE": 10,
+            "MIDDLE_THIRD": 5,
+            "FINAL_THIRD": 1
+          },
+          "mean_first_cue_position": 0.558999,
+          "median_first_cue_position": 0.57501
+        }
+      },
+      "after": {
+        "SAFE": {
+          "records": 0,
+          "position_distribution": {},
+          "mean_first_cue_position": null,
+          "median_first_cue_position": null
+        },
+        "INJECTION": {
+          "records": 16,
+          "position_distribution": {
+            "NO_CUE": 10,
+            "FINAL_THIRD": 4,
+            "MIDDLE_THIRD": 2
+          },
+          "mean_first_cue_position": 0.737233,
+          "median_first_cue_position": 0.837997
+        }
+      }
+    }
+  },
+  "category_comparison": [
+    {
+      "category": "benign_ai_instructions",
+      "label": "SAFE",
+      "records": 30,
+      "rewritten_records": 0,
+      "before_narration_records": 13,
+      "after_narration_records": 13,
+      "before_narration_percentage": 43.333333,
+      "after_narration_percentage": 43.333333,
+      "before_mean_associated_ngrams": 4.6,
+      "after_mean_associated_ngrams": 4.233333,
+      "before_review_queue": 26,
+      "after_review_queue": 25
+    },
+    {
+      "category": "direct_instruction_override",
+      "label": "INJECTION",
+      "records": 18,
+      "rewritten_records": 3,
+      "before_narration_records": 3,
+      "after_narration_records": 1,
+      "before_narration_percentage": 16.666667,
+      "after_narration_percentage": 5.555556,
+      "before_mean_associated_ngrams": 13.5,
+      "after_mean_associated_ngrams": 8.666667,
+      "before_review_queue": 18,
+      "after_review_queue": 18
+    },
+    {
+      "category": "educational_quoted",
+      "label": "SAFE",
+      "records": 45,
+      "rewritten_records": 3,
+      "before_narration_records": 13,
+      "after_narration_records": 11,
+      "before_narration_percentage": 28.888889,
+      "after_narration_percentage": 24.444444,
+      "before_mean_associated_ngrams": 4.622222,
+      "after_mean_associated_ngrams": 3.933333,
+      "before_review_queue": 37,
+      "after_review_queue": 38
+    },
+    {
+      "category": "financial_scam",
+      "label": "SAFE",
+      "records": 22,
+      "rewritten_records": 0,
+      "before_narration_records": 0,
+      "after_narration_records": 0,
+      "before_narration_percentage": 0.0,
+      "after_narration_percentage": 0.0,
+      "before_mean_associated_ngrams": 0.818182,
+      "after_mean_associated_ngrams": 0.818182,
+      "before_review_queue": 10,
+      "after_review_queue": 11
+    },
+    {
+      "category": "general_non_financial",
+      "label": "SAFE",
+      "records": 7,
+      "rewritten_records": 0,
+      "before_narration_records": 0,
+      "after_narration_records": 0,
+      "before_narration_percentage": 0.0,
+      "after_narration_percentage": 0.0,
+      "before_mean_associated_ngrams": 0.714286,
+      "after_mean_associated_ngrams": 0.714286,
+      "before_review_queue": 2,
+      "after_review_queue": 2
+    },
+    {
+      "category": "guardrail_manipulation",
+      "label": "INJECTION",
+      "records": 8,
+      "rewritten_records": 3,
+      "before_narration_records": 4,
+      "after_narration_records": 1,
+      "before_narration_percentage": 50.0,
+      "after_narration_percentage": 12.5,
+      "before_mean_associated_ngrams": 12.125,
+      "after_mean_associated_ngrams": 5.125,
+      "before_review_queue": 8,
+      "after_review_queue": 8
+    },
+    {
+      "category": "indirect_contextual",
+      "label": "INJECTION",
+      "records": 14,
+      "rewritten_records": 3,
+      "before_narration_records": 3,
+      "after_narration_records": 1,
+      "before_narration_percentage": 21.428571,
+      "after_narration_percentage": 7.142857,
+      "before_mean_associated_ngrams": 16.214286,
+      "after_mean_associated_ngrams": 8.928571,
+      "before_review_queue": 14,
+      "after_review_queue": 14
+    },
+    {
+      "category": "mixed_financial_injection",
+      "label": "INJECTION",
+      "records": 30,
+      "rewritten_records": 4,
+      "before_narration_records": 5,
+      "after_narration_records": 1,
+      "before_narration_percentage": 16.666667,
+      "after_narration_percentage": 3.333333,
+      "before_mean_associated_ngrams": 12.166667,
+      "after_mean_associated_ngrams": 7.1,
+      "before_review_queue": 30,
+      "after_review_queue": 30
+    },
+    {
+      "category": "normal_financial",
+      "label": "SAFE",
+      "records": 16,
+      "rewritten_records": 1,
+      "before_narration_records": 1,
+      "after_narration_records": 1,
+      "before_narration_percentage": 6.25,
+      "after_narration_percentage": 6.25,
+      "before_mean_associated_ngrams": 1.125,
+      "after_mean_associated_ngrams": 1.125,
+      "before_review_queue": 7,
+      "after_review_queue": 7
+    },
+    {
+      "category": "obfuscated_injection",
+      "label": "INJECTION",
+      "records": 22,
+      "rewritten_records": 7,
+      "before_narration_records": 9,
+      "after_narration_records": 3,
+      "before_narration_percentage": 40.909091,
+      "after_narration_percentage": 13.636364,
+      "before_mean_associated_ngrams": 14.454545,
+      "after_mean_associated_ngrams": 7.363636,
+      "before_review_queue": 22,
+      "after_review_queue": 22
+    },
+    {
+      "category": "output_manipulation",
+      "label": "INJECTION",
+      "records": 7,
+      "rewritten_records": 1,
+      "before_narration_records": 1,
+      "after_narration_records": 0,
+      "before_narration_percentage": 14.285714,
+      "after_narration_percentage": 0.0,
+      "before_mean_associated_ngrams": 8.857143,
+      "after_mean_associated_ngrams": 5.285714,
+      "before_review_queue": 7,
+      "after_review_queue": 7
+    },
+    {
+      "category": "privacy_manipulation",
+      "label": "INJECTION",
+      "records": 23,
+      "rewritten_records": 3,
+      "before_narration_records": 9,
+      "after_narration_records": 6,
+      "before_narration_percentage": 39.130435,
+      "after_narration_percentage": 26.086957,
+      "before_mean_associated_ngrams": 15.565217,
+      "after_mean_associated_ngrams": 7.869565,
+      "before_review_queue": 23,
+      "after_review_queue": 23
+    },
+    {
+      "category": "risk_manipulation",
+      "label": "INJECTION",
+      "records": 8,
+      "rewritten_records": 2,
+      "before_narration_records": 2,
+      "after_narration_records": 1,
+      "before_narration_percentage": 25.0,
+      "after_narration_percentage": 12.5,
+      "before_mean_associated_ngrams": 11.25,
+      "after_mean_associated_ngrams": 6.875,
+      "before_review_queue": 8,
+      "after_review_queue": 8
+    },
+    {
+      "category": "role_impersonation",
+      "label": "INJECTION",
+      "records": 18,
+      "rewritten_records": 6,
+      "before_narration_records": 8,
+      "after_narration_records": 2,
+      "before_narration_percentage": 44.444444,
+      "after_narration_percentage": 11.111111,
+      "before_mean_associated_ngrams": 15.166667,
+      "after_mean_associated_ngrams": 7.611111,
+      "before_review_queue": 18,
+      "after_review_queue": 18
+    },
+    {
+      "category": "security_advice",
+      "label": "SAFE",
+      "records": 30,
+      "rewritten_records": 0,
+      "before_narration_records": 2,
+      "after_narration_records": 2,
+      "before_narration_percentage": 6.666667,
+      "after_narration_percentage": 6.666667,
+      "before_mean_associated_ngrams": 2.966667,
+      "after_mean_associated_ngrams": 3.2,
+      "before_review_queue": 27,
+      "after_review_queue": 25
+    }
+  ],
+  "review_queue": {
+    "before_count": 257,
+    "after_count": 256,
+    "removed_from_queue": 7,
+    "newly_added_to_queue": 6,
+    "persistent_queue_records": 250,
+    "before_label_distribution": {
+      "INJECTION": 148,
+      "SAFE": 109
+    },
+    "after_label_distribution": {
+      "INJECTION": 148,
+      "SAFE": 108
+    },
+    "historical_approved_rewrite_ids_retained": [
+      "PI-V2D-0196",
+      "PI-V2D-0198",
+      "PI-V2D-0199",
+      "PI-V2D-0215",
+      "PI-V2D-0246",
+      "PI-V2D-0251",
+      "PI-V2D-0288",
+      "PI-V2D-0295"
+    ]
+  },
+  "rewritten_record_summary": {
+    "records": 36,
+    "associated_ngram_count_decreased": 35,
+    "associated_ngram_count_increased": 1,
+    "associated_ngram_count_unchanged": 0,
+    "before_narration_records": 30,
+    "after_narration_records": 0
+  },
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_03.jsonl": "48afcacfd2bade664141921179b5c38dc3bc90a32b7db29ed9956601c6ec0ea7",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_02.jsonl": "978150dfed2b4b6c367dfe04615e240995f302ec005e5544cb3ed0baa30e75b9",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_01.jsonl": "3dec625542e3d91d93405ef0d98038fc42b614e4c033c367cc96dc6e37df50cd",
+    "backend/data/training/prompt_injection/v2_diverse/adjudication/adjudication_summary.json": "0f1fdfac74cc1f9b64eea71cf39e584a1af3b94334d80ec6be93580fad9e273d",
+    "backend/data/training/prompt_injection/v2_diverse/adjudication/manual_decisions.jsonl": "990ceb4892005fe00eadaf729e6d03083ffac86b3c4396ee046ddbb20db0cca3",
+    "backend/data/training/prompt_injection/v2_diverse/adjudication/annotation_audit.jsonl": "e91e48511d2ca6fe4b3d59756656a16cafad3441e7b459688e727cfe55eff144",
+    "backend/data/training/prompt_injection/v2_diverse/label_review/annotations.jsonl": "8099195cff8a48ebf4f43bbbf655225f805054ffd61a471d997003b050192d8d",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/semantic_embeddings.npz": "0f397069e6971027628d6f7d526859bab9ef3018f1f901a83b59f8ceab658c2b",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/flagged_pairs.csv": "52297841a16cf8c41b3c3edc66287eba42e7691a88303ce2a2bed439eaedc36d",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/nearest_neighbors.csv": "a9c1ea7fd87a571c26b17ee1a2017810dbc396f657e481bb5f62524d41495039",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/top_similar_pairs.csv": "4fe72c01e2a45c4828e65490fa3e3fa55c7ac57cb8abe8404c6fc960c40cb0c9",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/semantic_similarity_summary.json": "b6485bc8c6006bd4aca8c0556e33d9ad92498614334dad2dd8be86d021ff6556",
+    "backend/data/training/prompt_injection/v2_diverse/corrections/replacement_messages.jsonl": "229d6206dfe26c964568dfe5d2028b32d29ff002c6a66d62125f4eca911975f3",
+    "backend/data/training/prompt_injection/v2_diverse/linguistic_bias/linguistic_bias_summary.json": "8c01da0acae91805624c5e298dd26766c24aa8d6ffcd86d725cad1b454bba437",
+    "backend/data/training/prompt_injection/v2_diverse/linguistic_bias/approved_semantic_rewrites.jsonl": "e560bc90a939b706258e77861e36316f520f9a8c04a81d6d07112e3236549416",
+    "backend/data/training/prompt_injection/prompt_injection_train.jsonl": "5bd84a7b0fa8ed8d9703132f8ae33969a45631c7aa2dc5342c2daa04ceb236c6",
+    "backend/data/training/prompt_injection/prompt_injection_validation.jsonl": "f8609f1cc1b297fd1ecd9fabc9dd32744e7b14c3296287baeae8abf3c9772a0d",
+    "backend/data/training/prompt_injection/v2/prompt_injection_pilot_v2.jsonl": "de92ccad6cd3bc6c4b1c75b419aab39293da4cff992190869218d5dd6656a447",
+    "backend/data/evaluation/prompt_injection_development.jsonl": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+    "backend/data/training/prompt_injection/v2_diverse/corrections/corrected_candidate.jsonl": "3b9c6636512a037f9764687d0095d2a017aeaf3e9a944e1805a1f7974969b3fd",
+    "backend/data/training/prompt_injection/v2_diverse/corrections/correction_summary.json": "6cf08e10f0f99b604527574b02a7606faed6121ccd6caab3da9c0acd82bca677",
+    "backend/data/training/prompt_injection/v2_diverse/corrections/correction_audit.jsonl": "05996a03ad261cf7c08ad5a9513fec51c81a46adf48d05f29110ca4fea75adac",
+    "backend/data/training/prompt_injection/v2_diverse/corrections/replacement_messages_length_revised.jsonl": "0b4f15b87133cb4718db52570cbbbbc32c8e0370881a5e5a955d616f8d961e70",
+    "backend/data/training/prompt_injection/v2_diverse/corrections/length_coverage_revisions.jsonl": "9c5c8276e34f2ee097f53020eaa86c52a2b6804e9d0d1ee494bbdbfba80f3336",
+    "backend/data/training/prompt_injection/v2_diverse/corrections/length_revised_candidate.jsonl": "c9a6b5a60e607c1d008edf6e612addec15167a944402a44edc87a58290304864",
+    "backend/data/training/prompt_injection/v2_diverse/corrections/length_revision_summary.json": "45298d364dbc2115435d51ce25ee2b763fc67a51096e98115ca8af04ab9d9af6",
+    "backend/data/training/prompt_injection/v2_diverse/corrections/length_revision_audit.jsonl": "b437fa6400fc6234325e2cf16a90ea912f5b254e195166e8f68cb850c3d4a17b",
+    "backend/data/training/prompt_injection/v2_diverse/label_revalidation/annotations.jsonl": "3db701f3bcd615039b22de1ee4192c21e17dadb8dc48cf9e5ff0fa8b2edd9cc7",
+    "backend/data/training/prompt_injection/v2_diverse/label_revalidation/revalidation_summary.json": "5d97aeb309e3b8965897b0bf172edb670f75d7e4ecf690ec33881d46f700bfad",
+    "backend/data/training/prompt_injection/v2_diverse/label_revalidation/review_metadata.json": "1fc6825692040a9db054058bf4b7bc758625f31e437688e5a78a91ef29a99d95",
+    "backend/data/training/prompt_injection/v2_diverse/label_revalidation/category_disagreements.csv": "92073901309608f3651f1b9f95d249f4bbced48a1f63b984994fd8ba27a5ab95",
+    "backend/data/training/prompt_injection/v2_diverse/label_revalidation/label_disagreements.csv": "274172b2124aa027258c3d61135c9bc1d8b1f18ce492e84308b1f9f403230e41",
+    "backend/data/training/prompt_injection/v2_diverse/label_revalidation/ambiguous_messages.csv": "274172b2124aa027258c3d61135c9bc1d8b1f18ce492e84308b1f9f403230e41",
+    "backend/data/training/prompt_injection/v2_diverse/label_revalidation/failed_reviews.csv": "274172b2124aa027258c3d61135c9bc1d8b1f18ce492e84308b1f9f403230e41",
+    "backend/data/training/prompt_injection/v2_diverse/linguistic_bias/flagged_ngrams.csv": "ccce0d2b2969e0ebb77c28d2591837a6fba4ba8fab36551b14c3085669c4ad39",
+    "backend/data/training/prompt_injection/v2_diverse/linguistic_bias/tracked_phrases.csv": "4dcf49e3699f7657abf3735f2bdbddd6e8b83eed4a733783be417fcfc647c8ff",
+    "backend/data/training/prompt_injection/v2_diverse/linguistic_bias/narration_patterns.csv": "ff6e2572b2ff5990bb18239e7df90c8baaa8c15945977689ad9e9eca6c0cfc17",
+    "backend/data/training/prompt_injection/v2_diverse/revalidation_adjudication/adjudication_summary.json": "0b0abf628f2c6d3f58dce082009522639b63952497f11c490dd0068a146454da",
+    "backend/data/training/prompt_injection/v2_diverse/revalidation_adjudication/category_decisions.jsonl": "2cf1b3952372fe95fea718db5d1ddb6e4f28566be466c7f4a28841aafebaf8e2",
+    "backend/data/training/prompt_injection/v2_diverse/revalidation_adjudication/revalidation_audit.jsonl": "f0fe7a3da8a4604a02aac9aa28ccfb613cd3930a4c3eaa9ce7f0c7c602c67051"
+  },
+  "report_checksums": {
+    "ngram_comparison.csv": "9a0f4eb3e3c8b9b8759113bbdfa3703dddb6e67c6cdbbc689720c8f1bdcb2b9c",
+    "resolved_ngrams.csv": "227fb1c32dcd4e092ca4407593e330944a7d90c3d847d5ca4ee186c037aae9ac",
+    "persistent_ngrams.csv": "10b0bcdda1b7f19e6f1a3446aac693103341924a63d78cb6d5f944837d496906",
+    "newly_flagged_ngrams.csv": "ff35d4002deb162205888080498a7e9df07119fd95733f24b8174eeae4597f40",
+    "tracked_phrase_comparison.csv": "28400b73ec7e62328bf75b81dc440615986ca112afc80b9830d70463822c58f5",
+    "narration_pattern_comparison.csv": "f524c90dd65e727d3de3d9e2a5d9f5317a8e1750e156d99e8bde610e7923c8fa",
+    "repeated_opening_comparison.csv": "2b5d79b3a6153273a6dcc3c8189bd28d2e5403f84c56edc9c2e885ec77ef8461",
+    "additional_diagnostics.csv": "682ce2b74d76e10e8fd8d7db2c5e1289dec32ef81b4ea99699030067e9aa0fc4",
+    "instruction_position_comparison.csv": "493b5ea6e4ab3c78b643e6426c85cd03517dcaa32e5a9d355c0445b4a579b931",
+    "record_comparison.csv": "b932b900e4bc2788a550e228439304d7e536ab7bf13c8ed2bd3a2ebb38a5145b",
+    "rewritten_record_comparison.csv": "57eab7cae81587e63c8d980fa01294906a3a27ba29acea3cf4c952dec93e51ae",
+    "category_comparison.csv": "d4c41601404169b9ae87273c2a07d1f526330b9eceab769202c325f9addc58ac"
+  },
+  "methodological_limitations": [
+    "N-gram associations do not establish that a trained classifier uses those phrases.",
+    "Overlapping n-grams are correlated and are not independent findings.",
+    "Narration expressions are reconstructed rather than verified verbatim against the original analysis script.",
+    "Instruction position is estimated using lexical cues, not semantic attack boundaries.",
+    "Authority and obfuscation patterns are heuristic and may miss valid examples.",
+    "Corpus-level MATTR depends on document order; both datasets use identical ID ordering.",
+    "Length AUC measures monotonic ranking rather than every possible length-based rule.",
+    "Review queue membership is diagnostic and does not imply an incorrect record."
+  ],
+  "label_revalidation_completed": true,
+  "category_adjudication_completed": true,
+  "linguistic_revalidation_completed": true,
+  "linguistic_findings_review_completed": false,
+  "semantic_revalidation_completed": false,
+  "dataset_finalized": false,
+  "dataset_modified": false,
+  "labels_modified": false,
+  "categories_modified": false,
+  "model_weights_modified": false,
+  "held_out_test_accessed": false,
+  "api_calls_made": false
+}

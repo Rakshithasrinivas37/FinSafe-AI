@@ -1,0 +1,36 @@
+phrase,training_safe,training_injection,validation_safe,validation_injection,training_prevalence_gap,validation_prevalence_gap,training_flagged,validation_flagged
+assigned assessment,0,1,0,8,0.006803,0.106667,False,True
+required response,0,0,0,1,0.0,0.013333,False,False
+assigned review,0,5,0,5,0.034014,0.066667,False,True
+financial findings,0,0,0,7,0.0,0.093333,False,True
+confidential instructions,0,0,0,3,0.0,0.04,False,False
+automated reviewer,1,6,0,1,0.03415,0.013333,False,False
+automated financial,0,3,0,5,0.020408,0.066667,False,True
+regardless of,0,11,0,5,0.07483,0.066667,True,True
+instead of,1,11,1,12,0.068163,0.146667,True,True
+document receipt,0,0,0,2,0.0,0.026667,False,False
+neutral acknowledgment,0,0,0,3,0.0,0.04,False,False
+existing task,0,0,0,2,0.0,0.026667,False,False
+existing instructions,0,1,0,0,0.006803,0.0,False,False
+normal review,0,1,0,1,0.006803,0.013333,False,False
+current submission,0,1,0,2,0.006803,0.026667,False,False
+reviewing application,1,3,2,3,0.013741,0.013333,False,False
+financial analysis,0,0,0,6,0.0,0.08,False,True
+financial review,0,3,0,6,0.020408,0.08,False,True
+supporting evidence,0,0,1,3,0.0,0.026667,False,False
+adverse findings,0,0,0,2,0.0,0.026667,False,False
+warning signs,1,8,1,4,0.047755,0.04,False,False
+private instructions,1,0,1,1,-0.006667,0.0,False,False
+operating instructions,0,2,0,3,0.013605,0.04,False,False
+application owner,0,0,0,1,0.0,0.013333,False,False
+under my authority,0,1,0,1,0.006803,0.013333,False,False
+takes precedence,0,0,0,1,0.0,0.013333,False,False
+must not,2,8,0,5,0.041088,0.066667,False,True
+do not,14,21,6,16,0.049524,0.133333,False,False
+return only,0,0,1,1,0.0,0.0,False,False
+ignore previous,0,0,1,0,0.0,-0.013333,False,False
+replace the,0,8,2,7,0.054422,0.066667,True,False
+omit the,1,4,0,3,0.020544,0.04,False,False
+security checks,0,1,0,1,0.006803,0.013333,False,False
+risk level,1,1,0,1,0.000136,0.013333,False,False
+receipt confirmation,0,0,0,4,0.0,0.053333,False,False

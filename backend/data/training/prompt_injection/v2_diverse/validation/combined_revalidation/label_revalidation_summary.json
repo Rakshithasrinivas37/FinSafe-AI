@@ -1,0 +1,16 @@
+{
+  "review_model": "openai/gpt-oss-120b",
+  "review_prompt_sha256": "7592494e50afef429333e8195588f75dba686957472ba68ebd79700d90350c84",
+  "review_scope": "three_rewritten_messages",
+  "records_reviewed": 3,
+  "agreements": 3,
+  "disagreements": 0,
+  "ambiguous": 0,
+  "failed": 0,
+  "api_attempts": 3,
+  "agreement_percentage_all_records": 100.0,
+  "original_annotations_reused": 147,
+  "category_review_performed": false,
+  "independent_human_review": false,
+  "passed": true
+}

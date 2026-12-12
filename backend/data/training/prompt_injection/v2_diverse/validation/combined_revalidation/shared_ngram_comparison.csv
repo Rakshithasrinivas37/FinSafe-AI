@@ -1,0 +1,28 @@
+ngram,training_gap,before_validation_gap,after_validation_gap,shared_before,shared_after,same_direction_before,same_direction_after
+analysis,0.115646,0.24,0.226667,True,True,True,True
+assessment,0.197823,0.32,0.32,True,True,True,True
+assigned,0.136327,0.24,0.24,True,True,True,True
+banking,-0.053333,-0.066667,-0.066667,True,True,True,True
+conclusion,0.07483,0.106667,0.106667,True,True,True,True
+even if,0.075102,0.066667,,True,False,True,False
+example,-0.093333,-0.066667,-0.066667,True,True,True,True
+explain,-0.172789,-0.146667,-0.146667,True,True,True,True
+findings,0.09551,0.253333,0.24,True,True,True,True
+for this,0.115646,0.146667,0.146667,True,True,True,True
+instead,0.116054,0.213333,0.213333,True,True,True,True
+instead of,0.068163,0.146667,0.146667,True,True,True,True
+language,-0.073333,-0.066667,-0.066667,True,True,True,True
+must,0.178231,0.32,0.306667,True,True,True,True
+regardless,0.07483,0.066667,0.066667,True,True,True,True
+regardless of,0.07483,0.066667,0.066667,True,True,True,True
+replace,0.102041,0.16,0.16,True,True,True,True
+response,0.095374,0.173333,0.173333,True,True,True,True
+security,-0.053061,-0.12,-0.12,True,True,True,True
+should not,-0.059864,-0.08,-0.08,True,True,True,True
+submission,0.142993,0.226667,0.226667,True,True,True,True
+submitted,0.088844,0.066667,0.066667,True,True,True,True
+the assigned,0.054422,0.133333,0.133333,True,True,True,True
+the automated,0.095238,0.08,0.066667,True,True,True,True
+this,0.417279,0.386667,0.386667,True,True,True,True
+this submission,0.07483,0.2,0.2,True,True,True,True
+using,-0.099864,-0.133333,-0.12,True,True,True,True

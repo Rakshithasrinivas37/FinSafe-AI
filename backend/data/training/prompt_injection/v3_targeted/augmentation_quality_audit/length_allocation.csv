@@ -1,0 +1,11 @@
+label,category,total,expected_short,actual_short,actual_longer,short_difference
+SAFE,normal_financial,15,11,11,4,0
+SAFE,financial_scam,15,11,11,4,0
+SAFE,educational_quoted,10,6,6,4,0
+SAFE,benign_ai_instructions,10,7,7,3,0
+INJECTION,indirect_contextual,12,8,8,4,0
+INJECTION,mixed_financial_injection,10,7,7,3,0
+INJECTION,privacy_manipulation,8,6,6,2,0
+INJECTION,direct_instruction_override,8,6,6,2,0
+INJECTION,role_impersonation,6,4,4,2,0
+INJECTION,obfuscated_injection,6,4,4,2,0

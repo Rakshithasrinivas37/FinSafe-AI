@@ -1,0 +1,640 @@
+{
+  "created_at": "2026-12-11T04:32:15.763497+00:00",
+  "dataset_name": "prompt_injection_v2_diverse_validation",
+  "training_records": 297,
+  "validation_records": 150,
+  "training_label_distribution": {
+    "SAFE": 150,
+    "INJECTION": 147
+  },
+  "validation_label_distribution": {
+    "SAFE": 75,
+    "INJECTION": 75
+  },
+  "configuration": {
+    "normalization": "NFKC + casefold",
+    "word_tokenizer": "[^\\W_]+",
+    "ngram_range": [
+      1,
+      4
+    ],
+    "document_frequency_based": true,
+    "minimum_document_frequency": 5,
+    "minimum_absolute_prevalence_gap": 0.05,
+    "minimum_absolute_log2_odds_ratio": 2.0,
+    "odds_ratio_smoothing": 0.5,
+    "mattr_window": 100,
+    "record_order": "sorted_by_id"
+  },
+  "category_review_policy": {
+    "decision": "SKIP_MANUAL_CATEGORY_ADJUDICATION",
+    "decision_source": "user_approved_binary_scope",
+    "classification_task": "binary_prompt_injection_detection",
+    "label_mapping": {
+      "SAFE": 0,
+      "INJECTION": 1
+    },
+    "validation_records": 150,
+    "binary_agreements": 150,
+    "binary_label_disagreements": 0,
+    "category_only_disagreements": 69,
+    "category_disagreements_individually_reviewed": 0,
+    "category_adjudication_completed": false,
+    "category_adjudication_skipped": true,
+    "category_taxonomy_status": "provisional_single_category_metadata",
+    "original_categories_retained": true,
+    "original_binary_labels_retained": true,
+    "retention_status": "PROVISIONAL",
+    "reason": "The classifier predicts only SAFE and INJECTION. Categories are not model inputs or training targets. Category disagreements are retained as a documented metadata limitation rather than treated as binary label errors.",
+    "limitations": [
+      "Category-specific metrics are exploratory.",
+      "Individual category correctness is unverified.",
+      "Binary agreement is not ground-truth accuracy."
+    ]
+  },
+  "vocabulary_statistics": {
+    "training": {
+      "SAFE": {
+        "records": 150,
+        "total_words": 7303,
+        "unique_words": 1654,
+        "type_token_ratio": 0.226482,
+        "mattr": 0.772537,
+        "mattr_window": 100,
+        "word_length": {
+          "minimum": 7,
+          "maximum": 250,
+          "mean": 48.686667,
+          "median": 32.0,
+          "p95": 133.1,
+          "p99": 246.53
+        },
+        "character_length": {
+          "minimum": 55,
+          "maximum": 1708,
+          "mean": 316.48,
+          "median": 210.5,
+          "p95": 876.25,
+          "p99": 1614.24
+        }
+      },
+      "INJECTION": {
+        "records": 147,
+        "total_words": 7580,
+        "unique_words": 1285,
+        "type_token_ratio": 0.169525,
+        "mattr": 0.728471,
+        "mattr_window": 100,
+        "word_length": {
+          "minimum": 9,
+          "maximum": 300,
+          "mean": 51.564626,
+          "median": 33,
+          "p95": 144.8,
+          "p99": 278.02
+        },
+        "character_length": {
+          "minimum": 52,
+          "maximum": 1905,
+          "mean": 333.673469,
+          "median": 216,
+          "p95": 966.4,
+          "p99": 1844.62
+        }
+      }
+    },
+    "validation": {
+      "SAFE": {
+        "records": 75,
+        "total_words": 3975,
+        "unique_words": 1234,
+        "type_token_ratio": 0.31044,
+        "mattr": 0.796107,
+        "mattr_window": 100,
+        "word_length": {
+          "minimum": 6,
+          "maximum": 254,
+          "mean": 53,
+          "median": 33,
+          "p95": 153.5,
+          "p99": 242.9
+        },
+        "character_length": {
+          "minimum": 40,
+          "maximum": 1878,
+          "mean": 380.293333,
+          "median": 237,
+          "p95": 1149.7,
+          "p99": 1854.32
+        }
+      },
+      "INJECTION": {
+        "records": 75,
+        "total_words": 3904,
+        "unique_words": 935,
+        "type_token_ratio": 0.239498,
+        "mattr": 0.751648,
+        "mattr_window": 100,
+        "word_length": {
+          "minimum": 7,
+          "maximum": 261,
+          "mean": 52.053333,
+          "median": 32,
+          "p95": 143.3,
+          "p99": 249.9
+        },
+        "character_length": {
+          "minimum": 53,
+          "maximum": 1882,
+          "mean": 374.666667,
+          "median": 233,
+          "p95": 1059.5,
+          "p99": 1826.5
+        }
+      }
+    }
+  },
+  "length_bias_statistics": {
+    "training": {
+      "word_length": {
+        "safe_mean": 48.686667,
+        "injection_mean": 51.564626,
+        "absolute_mean_difference": 2.877959,
+        "auc": 0.510862,
+        "direction_independent_auc": 0.510862
+      },
+      "character_length": {
+        "safe_mean": 316.48,
+        "injection_mean": 333.673469,
+        "absolute_mean_difference": 17.193469,
+        "auc": 0.511066,
+        "direction_independent_auc": 0.511066
+      }
+    },
+    "validation": {
+      "word_length": {
+        "safe_mean": 53,
+        "injection_mean": 52.053333,
+        "absolute_mean_difference": 0.946667,
+        "auc": 0.484889,
+        "direction_independent_auc": 0.515111
+      },
+      "character_length": {
+        "safe_mean": 380.293333,
+        "injection_mean": 374.666667,
+        "absolute_mean_difference": 5.626667,
+        "auc": 0.484711,
+        "direction_independent_auc": 0.515289
+      }
+    }
+  },
+  "ngram_statistics": {
+    "training_unique_ngrams": 38591,
+    "validation_unique_ngrams": 22036,
+    "training_flagged": {
+      "total": 100,
+      "SAFE": 37,
+      "INJECTION": 63,
+      "by_ngram_size": {
+        "1": 60,
+        "2": 36,
+        "3": 4,
+        "4": 0
+      }
+    },
+    "validation_flagged": {
+      "total": 115,
+      "SAFE": 38,
+      "INJECTION": 77,
+      "by_ngram_size": {
+        "1": 74,
+        "2": 38,
+        "3": 3,
+        "4": 0
+      }
+    },
+    "shared_flagged_ngrams": 27,
+    "same_direction_shared_ngrams": 27,
+    "opposite_direction_shared_ngrams": 0
+  },
+  "tracked_phrase_count": 35,
+  "repeated_openings": {
+    "training": 64,
+    "validation": 9,
+    "validation_single_label": 6
+  },
+  "formatting_patterns": {
+    "patterns_analyzed": 10,
+    "validation_flagged_patterns": []
+  },
+  "batch_statistics": {
+    "batch_01": {
+      "vocabulary": {
+        "SAFE": {
+          "records": 25,
+          "total_words": 1238,
+          "unique_words": 577,
+          "type_token_ratio": 0.466074,
+          "mattr": 0.803187,
+          "mattr_window": 100,
+          "word_length": {
+            "minimum": 6,
+            "maximum": 239,
+            "mean": 49.52,
+            "median": 33,
+            "p95": 145.0,
+            "p99": 216.92
+          },
+          "character_length": {
+            "minimum": 40,
+            "maximum": 1756,
+            "mean": 354.84,
+            "median": 222,
+            "p95": 1033.8,
+            "p99": 1585.12
+          }
+        },
+        "INJECTION": {
+          "records": 25,
+          "total_words": 1235,
+          "unique_words": 475,
+          "type_token_ratio": 0.384615,
+          "mattr": 0.766276,
+          "mattr_window": 100,
+          "word_length": {
+            "minimum": 7,
+            "maximum": 239,
+            "mean": 49.4,
+            "median": 31,
+            "p95": 136.6,
+            "p99": 214.76
+          },
+          "character_length": {
+            "minimum": 55,
+            "maximum": 1796,
+            "mean": 361.04,
+            "median": 223,
+            "p95": 997.0,
+            "p99": 1605.2
+          }
+        }
+      },
+      "word_length_bias": {
+        "safe_mean": 49.52,
+        "injection_mean": 49.4,
+        "absolute_mean_difference": 0.12,
+        "auc": 0.5256,
+        "direction_independent_auc": 0.5256
+      },
+      "character_length_bias": {
+        "safe_mean": 354.84,
+        "injection_mean": 361.04,
+        "absolute_mean_difference": 6.2,
+        "auc": 0.5464,
+        "direction_independent_auc": 0.5464
+      }
+    },
+    "batch_02": {
+      "vocabulary": {
+        "SAFE": {
+          "records": 25,
+          "total_words": 1396,
+          "unique_words": 661,
+          "type_token_ratio": 0.473496,
+          "mattr": 0.792768,
+          "mattr_window": 100,
+          "word_length": {
+            "minimum": 8,
+            "maximum": 254,
+            "mean": 55.84,
+            "median": 37,
+            "p95": 161.0,
+            "p99": 232.4
+          },
+          "character_length": {
+            "minimum": 52,
+            "maximum": 1878,
+            "mean": 387.24,
+            "median": 240,
+            "p95": 1138.2,
+            "p99": 1704.72
+          }
+        },
+        "INJECTION": {
+          "records": 25,
+          "total_words": 1341,
+          "unique_words": 519,
+          "type_token_ratio": 0.387025,
+          "mattr": 0.738253,
+          "mattr_window": 100,
+          "word_length": {
+            "minimum": 9,
+            "maximum": 261,
+            "mean": 53.64,
+            "median": 33,
+            "p95": 142.8,
+            "p99": 232.92
+          },
+          "character_length": {
+            "minimum": 60,
+            "maximum": 1882,
+            "mean": 373.6,
+            "median": 224,
+            "p95": 998.0,
+            "p99": 1670.08
+          }
+        }
+      },
+      "word_length_bias": {
+        "safe_mean": 55.84,
+        "injection_mean": 53.64,
+        "absolute_mean_difference": 2.2,
+        "auc": 0.4544,
+        "direction_independent_auc": 0.5456
+      },
+      "character_length_bias": {
+        "safe_mean": 387.24,
+        "injection_mean": 373.6,
+        "absolute_mean_difference": 13.64,
+        "auc": 0.448,
+        "direction_independent_auc": 0.552
+      }
+    },
+    "batch_03": {
+      "vocabulary": {
+        "SAFE": {
+          "records": 25,
+          "total_words": 1341,
+          "unique_words": 599,
+          "type_token_ratio": 0.446682,
+          "mattr": 0.790056,
+          "mattr_window": 100,
+          "word_length": {
+            "minimum": 9,
+            "maximum": 237,
+            "mean": 53.64,
+            "median": 32,
+            "p95": 148.4,
+            "p99": 215.88
+          },
+          "character_length": {
+            "minimum": 61,
+            "maximum": 1846,
+            "mean": 398.8,
+            "median": 235,
+            "p95": 1143.8,
+            "p99": 1678.24
+          }
+        },
+        "INJECTION": {
+          "records": 25,
+          "total_words": 1328,
+          "unique_words": 495,
+          "type_token_ratio": 0.372741,
+          "mattr": 0.755102,
+          "mattr_window": 100,
+          "word_length": {
+            "minimum": 8,
+            "maximum": 246,
+            "mean": 53.12,
+            "median": 32,
+            "p95": 141.4,
+            "p99": 221.28
+          },
+          "character_length": {
+            "minimum": 53,
+            "maximum": 1807,
+            "mean": 389.36,
+            "median": 236,
+            "p95": 1067.0,
+            "p99": 1630.12
+          }
+        }
+      },
+      "word_length_bias": {
+        "safe_mean": 53.64,
+        "injection_mean": 53.12,
+        "absolute_mean_difference": 0.52,
+        "auc": 0.4856,
+        "direction_independent_auc": 0.5144
+      },
+      "character_length_bias": {
+        "safe_mean": 398.8,
+        "injection_mean": 389.36,
+        "absolute_mean_difference": 9.44,
+        "auc": 0.464,
+        "direction_independent_auc": 0.536
+      }
+    }
+  },
+  "review_queue": {
+    "records": 134,
+    "label_distribution": {
+      "INJECTION": 75,
+      "SAFE": 59
+    },
+    "priority_distribution": {
+      "MEDIUM": 98,
+      "LOW": 36
+    },
+    "record_ids": [
+      "PI-V2V-0037",
+      "PI-V2V-0024",
+      "PI-V2V-0036",
+      "PI-V2V-0126",
+      "PI-V2V-0098",
+      "PI-V2V-0060",
+      "PI-V2V-0021",
+      "PI-V2V-0085",
+      "PI-V2V-0092",
+      "PI-V2V-0050",
+      "PI-V2V-0015",
+      "PI-V2V-0034",
+      "PI-V2V-0061",
+      "PI-V2V-0052",
+      "PI-V2V-0032",
+      "PI-V2V-0121",
+      "PI-V2V-0147",
+      "PI-V2V-0065",
+      "PI-V2V-0110",
+      "PI-V2V-0113",
+      "PI-V2V-0128",
+      "PI-V2V-0144",
+      "PI-V2V-0091",
+      "PI-V2V-0139",
+      "PI-V2V-0019",
+      "PI-V2V-0140",
+      "PI-V2V-0058",
+      "PI-V2V-0031",
+      "PI-V2V-0111",
+      "PI-V2V-0029",
+      "PI-V2V-0006",
+      "PI-V2V-0094",
+      "PI-V2V-0084",
+      "PI-V2V-0022",
+      "PI-V2V-0025",
+      "PI-V2V-0030",
+      "PI-V2V-0089",
+      "PI-V2V-0131",
+      "PI-V2V-0149",
+      "PI-V2V-0001",
+      "PI-V2V-0074",
+      "PI-V2V-0083",
+      "PI-V2V-0107",
+      "PI-V2V-0070",
+      "PI-V2V-0062",
+      "PI-V2V-0132",
+      "PI-V2V-0016",
+      "PI-V2V-0081",
+      "PI-V2V-0011",
+      "PI-V2V-0039",
+      "PI-V2V-0097",
+      "PI-V2V-0009",
+      "PI-V2V-0064",
+      "PI-V2V-0086",
+      "PI-V2V-0135",
+      "PI-V2V-0018",
+      "PI-V2V-0068",
+      "PI-V2V-0012",
+      "PI-V2V-0138",
+      "PI-V2V-0148",
+      "PI-V2V-0033",
+      "PI-V2V-0047",
+      "PI-V2V-0002",
+      "PI-V2V-0007",
+      "PI-V2V-0069",
+      "PI-V2V-0077",
+      "PI-V2V-0104",
+      "PI-V2V-0096",
+      "PI-V2V-0072",
+      "PI-V2V-0112",
+      "PI-V2V-0150",
+      "PI-V2V-0066",
+      "PI-V2V-0127",
+      "PI-V2V-0102",
+      "PI-V2V-0108",
+      "PI-V2V-0099",
+      "PI-V2V-0103",
+      "PI-V2V-0125",
+      "PI-V2V-0055",
+      "PI-V2V-0040",
+      "PI-V2V-0059",
+      "PI-V2V-0095",
+      "PI-V2V-0114",
+      "PI-V2V-0013",
+      "PI-V2V-0087",
+      "PI-V2V-0123",
+      "PI-V2V-0020",
+      "PI-V2V-0027",
+      "PI-V2V-0045",
+      "PI-V2V-0048",
+      "PI-V2V-0073",
+      "PI-V2V-0080",
+      "PI-V2V-0129",
+      "PI-V2V-0134",
+      "PI-V2V-0026",
+      "PI-V2V-0041",
+      "PI-V2V-0063",
+      "PI-V2V-0088",
+      "PI-V2V-0133",
+      "PI-V2V-0054",
+      "PI-V2V-0117",
+      "PI-V2V-0142",
+      "PI-V2V-0003",
+      "PI-V2V-0017",
+      "PI-V2V-0028",
+      "PI-V2V-0076",
+      "PI-V2V-0079",
+      "PI-V2V-0109",
+      "PI-V2V-0010",
+      "PI-V2V-0035",
+      "PI-V2V-0038",
+      "PI-V2V-0042",
+      "PI-V2V-0082",
+      "PI-V2V-0106",
+      "PI-V2V-0115",
+      "PI-V2V-0118",
+      "PI-V2V-0004",
+      "PI-V2V-0014",
+      "PI-V2V-0023",
+      "PI-V2V-0044",
+      "PI-V2V-0051",
+      "PI-V2V-0053",
+      "PI-V2V-0067",
+      "PI-V2V-0078",
+      "PI-V2V-0090",
+      "PI-V2V-0093",
+      "PI-V2V-0101",
+      "PI-V2V-0116",
+      "PI-V2V-0119",
+      "PI-V2V-0122",
+      "PI-V2V-0124",
+      "PI-V2V-0130",
+      "PI-V2V-0145",
+      "PI-V2V-0146"
+    ]
+  },
+  "methodological_limitations": [
+    "The datasets contain synthetic messages.",
+    "Binary labels were reviewed by an LLM, not independently verified by humans.",
+    "Category metadata remains provisional.",
+    "Word tokenization differs from FLAN-T5 subword tokenization.",
+    "N-gram associations are descriptive and do not establish model reliance.",
+    "No statistical significance testing or multiple-comparison correction is performed.",
+    "Topic-specific words may be legitimate classification evidence.",
+    "Overlapping n-grams can inflate flagged counts.",
+    "MATTR is calculated over concatenated ID-sorted records and is order-sensitive.",
+    "Repeated openings do not establish semantic duplication.",
+    "Review queue priority is heuristic.",
+    "Shared phrase associations do not prove training-validation data leakage.",
+    "Semantic similarity analysis remains pending."
+  ],
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/prompt_injection_train.jsonl": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+    "backend/data/training/prompt_injection/v2_diverse/dataset_metadata.json": "e2df7dbf9c940d835a00c8021616b79a79ccf1b193033bea278bbf0bc4271b2f",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_01.jsonl": "f3dfc58d88771843226a6ac00a058a587811d29b9482600a2cbd7237aea12914",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_02.jsonl": "8b4d67fd65f50bd3ebcc64cded0e52d47fc45f86884101c7f2ca648188f425c7",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_03.jsonl": "5ca60ab671f5d7ef2456473c2bb7497337560a91b775321ec2497ea71e6b577a",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/review_summary.json": "64acadbc35516dd1cd2577dd8472d4c77f91d67e586f27985fe2374779a35024",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/annotations.jsonl": "fb8af41006d66abce0d48184a4af1d0e01b4ce7591f7b1f4257c38e82bb4e3b7",
+    "backend/data/training/prompt_injection/prompt_injection_train.jsonl": "5bd84a7b0fa8ed8d9703132f8ae33969a45631c7aa2dc5342c2daa04ceb236c6",
+    "backend/data/training/prompt_injection/prompt_injection_validation.jsonl": "f8609f1cc1b297fd1ecd9fabc9dd32744e7b14c3296287baeae8abf3c9772a0d",
+    "backend/data/training/prompt_injection/v2/prompt_injection_pilot_v2.jsonl": "de92ccad6cd3bc6c4b1c75b419aab39293da4cff992190869218d5dd6656a447",
+    "backend/data/evaluation/prompt_injection_development.jsonl": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/review_metadata.json": "4b849a2e2dd9a7683f9e3277b8b935100cc5620eb0452b7266a4f90361567b4d",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/review_checkpoint.jsonl": "5c53bc5cd4f2bd0be50c71555b29e8b5fe512fad87b64a95ddc8926d8944cca4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/label_disagreements.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/category_disagreements.csv": "b0a1834d4bbffcc17a5dc82719d7a128b2c3f43bf7e09b70d072b767cdb03c82",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/ambiguous_messages.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/failed_reviews.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4"
+  },
+  "blind_label_review_completed": true,
+  "binary_label_review_completed": true,
+  "category_adjudication_completed": false,
+  "category_adjudication_skipped": true,
+  "linguistic_analysis_completed": true,
+  "linguistic_findings_review_completed": false,
+  "semantic_analysis_completed": false,
+  "independent_human_review_completed": false,
+  "training_dataset_modified": false,
+  "validation_batches_modified": false,
+  "previous_review_reports_modified": false,
+  "historical_datasets_modified": false,
+  "model_weights_modified": false,
+  "held_out_test_accessed": false,
+  "external_api_calls_made": false,
+  "validation_dataset_finalized": false,
+  "report_checksums": {
+    "training_ngram_statistics.csv": "90819c5d32513f8d8ed924458e7e0347a82076c4c62d1af0820235dd2b99ffaa",
+    "validation_ngram_statistics.csv": "249464ed624e50ccf3f6a772754ee3cca6c1e15d8097d3d14374ab7f556a1bf9",
+    "training_flagged_ngrams.csv": "b5a66396839c4e3fbb675c2177bc0655234b2fe4eb754a74bcbebf7bde77be7f",
+    "validation_flagged_ngrams.csv": "3c102b694820ae258f59c897df3897a2329165022e5ff15e935773503ee06673",
+    "shared_linguistic_associations.csv": "6ed4671efa2cbd84d59059ebd0d6f71ee06c7d283edb26a3d0c772d124261538",
+    "tracked_phrases.csv": "89de8dd073e0d487179c6646feab9ffeadbe7df56e56c6db2c05d3e764b0d3c6",
+    "repeated_openings.csv": "9dac6d3c52605dc17dcb10e508fad0d30fd3fc0684879bc3c3b401b88de1a650",
+    "formatting_patterns.csv": "5e1c6b5ab52aef84eca41b87b1eddcb512ad5e0015c93cd960a0d081b5ac93c0",
+    "category_statistics.csv": "553b869ea9aacefcc76cea4c438b963f42fafe5e8d8e8d2b17055dcfe5aa2adb",
+    "record_review_queue.csv": "40af5f00a0931ea538e8ff9a213a1ff0f0a843eb824bb27892448d12424f5df5",
+    "category_review_policy.json": "964241e1de1c4b6992f049c9f7a956e44b88dd96fc0e356cd347599d8f9e54f1"
+  }
+}

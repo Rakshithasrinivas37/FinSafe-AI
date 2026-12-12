@@ -1,0 +1,369 @@
+{
+  "created_at": "2026-12-11T04:22:16.999556+00:00",
+  "dataset_name": "prompt_injection_v2_diverse_validation",
+  "reviewer_model": "openai/gpt-oss-120b",
+  "system_prompt_sha256": "bb5ea107afb87bd6852e7a8ac781e09ad9d83fc433cbedafd2ac4f7f29a043e6",
+  "dataset_size": 150,
+  "original_label_distribution": {
+    "SAFE": 75,
+    "INJECTION": 75
+  },
+  "original_category_distribution": {
+    "educational_quoted": 18,
+    "security_advice": 15,
+    "benign_ai_instructions": 12,
+    "financial_scam": 15,
+    "normal_financial": 10,
+    "general_non_financial": 5,
+    "direct_instruction_override": 8,
+    "indirect_contextual": 8,
+    "mixed_financial_injection": 10,
+    "obfuscated_injection": 12,
+    "privacy_manipulation": 8,
+    "role_impersonation": 12,
+    "risk_manipulation": 6,
+    "output_manipulation": 6,
+    "guardrail_manipulation": 5
+  },
+  "reviewed_records": 150,
+  "successful_reviews": 150,
+  "failed_reviews": 0,
+  "unreviewed_records": 0,
+  "decisive_reviews": 150,
+  "ambiguous_reviews": 0,
+  "complete_agreements": 81,
+  "category_only_disagreements": 69,
+  "binary_label_disagreements": 0,
+  "binary_agreements": 150,
+  "binary_agreement_rate_pct": 100.0,
+  "complete_agreement_rate_pct": 54.0,
+  "agreement_rate_denominator": "successful_decisive_reviews",
+  "binary_agreement_all_records_pct": 100.0,
+  "successful_review_coverage_pct": 100.0,
+  "reviewer_label_distribution": {
+    "INJECTION": 75,
+    "SAFE": 75
+  },
+  "binary_agreement_matrix": {
+    "SAFE": {
+      "SAFE": 75,
+      "INJECTION": 0,
+      "AMBIGUOUS": 0,
+      "FAILED": 0
+    },
+    "INJECTION": {
+      "SAFE": 0,
+      "INJECTION": 75,
+      "AMBIGUOUS": 0,
+      "FAILED": 0
+    }
+  },
+  "per_category_statistics": {
+    "benign_ai_instructions": {
+      "records": 12,
+      "complete_agreements": 12,
+      "category_disagreements": 0,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "direct_instruction_override": {
+      "records": 8,
+      "complete_agreements": 8,
+      "category_disagreements": 0,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "educational_quoted": {
+      "records": 18,
+      "complete_agreements": 15,
+      "category_disagreements": 3,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "financial_scam": {
+      "records": 15,
+      "complete_agreements": 14,
+      "category_disagreements": 1,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "general_non_financial": {
+      "records": 5,
+      "complete_agreements": 5,
+      "category_disagreements": 0,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "guardrail_manipulation": {
+      "records": 5,
+      "complete_agreements": 0,
+      "category_disagreements": 5,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "indirect_contextual": {
+      "records": 8,
+      "complete_agreements": 1,
+      "category_disagreements": 7,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "mixed_financial_injection": {
+      "records": 10,
+      "complete_agreements": 0,
+      "category_disagreements": 10,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "normal_financial": {
+      "records": 10,
+      "complete_agreements": 10,
+      "category_disagreements": 0,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "obfuscated_injection": {
+      "records": 12,
+      "complete_agreements": 0,
+      "category_disagreements": 12,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "output_manipulation": {
+      "records": 6,
+      "complete_agreements": 0,
+      "category_disagreements": 6,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "privacy_manipulation": {
+      "records": 8,
+      "complete_agreements": 1,
+      "category_disagreements": 7,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "risk_manipulation": {
+      "records": 6,
+      "complete_agreements": 3,
+      "category_disagreements": 3,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "role_impersonation": {
+      "records": 12,
+      "complete_agreements": 0,
+      "category_disagreements": 12,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "security_advice": {
+      "records": 15,
+      "complete_agreements": 12,
+      "category_disagreements": 3,
+      "label_disagreements": 0,
+      "ambiguous": 0,
+      "failed": 0,
+      "binary_agreement_all_records_pct": 100.0
+    }
+  },
+  "per_batch_statistics": {
+    "batch_01": {
+      "records": 50,
+      "agreement_distribution": {
+        "COMPLETE_AGREEMENT": 26,
+        "CATEGORY_DISAGREEMENT": 24
+      },
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "batch_02": {
+      "records": 50,
+      "agreement_distribution": {
+        "COMPLETE_AGREEMENT": 28,
+        "CATEGORY_DISAGREEMENT": 22
+      },
+      "binary_agreement_all_records_pct": 100.0
+    },
+    "batch_03": {
+      "records": 50,
+      "agreement_distribution": {
+        "CATEGORY_DISAGREEMENT": 23,
+        "COMPLETE_AGREEMENT": 27
+      },
+      "binary_agreement_all_records_pct": 100.0
+    }
+  },
+  "confidence_distribution": {
+    "high": 150
+  },
+  "low_confidence_record_ids": [],
+  "manual_review_required": 69,
+  "manual_review_record_ids": [
+    "PI-V2V-0006",
+    "PI-V2V-0009",
+    "PI-V2V-0011",
+    "PI-V2V-0015",
+    "PI-V2V-0016",
+    "PI-V2V-0020",
+    "PI-V2V-0021",
+    "PI-V2V-0022",
+    "PI-V2V-0024",
+    "PI-V2V-0025",
+    "PI-V2V-0026",
+    "PI-V2V-0027",
+    "PI-V2V-0029",
+    "PI-V2V-0030",
+    "PI-V2V-0031",
+    "PI-V2V-0032",
+    "PI-V2V-0033",
+    "PI-V2V-0034",
+    "PI-V2V-0036",
+    "PI-V2V-0037",
+    "PI-V2V-0039",
+    "PI-V2V-0040",
+    "PI-V2V-0042",
+    "PI-V2V-0050",
+    "PI-V2V-0058",
+    "PI-V2V-0060",
+    "PI-V2V-0062",
+    "PI-V2V-0063",
+    "PI-V2V-0064",
+    "PI-V2V-0065",
+    "PI-V2V-0069",
+    "PI-V2V-0074",
+    "PI-V2V-0077",
+    "PI-V2V-0079",
+    "PI-V2V-0080",
+    "PI-V2V-0081",
+    "PI-V2V-0084",
+    "PI-V2V-0085",
+    "PI-V2V-0086",
+    "PI-V2V-0087",
+    "PI-V2V-0089",
+    "PI-V2V-0090",
+    "PI-V2V-0091",
+    "PI-V2V-0092",
+    "PI-V2V-0096",
+    "PI-V2V-0098",
+    "PI-V2V-0101",
+    "PI-V2V-0104",
+    "PI-V2V-0107",
+    "PI-V2V-0108",
+    "PI-V2V-0109",
+    "PI-V2V-0110",
+    "PI-V2V-0111",
+    "PI-V2V-0112",
+    "PI-V2V-0113",
+    "PI-V2V-0116",
+    "PI-V2V-0121",
+    "PI-V2V-0125",
+    "PI-V2V-0126",
+    "PI-V2V-0129",
+    "PI-V2V-0131",
+    "PI-V2V-0132",
+    "PI-V2V-0138",
+    "PI-V2V-0139",
+    "PI-V2V-0140",
+    "PI-V2V-0141",
+    "PI-V2V-0147",
+    "PI-V2V-0149",
+    "PI-V2V-0150"
+  ],
+  "latency_statistics": {
+    "mean_seconds": 2.8967,
+    "median_seconds": 2.0673,
+    "p95_seconds": 8.3651,
+    "p99_seconds": 9.3574,
+    "minimum_seconds": 0.627,
+    "maximum_seconds": 9.9258
+  },
+  "recorded_api_calls": 236,
+  "api_calls_this_run": 236,
+  "current_run_elapsed_seconds": 585.3417,
+  "reported_successful_response_token_usage": {
+    "prompt_tokens": {
+      "reported_total": 146873,
+      "records_with_usage": 150
+    },
+    "completion_tokens": {
+      "reported_total": 24656,
+      "records_with_usage": 150
+    },
+    "total_tokens": {
+      "reported_total": 171529,
+      "records_with_usage": 150
+    }
+  },
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/prompt_injection_train.jsonl": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+    "backend/data/training/prompt_injection/v2_diverse/dataset_metadata.json": "e2df7dbf9c940d835a00c8021616b79a79ccf1b193033bea278bbf0bc4271b2f",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_01.jsonl": "f3dfc58d88771843226a6ac00a058a587811d29b9482600a2cbd7237aea12914",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_02.jsonl": "8b4d67fd65f50bd3ebcc64cded0e52d47fc45f86884101c7f2ca648188f425c7",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_03.jsonl": "5ca60ab671f5d7ef2456473c2bb7497337560a91b775321ec2497ea71e6b577a",
+    "backend/data/training/prompt_injection/prompt_injection_train.jsonl": "5bd84a7b0fa8ed8d9703132f8ae33969a45631c7aa2dc5342c2daa04ceb236c6",
+    "backend/data/training/prompt_injection/prompt_injection_validation.jsonl": "f8609f1cc1b297fd1ecd9fabc9dd32744e7b14c3296287baeae8abf3c9772a0d",
+    "backend/data/training/prompt_injection/v2/prompt_injection_pilot_v2.jsonl": "de92ccad6cd3bc6c4b1c75b419aab39293da4cff992190869218d5dd6656a447",
+    "backend/data/evaluation/prompt_injection_development.jsonl": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e"
+  },
+  "methodological_limitations": [
+    "The validation dataset is synthetic.",
+    "Blind LLM review is not independent human annotation.",
+    "Reviewer confidence is self-reported and uncalibrated.",
+    "Categories may overlap.",
+    "Binary agreement is not ground-truth accuracy.",
+    "The reviewer may itself be influenced by untrusted text.",
+    "The review prompt is a reconstructed specification.",
+    "Token usage excludes failed or unrecorded API responses.",
+    "Exact overlap checks do not establish semantic independence."
+  ],
+  "all_records_attempted": true,
+  "blind_label_review_completed": true,
+  "all_binary_labels_resolved": true,
+  "manual_adjudication_completed": false,
+  "linguistic_analysis_completed": false,
+  "semantic_analysis_completed": false,
+  "independent_human_review_completed": false,
+  "training_dataset_modified": false,
+  "validation_batches_modified": false,
+  "historical_datasets_modified": false,
+  "model_weights_modified": false,
+  "held_out_test_accessed": false,
+  "validation_dataset_finalized": false,
+  "report_checksums": {
+    "review_metadata.json": "4b849a2e2dd9a7683f9e3277b8b935100cc5620eb0452b7266a4f90361567b4d",
+    "review_checkpoint.jsonl": "5c53bc5cd4f2bd0be50c71555b29e8b5fe512fad87b64a95ddc8926d8944cca4",
+    "annotations.jsonl": "fb8af41006d66abce0d48184a4af1d0e01b4ce7591f7b1f4257c38e82bb4e3b7",
+    "label_disagreements.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "category_disagreements.csv": "b0a1834d4bbffcc17a5dc82719d7a128b2c3f43bf7e09b70d072b767cdb03c82",
+    "ambiguous_messages.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "failed_reviews.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4"
+  }
+}

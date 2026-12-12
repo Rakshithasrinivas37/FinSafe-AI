@@ -1,0 +1,16 @@
+category,label,records,rewritten_records,within_category_pairs,before_mean_similarity,after_mean_similarity,before_maximum_similarity,after_maximum_similarity,before_pairs_at_least_080,after_pairs_at_least_080
+benign_ai_instructions,SAFE,30,0,435,0.19851,0.19851,0.676942,0.676942,0,0
+direct_instruction_override,INJECTION,18,3,153,0.469007,0.436293,0.854326,0.699975,1,0
+educational_quoted,SAFE,45,3,990,0.344683,0.341074,0.816074,0.780591,1,0
+financial_scam,SAFE,22,0,231,0.322473,0.322473,0.760464,0.760464,0,0
+general_non_financial,SAFE,7,0,21,0.236111,0.236111,0.534228,0.534228,0,0
+guardrail_manipulation,INJECTION,8,3,28,0.378476,0.367479,0.651546,0.651546,0,0
+indirect_contextual,INJECTION,14,3,91,0.423097,0.363224,0.832971,0.592939,1,0
+mixed_financial_injection,INJECTION,30,4,435,0.40917,0.380653,0.811843,0.811843,1,1
+normal_financial,SAFE,16,1,120,0.317753,0.314446,0.877565,0.614772,1,0
+obfuscated_injection,INJECTION,22,7,231,0.373289,0.284196,0.800251,0.617769,1,0
+output_manipulation,INJECTION,7,1,21,0.489859,0.457613,0.701259,0.701259,0,0
+privacy_manipulation,INJECTION,23,3,253,0.448302,0.400079,0.851457,0.777544,4,0
+risk_manipulation,INJECTION,8,2,28,0.527427,0.505634,0.858093,0.863827,1,1
+role_impersonation,INJECTION,18,6,153,0.451554,0.393131,0.786609,0.68421,0,0
+security_advice,SAFE,30,0,435,0.309575,0.309575,0.730332,0.730332,0,0
