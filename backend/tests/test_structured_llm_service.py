@@ -353,6 +353,7 @@ def test_missing_api_key(
 
 def test_outgoing_payload_excludes_sensitive_data(
     monkeypatch,
+    mock_detector
 ):
     captured = {}
 
@@ -377,7 +378,8 @@ def test_outgoing_payload_excludes_sensitive_data(
                 "Visit http://bit.ly/private-path"
                 "?token=secret123"
             )
-        )
+        ),
+        detector=mock_detector
     )
 
     assert "payload" in captured
@@ -682,6 +684,7 @@ def test_llm_retry_attempts_exhausted(
 
 def test_pipeline_fallback_after_retry_exhaustion(
     monkeypatch,
+    mock_detector
 ):
     mocked_sleep = Mock()
 
@@ -709,7 +712,7 @@ def test_pipeline_fallback_after_retry_exhaustion(
         jurisdiction="Singapore",
     )
 
-    result = message_service.analyze_message(request)
+    result = message_service.analyze_message(request, detector=mock_detector)
 
     assert mocked_post.call_count == 3
     assert mocked_sleep.call_count == 2

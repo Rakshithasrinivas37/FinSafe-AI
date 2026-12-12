@@ -38,9 +38,10 @@ def mock_llm(monkeypatch):
         ),
     ],
 )
-def test_combined_pipeline(message, expected_risk):
+def test_combined_pipeline(message, expected_risk, mock_detector):
     result = message_service.analyze_message(
-        MessageAnalysisRequest(message=message)
+        MessageAnalysisRequest(message=message),
+        detector=mock_detector
     )
 
     assert result.status == "completed"
@@ -48,7 +49,7 @@ def test_combined_pipeline(message, expected_risk):
     assert result.analysis == "Mocked structured explanation."
 
 
-def test_llm_receives_prepared_evidence(monkeypatch):
+def test_llm_receives_prepared_evidence(monkeypatch, mock_detector):
     captured = {}
 
     def fake_llm(
@@ -78,7 +79,8 @@ def test_llm_receives_prepared_evidence(monkeypatch):
                 "Transfer $500 immediately. "
                 "Visit http://bit.ly/sample?token=secret123"
             )
-        )
+        ),
+        detector=mock_detector
     )
 
     assert captured["has_urls"] is True
@@ -96,7 +98,7 @@ def test_llm_receives_prepared_evidence(monkeypatch):
     } == {"text", "url"}
 
 
-def test_llm_failure_uses_fallback(monkeypatch):
+def test_llm_failure_uses_fallback(monkeypatch, mock_detector):
     def failing_llm(*args, **kwargs):
         raise LLMServiceError("Simulated failure.")
 
@@ -109,7 +111,8 @@ def test_llm_failure_uses_fallback(monkeypatch):
     result = message_service.analyze_message(
         MessageAnalysisRequest(
             message="Visit http://bit.ly/sample"
-        )
+        ),
+        detector=mock_detector
     )
 
     assert result.status == "completed"
@@ -120,7 +123,7 @@ def test_llm_failure_uses_fallback(monkeypatch):
     )
 
 
-def test_evidence_preparation_failure(monkeypatch):
+def test_evidence_preparation_failure(monkeypatch, mock_detector):
     def failing_preparation(*args, **kwargs):
         raise EvidencePreparationError(
             "Simulated preparation failure."
@@ -146,7 +149,8 @@ def test_evidence_preparation_failure(monkeypatch):
     result = message_service.analyze_message(
         MessageAnalysisRequest(
             message="Send your OTP immediately."
-        )
+        ),
+        detector=mock_detector
     )
 
     assert result.risk_assessment.risk_level == "high"

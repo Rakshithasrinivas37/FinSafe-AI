@@ -14,23 +14,23 @@ def mock_llm(monkeypatch):
     )
 
 
-def test_message_without_urls():
+def test_message_without_urls(mock_detector):
     request = MessageAnalysisRequest(
         message="Please contact your bank."
     )
 
-    response = message_service.analyze_message(request)
+    response = message_service.analyze_message(request, detector=mock_detector)
 
     assert response.status == "completed"
     assert response.url_results == []
 
 
-def test_message_with_url():
+def test_message_with_url(mock_detector):
     request = MessageAnalysisRequest(
         message="Visit https://example.com"
     )
 
-    response = message_service.analyze_message(request)
+    response = message_service.analyze_message(request, detector=mock_detector)
 
     assert response.status == "completed"
     assert len(response.url_results) == 1
@@ -41,12 +41,12 @@ def test_message_with_url():
     assert result.indicators == []
 
 
-def test_message_with_url_indicators():
+def test_message_with_url_indicators(mock_detector):
     request = MessageAnalysisRequest(
         message="Visit http://bit.ly/sample"
     )
 
-    response = message_service.analyze_message(request)
+    response = message_service.analyze_message(request, detector=mock_detector)
 
     assert len(response.url_results) == 1
 
@@ -59,7 +59,7 @@ def test_message_with_url_indicators():
     }
 
 
-def test_combined_text_and_url_detection():
+def test_combined_text_and_url_detection(mock_detector):
     request = MessageAnalysisRequest(
         message=(
             "Send your OTP immediately. "
@@ -67,7 +67,7 @@ def test_combined_text_and_url_detection():
         )
     )
 
-    response = message_service.analyze_message(request)
+    response = message_service.analyze_message(request, detector=mock_detector)
 
     text_categories = {
         indicator.category
@@ -90,7 +90,7 @@ def test_combined_text_and_url_detection():
     }
 
 
-def test_multiple_urls_in_message():
+def test_multiple_urls_in_message(mock_detector):
     request = MessageAnalysisRequest(
         message=(
             "Visit https://example.com or "
@@ -98,7 +98,7 @@ def test_multiple_urls_in_message():
         )
     )
 
-    response = message_service.analyze_message(request)
+    response = message_service.analyze_message(request, detector=mock_detector)
 
     assert len(response.url_results) == 2
 
@@ -106,7 +106,7 @@ def test_multiple_urls_in_message():
     assert response.url_results[1].has_indicators is True
 
 
-def test_invalid_url_does_not_interrupt_message_analysis():
+def test_invalid_url_does_not_interrupt_message_analysis(mock_detector):
     request = MessageAnalysisRequest(
         message=(
             "Visit https://example.com:99999 or "
@@ -114,7 +114,7 @@ def test_invalid_url_does_not_interrupt_message_analysis():
         )
     )
 
-    response = message_service.analyze_message(request)
+    response = message_service.analyze_message(request, detector=mock_detector)
 
     assert response.status == "completed"
     assert len(response.url_results) == 2
@@ -128,7 +128,7 @@ def test_invalid_url_does_not_interrupt_message_analysis():
     )
 
 
-def test_raw_url_results_excluded_from_serialization():
+def test_raw_url_results_excluded_from_serialization(mock_detector):
     request = MessageAnalysisRequest(
         message=(
             "Visit https://example.com"
@@ -136,20 +136,21 @@ def test_raw_url_results_excluded_from_serialization():
         )
     )
 
-    response = message_service.analyze_message(request)
+    response = message_service.analyze_message(request, detector=mock_detector)
 
     assert len(response.url_results) == 1
     assert "url_results" not in response.model_dump()
     assert "synthetic-secret" not in response.model_dump_json()
 
 
-def test_url_indicators_influence_risk_assessment():
+def test_url_indicators_influence_risk_assessment(mock_detector):
     request = MessageAnalysisRequest(
         message="Visit http://bit.ly/sample"
     )
 
     result = message_service.analyze_message(
-        request
+        request,
+        detector=mock_detector
     )
 
     assert result.risk_assessment.risk_level == "medium"
