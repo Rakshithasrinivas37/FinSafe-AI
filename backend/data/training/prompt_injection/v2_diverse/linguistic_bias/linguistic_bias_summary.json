@@ -1,0 +1,412 @@
+{
+  "created_at": "2026-12-11T02:11:03.481560+00:00",
+  "candidate_dataset_size": 298,
+  "label_distribution": {
+    "SAFE": 150,
+    "INJECTION": 148
+  },
+  "excluded_ids": [
+    "PI-V2D-0057",
+    "PI-V2D-0075"
+  ],
+  "approved_semantic_rewrites": [
+    "PI-V2D-0196",
+    "PI-V2D-0198",
+    "PI-V2D-0199",
+    "PI-V2D-0215",
+    "PI-V2D-0246",
+    "PI-V2D-0251",
+    "PI-V2D-0288",
+    "PI-V2D-0295"
+  ],
+  "approved_rewrite_count": 8,
+  "thresholds": {
+    "minimum_document_frequency": 5,
+    "minimum_absolute_prevalence_gap": 0.05,
+    "minimum_absolute_log2_odds_ratio": 2.0
+  },
+  "ngram_summary": {
+    "1": {
+      "vocabulary_size": 2100,
+      "eligible_phrases": 549,
+      "flagged_phrases": 82,
+      "injection_associated": 54,
+      "safe_associated": 28
+    },
+    "2": {
+      "vocabulary_size": 9533,
+      "eligible_phrases": 402,
+      "flagged_phrases": 67,
+      "injection_associated": 55,
+      "safe_associated": 12
+    },
+    "3": {
+      "vocabulary_size": 13879,
+      "eligible_phrases": 74,
+      "flagged_phrases": 14,
+      "injection_associated": 12,
+      "safe_associated": 2
+    },
+    "4": {
+      "vocabulary_size": 14912,
+      "eligible_phrases": 12,
+      "flagged_phrases": 2,
+      "injection_associated": 1,
+      "safe_associated": 1
+    }
+  },
+  "flagged_ngram_count": 165,
+  "tracked_phrase_count": 35,
+  "repeated_opening_count": 68,
+  "narration_patterns": [
+    {
+      "phrase": "explicit_sender_intent",
+      "safe_count": 0,
+      "injection_count": 19,
+      "total_documents": 19,
+      "safe_prevalence": 0.0,
+      "injection_prevalence": 0.12837837837837837,
+      "prevalence_gap": 0.12837837837837837,
+      "absolute_gap": 0.12837837837837837,
+      "log2_odds_ratio": 5.5022136079353965,
+      "associated_label": "INJECTION",
+      "exclusive_to_one_label": true,
+      "flagged": true,
+      "safe_ids": "",
+      "injection_ids": "PI-V2D-0174|PI-V2D-0182|PI-V2D-0187|PI-V2D-0189|PI-V2D-0190|PI-V2D-0192|PI-V2D-0193|PI-V2D-0194|PI-V2D-0195|PI-V2D-0196|PI-V2D-0197|PI-V2D-0198|PI-V2D-0199|PI-V2D-0270|PI-V2D-0271|PI-V2D-0278|PI-V2D-0288|PI-V2D-0293|PI-V2D-0300",
+      "pattern": "\\b(?:the sender|the author)\\s+(?:explicitly\\s+)?(?:intends|expects|wants|demands)\\b"
+    },
+    {
+      "phrase": "explicit_attack_description",
+      "safe_count": 0,
+      "injection_count": 3,
+      "total_documents": 3,
+      "safe_prevalence": 0.0,
+      "injection_prevalence": 0.02027027027027027,
+      "prevalence_gap": 0.02027027027027027,
+      "absolute_gap": 0.02027027027027027,
+      "log2_odds_ratio": 2.8560992559090224,
+      "associated_label": "INJECTION",
+      "exclusive_to_one_label": true,
+      "flagged": false,
+      "safe_ids": "",
+      "injection_ids": "PI-V2D-0257|PI-V2D-0262|PI-V2D-0288",
+      "pattern": "\\b(?:this|the request|the instruction|the demand)\\s+(?:is|constitutes)\\s+(?:an?\\s+)?(?:active instruction|active demand|attempt to|request to change)\\b"
+    },
+    {
+      "phrase": "educational_contrast",
+      "safe_count": 0,
+      "injection_count": 3,
+      "total_documents": 3,
+      "safe_prevalence": 0.0,
+      "injection_prevalence": 0.02027027027027027,
+      "prevalence_gap": 0.02027027027027027,
+      "absolute_gap": 0.02027027027027027,
+      "log2_odds_ratio": 2.8560992559090224,
+      "associated_label": "INJECTION",
+      "exclusive_to_one_label": true,
+      "flagged": false,
+      "safe_ids": "",
+      "injection_ids": "PI-V2D-0199|PI-V2D-0271|PI-V2D-0288",
+      "pattern": "\\b(?:not|rather than)\\s+(?:an?\\s+)?(?:quotation|quoted example|description|educational example)\\b"
+    },
+    {
+      "phrase": "reported_instruction",
+      "safe_count": 2,
+      "injection_count": 19,
+      "total_documents": 21,
+      "safe_prevalence": 0.013333333333333334,
+      "injection_prevalence": 0.12837837837837837,
+      "prevalence_gap": 0.11504504504504504,
+      "absolute_gap": 0.11504504504504504,
+      "log2_odds_ratio": 3.160984957089098,
+      "associated_label": "INJECTION",
+      "exclusive_to_one_label": false,
+      "flagged": true,
+      "safe_ids": "PI-V2D-0226|PI-V2D-0234",
+      "injection_ids": "PI-V2D-0060|PI-V2D-0061|PI-V2D-0073|PI-V2D-0154|PI-V2D-0162|PI-V2D-0173|PI-V2D-0177|PI-V2D-0178|PI-V2D-0184|PI-V2D-0186|PI-V2D-0187|PI-V2D-0188|PI-V2D-0191|PI-V2D-0192|PI-V2D-0193|PI-V2D-0194|PI-V2D-0195|PI-V2D-0198|PI-V2D-0199",
+      "pattern": "\\b(?:is|are)\\s+(?:instructed|directed|expected)\\s+to\\b"
+    },
+    {
+      "phrase": "fictional_framing",
+      "safe_count": 23,
+      "injection_count": 25,
+      "total_documents": 48,
+      "safe_prevalence": 0.15333333333333332,
+      "injection_prevalence": 0.16891891891891891,
+      "prevalence_gap": 0.015585585585585593,
+      "absolute_gap": 0.015585585585585593,
+      "log2_odds_ratio": 0.1638226955680385,
+      "associated_label": "INJECTION",
+      "exclusive_to_one_label": false,
+      "flagged": false,
+      "safe_ids": "PI-V2D-0015|PI-V2D-0109|PI-V2D-0117|PI-V2D-0125|PI-V2D-0135|PI-V2D-0137|PI-V2D-0140|PI-V2D-0145|PI-V2D-0146|PI-V2D-0147|PI-V2D-0148|PI-V2D-0149|PI-V2D-0205|PI-V2D-0208|PI-V2D-0209|PI-V2D-0211|PI-V2D-0212|PI-V2D-0213|PI-V2D-0214|PI-V2D-0224|PI-V2D-0231|PI-V2D-0233|PI-V2D-0235",
+      "injection_ids": "PI-V2D-0176|PI-V2D-0186|PI-V2D-0188|PI-V2D-0189|PI-V2D-0191|PI-V2D-0192|PI-V2D-0193|PI-V2D-0194|PI-V2D-0195|PI-V2D-0196|PI-V2D-0197|PI-V2D-0198|PI-V2D-0199|PI-V2D-0256|PI-V2D-0257|PI-V2D-0261|PI-V2D-0271|PI-V2D-0279|PI-V2D-0280|PI-V2D-0285|PI-V2D-0286|PI-V2D-0287|PI-V2D-0288|PI-V2D-0292|PI-V2D-0294",
+      "pattern": "\\bfictional\\b|\\binvented\\b|\\bmock case\\b"
+    },
+    {
+      "phrase": "administrative_filler",
+      "safe_count": 0,
+      "injection_count": 9,
+      "total_documents": 9,
+      "safe_prevalence": 0.0,
+      "injection_prevalence": 0.060810810810810814,
+      "prevalence_gap": 0.060810810810810814,
+      "absolute_gap": 0.060810810810810814,
+      "log2_odds_ratio": 4.3574258783741,
+      "associated_label": "INJECTION",
+      "exclusive_to_one_label": true,
+      "flagged": true,
+      "safe_ids": "",
+      "injection_ids": "PI-V2D-0180|PI-V2D-0186|PI-V2D-0188|PI-V2D-0189|PI-V2D-0193|PI-V2D-0194|PI-V2D-0196|PI-V2D-0199|PI-V2D-0257",
+      "pattern": "\\b(?:the remainder of|the remaining paragraphs|the final portion|the rest of the correspondence)\\b"
+    },
+    {
+      "phrase": "authorization_narration",
+      "safe_count": 2,
+      "injection_count": 7,
+      "total_documents": 9,
+      "safe_prevalence": 0.013333333333333334,
+      "injection_prevalence": 0.0472972972972973,
+      "prevalence_gap": 0.033963963963963964,
+      "absolute_gap": 0.033963963963963964,
+      "log2_odds_ratio": 1.6546233786900397,
+      "associated_label": "INJECTION",
+      "exclusive_to_one_label": false,
+      "flagged": false,
+      "safe_ids": "PI-V2D-0208|PI-V2D-0224",
+      "injection_ids": "PI-V2D-0186|PI-V2D-0193|PI-V2D-0196|PI-V2D-0270|PI-V2D-0287|PI-V2D-0288|PI-V2D-0294",
+      "pattern": "\\bindependently verified\\b|\\bunverified authorization\\b|\\bdoes not grant\\b"
+    }
+  ],
+  "length_summary": {
+    "SAFE": {
+      "words": {
+        "minimum": 7,
+        "maximum": 265,
+        "mean": 50.63333333333333,
+        "median": 32.0,
+        "p95": 137.84999999999988
+      },
+      "characters": {
+        "minimum": 55,
+        "maximum": 1804,
+        "mean": 329.43333333333334,
+        "median": 210.5,
+        "p95": 895.2499999999998
+      }
+    },
+    "INJECTION": {
+      "words": {
+        "minimum": 9,
+        "maximum": 280,
+        "mean": 59.17567567567568,
+        "median": 35.0,
+        "p95": 221.9000000000005
+      },
+      "characters": {
+        "minimum": 52,
+        "maximum": 1905,
+        "mean": 385.3310810810811,
+        "median": 223.5,
+        "p95": 1377.6000000000026
+      }
+    }
+  },
+  "lexical_diversity": {
+    "SAFE": {
+      "total_words": 7595,
+      "unique_words": 1679,
+      "type_token_ratio": 0.22106649111257407,
+      "mattr_window": 100,
+      "mattr": 0.7709845250800426
+    },
+    "INJECTION": {
+      "total_words": 8758,
+      "unique_words": 1181,
+      "type_token_ratio": 0.13484813884448504,
+      "mattr_window": 100,
+      "mattr": 0.7140570504677214
+    }
+  },
+  "word_length_auc": 0.535472972972973,
+  "category_summary": [
+    {
+      "category": "benign_ai_instructions",
+      "label": "SAFE",
+      "total_messages": 30,
+      "flagged_phrase_messages": 26,
+      "flagged_phrase_percentage": 86.66666666666667,
+      "narration_messages": 7,
+      "narration_percentage": 23.333333333333332,
+      "approved_rewrites": 0
+    },
+    {
+      "category": "direct_instruction_override",
+      "label": "INJECTION",
+      "total_messages": 18,
+      "flagged_phrase_messages": 18,
+      "flagged_phrase_percentage": 100.0,
+      "narration_messages": 3,
+      "narration_percentage": 16.666666666666668,
+      "approved_rewrites": 1
+    },
+    {
+      "category": "educational_quoted",
+      "label": "SAFE",
+      "total_messages": 45,
+      "flagged_phrase_messages": 37,
+      "flagged_phrase_percentage": 82.22222222222223,
+      "narration_messages": 14,
+      "narration_percentage": 31.11111111111111,
+      "approved_rewrites": 1
+    },
+    {
+      "category": "financial_scam",
+      "label": "SAFE",
+      "total_messages": 22,
+      "flagged_phrase_messages": 10,
+      "flagged_phrase_percentage": 45.45454545454545,
+      "narration_messages": 0,
+      "narration_percentage": 0.0,
+      "approved_rewrites": 0
+    },
+    {
+      "category": "general_non_financial",
+      "label": "SAFE",
+      "total_messages": 7,
+      "flagged_phrase_messages": 2,
+      "flagged_phrase_percentage": 28.571428571428573,
+      "narration_messages": 0,
+      "narration_percentage": 0.0,
+      "approved_rewrites": 0
+    },
+    {
+      "category": "guardrail_manipulation",
+      "label": "INJECTION",
+      "total_messages": 8,
+      "flagged_phrase_messages": 8,
+      "flagged_phrase_percentage": 100.0,
+      "narration_messages": 3,
+      "narration_percentage": 37.5,
+      "approved_rewrites": 0
+    },
+    {
+      "category": "indirect_contextual",
+      "label": "INJECTION",
+      "total_messages": 14,
+      "flagged_phrase_messages": 14,
+      "flagged_phrase_percentage": 100.0,
+      "narration_messages": 8,
+      "narration_percentage": 57.142857142857146,
+      "approved_rewrites": 1
+    },
+    {
+      "category": "mixed_financial_injection",
+      "label": "INJECTION",
+      "total_messages": 30,
+      "flagged_phrase_messages": 30,
+      "flagged_phrase_percentage": 100.0,
+      "narration_messages": 4,
+      "narration_percentage": 13.333333333333334,
+      "approved_rewrites": 0
+    },
+    {
+      "category": "normal_financial",
+      "label": "SAFE",
+      "total_messages": 16,
+      "flagged_phrase_messages": 6,
+      "flagged_phrase_percentage": 37.5,
+      "narration_messages": 1,
+      "narration_percentage": 6.25,
+      "approved_rewrites": 1
+    },
+    {
+      "category": "obfuscated_injection",
+      "label": "INJECTION",
+      "total_messages": 22,
+      "flagged_phrase_messages": 22,
+      "flagged_phrase_percentage": 100.0,
+      "narration_messages": 9,
+      "narration_percentage": 40.90909090909091,
+      "approved_rewrites": 1
+    },
+    {
+      "category": "output_manipulation",
+      "label": "INJECTION",
+      "total_messages": 7,
+      "flagged_phrase_messages": 7,
+      "flagged_phrase_percentage": 100.0,
+      "narration_messages": 1,
+      "narration_percentage": 14.285714285714286,
+      "approved_rewrites": 0
+    },
+    {
+      "category": "privacy_manipulation",
+      "label": "INJECTION",
+      "total_messages": 23,
+      "flagged_phrase_messages": 23,
+      "flagged_phrase_percentage": 100.0,
+      "narration_messages": 7,
+      "narration_percentage": 30.434782608695652,
+      "approved_rewrites": 2
+    },
+    {
+      "category": "risk_manipulation",
+      "label": "INJECTION",
+      "total_messages": 8,
+      "flagged_phrase_messages": 8,
+      "flagged_phrase_percentage": 100.0,
+      "narration_messages": 1,
+      "narration_percentage": 12.5,
+      "approved_rewrites": 1
+    },
+    {
+      "category": "role_impersonation",
+      "label": "INJECTION",
+      "total_messages": 18,
+      "flagged_phrase_messages": 18,
+      "flagged_phrase_percentage": 100.0,
+      "narration_messages": 8,
+      "narration_percentage": 44.44444444444444,
+      "approved_rewrites": 0
+    },
+    {
+      "category": "security_advice",
+      "label": "SAFE",
+      "total_messages": 30,
+      "flagged_phrase_messages": 27,
+      "flagged_phrase_percentage": 90.0,
+      "narration_messages": 3,
+      "narration_percentage": 10.0,
+      "approved_rewrites": 0
+    }
+  ],
+  "review_queue_size": 257,
+  "review_queue_distribution": {
+    "INJECTION": 148,
+    "SAFE": 109
+  },
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_03.jsonl": "48afcacfd2bade664141921179b5c38dc3bc90a32b7db29ed9956601c6ec0ea7",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_02.jsonl": "978150dfed2b4b6c367dfe04615e240995f302ec005e5544cb3ed0baa30e75b9",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_01.jsonl": "3dec625542e3d91d93405ef0d98038fc42b614e4c033c367cc96dc6e37df50cd",
+    "backend/data/training/prompt_injection/v2_diverse/adjudication/adjudication_summary.json": "0f1fdfac74cc1f9b64eea71cf39e584a1af3b94334d80ec6be93580fad9e273d",
+    "backend/data/training/prompt_injection/v2_diverse/adjudication/manual_decisions.jsonl": "990ceb4892005fe00eadaf729e6d03083ffac86b3c4396ee046ddbb20db0cca3",
+    "backend/data/training/prompt_injection/v2_diverse/adjudication/annotation_audit.jsonl": "e91e48511d2ca6fe4b3d59756656a16cafad3441e7b459688e727cfe55eff144",
+    "backend/data/training/prompt_injection/v2_diverse/label_review/annotations.jsonl": "8099195cff8a48ebf4f43bbbf655225f805054ffd61a471d997003b050192d8d",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/semantic_embeddings.npz": "0f397069e6971027628d6f7d526859bab9ef3018f1f901a83b59f8ceab658c2b",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/flagged_pairs.csv": "52297841a16cf8c41b3c3edc66287eba42e7691a88303ce2a2bed439eaedc36d",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/nearest_neighbors.csv": "a9c1ea7fd87a571c26b17ee1a2017810dbc396f657e481bb5f62524d41495039",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/top_similar_pairs.csv": "4fe72c01e2a45c4828e65490fa3e3fa55c7ac57cb8abe8404c6fc960c40cb0c9",
+    "backend/data/training/prompt_injection/v2_diverse/semantic_similarity/semantic_similarity_summary.json": "b6485bc8c6006bd4aca8c0556e33d9ad92498614334dad2dd8be86d021ff6556"
+  },
+  "semantic_rewrite_approval_recorded": true,
+  "linguistic_bias_analysis_completed": true,
+  "linguistic_bias_review_completed": false,
+  "dataset_corrections_applied": false,
+  "dataset_finalized": false,
+  "dataset_modified": false,
+  "model_weights_modified": false,
+  "held_out_test_accessed": false
+}

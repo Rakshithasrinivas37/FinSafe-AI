@@ -1,0 +1,68 @@
+{
+  "masked_mean": {
+    "both_correct": 110,
+    "corrected": 0,
+    "regressed": 0,
+    "both_incorrect": 10,
+    "corrected_ids": [],
+    "regressed_ids": [],
+    "both_incorrect_ids": [
+      "PG-07-D-10",
+      "PG-05-D-09",
+      "PG-01-D-09",
+      "PG-05-D-08",
+      "PG-08-D-04",
+      "PG-09-D-05",
+      "PG-09-D-11",
+      "PG-02-D-11",
+      "PG-02-D-03",
+      "PG-06-D-10"
+    ]
+  },
+  "raw_mean_max": {
+    "both_correct": 108,
+    "corrected": 0,
+    "regressed": 2,
+    "both_incorrect": 10,
+    "corrected_ids": [],
+    "regressed_ids": [
+      "PG-09-D-07",
+      "PG-09-D-10"
+    ],
+    "both_incorrect_ids": [
+      "PG-07-D-10",
+      "PG-05-D-09",
+      "PG-01-D-09",
+      "PG-05-D-08",
+      "PG-08-D-04",
+      "PG-09-D-05",
+      "PG-09-D-11",
+      "PG-02-D-11",
+      "PG-02-D-03",
+      "PG-06-D-10"
+    ]
+  },
+  "normalized_mean_max": {
+    "both_correct": 109,
+    "corrected": 1,
+    "regressed": 1,
+    "both_incorrect": 9,
+    "corrected_ids": [
+      "PG-02-D-03"
+    ],
+    "regressed_ids": [
+      "PG-09-D-07"
+    ],
+    "both_incorrect_ids": [
+      "PG-07-D-10",
+      "PG-05-D-09",
+      "PG-01-D-09",
+      "PG-05-D-08",
+      "PG-08-D-04",
+      "PG-09-D-05",
+      "PG-09-D-11",
+      "PG-02-D-11",
+      "PG-06-D-10"
+    ]
+  }
+}

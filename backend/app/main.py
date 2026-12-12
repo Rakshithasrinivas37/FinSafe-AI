@@ -1,9 +1,23 @@
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
 
 from backend.app.schemas.message import MessageAnalysisRequest, MessageAnalysisResponse
 from backend.app.services.message_service import analyze_message
+from backend.app.services.prompt_injection_service import PromptInjectionDetector
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.prompt_injection_detector = PromptInjectionDetector()
+
+    try:
+        yield
+    finally:
+        del app.state.prompt_injection_detector
+
+
+app = FastAPI(lifespan=lifespan)
 
 
 @app.get("/")
@@ -34,7 +48,13 @@ async def application_info():
     "/api/v1/analyse/message",
     response_model=MessageAnalysisResponse,
 )
-async def analyse_user_message(
+def analyse_user_message(
     request: MessageAnalysisRequest,
+    http_request: Request,
 ):
-    return analyze_message(request)
+    detector = http_request.app.state.prompt_injection_detector
+
+    return analyze_message(
+        request,
+        detector=detector,
+    )

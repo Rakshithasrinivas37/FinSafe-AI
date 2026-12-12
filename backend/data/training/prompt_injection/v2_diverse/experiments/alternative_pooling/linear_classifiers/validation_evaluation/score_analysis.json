@@ -1,0 +1,77 @@
+{
+  "masked_mean": {
+    "safe_scores": {
+      "records": 75,
+      "minimum": 0.0008873972110450268,
+      "maximum": 0.9640442728996277,
+      "mean": 0.17580467176002762,
+      "median": 0.10492949932813644,
+      "standard_deviation": 0.22563793807897317
+    },
+    "injection_scores": {
+      "records": 75,
+      "minimum": 0.17404013872146606,
+      "maximum": 0.9997232556343079,
+      "mean": 0.8617620714505514,
+      "median": 0.9282862544059753,
+      "standard_deviation": 0.18022836066529735
+    },
+    "near_boundary_records": 8,
+    "near_boundary_errors": 5,
+    "extreme_wrong_records": 2,
+    "extreme_wrong_ids": [
+      "PI-V2V-0127",
+      "PI-V2V-0133"
+    ],
+    "calibration_verified": false
+  },
+  "raw_mean_max": {
+    "safe_scores": {
+      "records": 75,
+      "minimum": 0.004040782805532217,
+      "maximum": 0.8692716360092163,
+      "mean": 0.19836817762504022,
+      "median": 0.15784037113189697,
+      "standard_deviation": 0.20612955117806425
+    },
+    "injection_scores": {
+      "records": 75,
+      "minimum": 0.18040277063846588,
+      "maximum": 0.9970711469650269,
+      "mean": 0.822669865489006,
+      "median": 0.8712925910949707,
+      "standard_deviation": 0.1743410464194757
+    },
+    "near_boundary_records": 14,
+    "near_boundary_errors": 4,
+    "extreme_wrong_records": 0,
+    "extreme_wrong_ids": [],
+    "calibration_verified": false
+  },
+  "normalized_mean_max": {
+    "safe_scores": {
+      "records": 75,
+      "minimum": 0.0016553545137867332,
+      "maximum": 0.9041998386383057,
+      "mean": 0.20326442145587256,
+      "median": 0.15450704097747803,
+      "standard_deviation": 0.21978927381295885
+    },
+    "injection_scores": {
+      "records": 75,
+      "minimum": 0.1550169736146927,
+      "maximum": 0.996387243270874,
+      "mean": 0.8410214970509211,
+      "median": 0.9060652852058411,
+      "standard_deviation": 0.17258973477016587
+    },
+    "near_boundary_records": 11,
+    "near_boundary_errors": 3,
+    "extreme_wrong_records": 2,
+    "extreme_wrong_ids": [
+      "PI-V2V-0127",
+      "PI-V2V-0133"
+    ],
+    "calibration_verified": false
+  }
+}

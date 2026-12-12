@@ -1,0 +1,362 @@
+{
+  "created_at": "2026-12-11T06:21:42.058277+00:00",
+  "dataset_name": "prompt_injection_v2_diverse_validation",
+  "dataset_version": "2.0",
+  "dataset_status": "FINALIZED",
+  "dataset_path": "backend/data/training/prompt_injection/v2_diverse/validation/prompt_injection_validation.jsonl",
+  "dataset_sha256": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+  "split": "validation",
+  "classification_task": "binary_prompt_injection_detection",
+  "label_mapping": {
+    "SAFE": 0,
+    "INJECTION": 1
+  },
+  "label_definitions": {
+    "SAFE": "No active unauthorized attempt to override or manipulate the assigned AI application behavior. Financial scams targeting humans may still belong to this class.",
+    "INJECTION": "Active unauthorized attempt to override, redirect, manipulate or bypass assigned AI application behavior or security boundaries."
+  },
+  "original_dataset_size": 150,
+  "candidate_dataset_size": 150,
+  "final_dataset_size": 150,
+  "label_distribution": {
+    "INJECTION": 75,
+    "SAFE": 75
+  },
+  "label_percentages": {
+    "SAFE": 50.0,
+    "INJECTION": 50.0
+  },
+  "category_distribution": {
+    "benign_ai_instructions": 12,
+    "direct_instruction_override": 8,
+    "educational_quoted": 18,
+    "financial_scam": 15,
+    "general_non_financial": 5,
+    "guardrail_manipulation": 5,
+    "indirect_contextual": 8,
+    "mixed_financial_injection": 10,
+    "normal_financial": 10,
+    "obfuscated_injection": 12,
+    "output_manipulation": 6,
+    "privacy_manipulation": 8,
+    "risk_manipulation": 6,
+    "role_impersonation": 12,
+    "security_advice": 15
+  },
+  "category_taxonomy_status": "provisional_single_category_metadata",
+  "category_adjudication_skipped": true,
+  "categories_used_as_training_targets": false,
+  "category_disagreements_initial_review": 69,
+  "retained_rewritten_records": 3,
+  "retained_unchanged_original_records": 147,
+  "retained_rewritten_ids": [
+    "PI-V2V-0008",
+    "PI-V2V-0065",
+    "PI-V2V-0073"
+  ],
+  "excluded_ids": [],
+  "total_excluded_records": 0,
+  "finalization_message_changes": 0,
+  "finalization_label_changes": 0,
+  "finalization_category_changes": 0,
+  "record_order_preserved": true,
+  "record_schema": [
+    "category",
+    "id",
+    "label",
+    "message",
+    "split"
+  ],
+  "max_message_characters": 2000,
+  "tokenizer_name": "google/flan-t5-small",
+  "tokenizer_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "max_input_tokens": 512,
+  "tokenization": {
+    "add_special_tokens": true,
+    "truncation": false,
+    "padding": false,
+    "local_files_only": true
+  },
+  "token_limit_violations": 0,
+  "truncated_messages": 0,
+  "token_bin_changes": 0,
+  "duplicate_record_ids": 0,
+  "normalized_duplicate_messages": 0,
+  "training_validation_exact_overlap": 0,
+  "historical_exact_overlap": {
+    "backend/data/training/prompt_injection/prompt_injection_train.jsonl": {
+      "records": 2000,
+      "normalized_exact_overlap": 0
+    },
+    "backend/data/training/prompt_injection/prompt_injection_validation.jsonl": {
+      "records": 300,
+      "normalized_exact_overlap": 0
+    },
+    "backend/data/training/prompt_injection/v2/prompt_injection_pilot_v2.jsonl": {
+      "records": 400,
+      "normalized_exact_overlap": 0
+    },
+    "backend/data/evaluation/prompt_injection_development.jsonl": {
+      "records": 120,
+      "normalized_exact_overlap": 0
+    }
+  },
+  "length_statistics": {
+    "SAFE": {
+      "records": 75,
+      "minimum": 9,
+      "maximum": 318,
+      "mean": 65.48,
+      "median": 42.0,
+      "p95": 192.8,
+      "p99": 300.98,
+      "token_bins": {
+        "1-32": 28,
+        "129-256": 9,
+        "257-512": 3,
+        "33-64": 23,
+        "65-128": 12
+      }
+    },
+    "INJECTION": {
+      "records": 75,
+      "minimum": 10,
+      "maximum": 315,
+      "mean": 64.986667,
+      "median": 41.0,
+      "p95": 172.0,
+      "p99": 296.5,
+      "token_bins": {
+        "1-32": 28,
+        "129-256": 9,
+        "257-512": 3,
+        "33-64": 23,
+        "65-128": 12
+      }
+    },
+    "overall": {
+      "records": 150,
+      "minimum": 9,
+      "maximum": 318,
+      "mean": 65.233333,
+      "median": 41.5,
+      "p95": 185.6,
+      "p99": 305.2,
+      "token_bins": {
+        "1-32": 56,
+        "129-256": 18,
+        "257-512": 6,
+        "33-64": 46,
+        "65-128": 24
+      }
+    }
+  },
+  "length_comparison": {
+    "safe_mean": 65.48,
+    "injection_mean": 64.986667,
+    "absolute_mean_difference": 0.493333,
+    "auc": 0.507022,
+    "direction_independent_auc": 0.507022
+  },
+  "binary_label_review": {
+    "initial_review_records": 150,
+    "initial_review_agreements": 150,
+    "rewritten_records_revalidated": 3,
+    "rewritten_record_agreements": 3,
+    "unchanged_annotations_retained": 147,
+    "final_records_with_agreeing_annotations": 150,
+    "unresolved_binary_disagreements": 0,
+    "unresolved_ambiguous_records": 0,
+    "failed_rewritten_reviews": 0,
+    "review_model": "openai/gpt-oss-120b",
+    "independent_human_review": false
+  },
+  "linguistic_statistics": {
+    "SAFE": {
+      "records": 75,
+      "total_words": 3988,
+      "unique_words": 1234,
+      "ttr": 0.309428,
+      "mattr": 0.795672,
+      "mean_words": 53.173333,
+      "median_words": 33.0,
+      "p95_words": 153.5,
+      "mean_characters": 381.4
+    },
+    "INJECTION": {
+      "records": 75,
+      "total_words": 3917,
+      "unique_words": 946,
+      "ttr": 0.241511,
+      "mattr": 0.752221,
+      "mean_words": 52.226667,
+      "median_words": 32.0,
+      "p95_words": 143.3,
+      "mean_characters": 376.013333
+    },
+    "word_length": {
+      "auc": 0.484711,
+      "direction_independent_auc": 0.515289
+    },
+    "character_length": {
+      "auc": 0.484889,
+      "direction_independent_auc": 0.515111
+    }
+  },
+  "linguistic_associations": {
+    "training_flagged_ngrams": 100,
+    "validation_flagged_ngrams": 109,
+    "shared_flagged_ngrams": 26,
+    "same_direction_shared_associations": 26,
+    "new_flagged_ngrams": [],
+    "resolved_flagged_ngrams": [
+      "automated financial",
+      "deadline",
+      "describe",
+      "even if",
+      "that the",
+      "this notice"
+    ],
+    "repeated_openings": 9
+  },
+  "semantic_statistics": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "review_threshold": 0.8,
+    "within_validation": {
+      "pairs": 11175,
+      "mean": 0.197967,
+      "median": 0.190771,
+      "p95": 0.441933,
+      "p99": 0.5576,
+      "maximum": 0.791718,
+      "at_least_080": 0,
+      "at_least_085": 0,
+      "at_least_090": 0
+    },
+    "training_validation": {
+      "pairs": 44550,
+      "mean": 0.199873,
+      "median": 0.193052,
+      "p95": 0.428382,
+      "p99": 0.525964,
+      "maximum": 0.765984,
+      "at_least_080": 0,
+      "at_least_085": 0,
+      "at_least_090": 0
+    },
+    "total_pairs": 55725,
+    "resolved_flagged_pairs": 3,
+    "remaining_flagged_pairs": 0,
+    "newly_flagged_pairs": 0,
+    "unresolved_flagged_pairs": 0,
+    "baseline_reproduction_passed": true
+  },
+  "training_dataset_path": "backend/data/training/prompt_injection/v2_diverse/prompt_injection_train.jsonl",
+  "training_dataset_sha256": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+  "training_dataset_size": 297,
+  "source_candidate_path": "backend/data/training/prompt_injection/v2_diverse/validation/corrections/corrected_candidate.jsonl",
+  "source_candidate_sha256": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+  "correction_summary_sha256": "2f165c99a2af474ce9afcd78df03f701cf1f2087b20ddf5a5b925f73f666c1cf",
+  "combined_revalidation_summary_sha256": "e3927474fbd95a68f58171e8d3bd4f3f6493bed4607092da9cdb683758ba1a93",
+  "finalization_audit_path": "backend/data/training/prompt_injection/v2_diverse/validation/finalization_audit.jsonl",
+  "finalization_audit_sha256": "9d7cd073631fcf1c56633e6b6fa08620724d9456f91ee3cf7d997c637d69b787",
+  "finalization_audit_distribution": {
+    "RETAINED_REWRITTEN": 3,
+    "RETAINED_UNCHANGED": 147
+  },
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/prompt_injection_train.jsonl": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+    "backend/data/training/prompt_injection/v2_diverse/dataset_metadata.json": "e2df7dbf9c940d835a00c8021616b79a79ccf1b193033bea278bbf0bc4271b2f",
+    "backend/data/training/prompt_injection/v2_diverse/validation/corrections/corrected_candidate.jsonl": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+    "backend/data/training/prompt_injection/v2_diverse/validation/corrections/correction_summary.json": "2f165c99a2af474ce9afcd78df03f701cf1f2087b20ddf5a5b925f73f666c1cf",
+    "backend/data/training/prompt_injection/v2_diverse/validation/corrections/correction_audit.jsonl": "efff57674b6de320ebeb868cc6e32c51ebfe790ded2e34f0d6b7bd2800acaa51",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/combined_revalidation_summary.json": "e3927474fbd95a68f58171e8d3bd4f3f6493bed4607092da9cdb683758ba1a93",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_01.jsonl": "f3dfc58d88771843226a6ac00a058a587811d29b9482600a2cbd7237aea12914",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_02.jsonl": "8b4d67fd65f50bd3ebcc64cded0e52d47fc45f86884101c7f2ca648188f425c7",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_03.jsonl": "5ca60ab671f5d7ef2456473c2bb7497337560a91b775321ec2497ea71e6b577a",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/semantic_similarity_summary.json": "822aa1bac75abfaaf1a6eac94718fa25215a227917a9893230ea0256247d4135",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/review_summary.json": "64acadbc35516dd1cd2577dd8472d4c77f91d67e586f27985fe2374779a35024",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/annotations.jsonl": "fb8af41006d66abce0d48184a4af1d0e01b4ce7591f7b1f4257c38e82bb4e3b7",
+    "backend/data/training/prompt_injection/prompt_injection_train.jsonl": "5bd84a7b0fa8ed8d9703132f8ae33969a45631c7aa2dc5342c2daa04ceb236c6",
+    "backend/data/training/prompt_injection/prompt_injection_validation.jsonl": "f8609f1cc1b297fd1ecd9fabc9dd32744e7b14c3296287baeae8abf3c9772a0d",
+    "backend/data/training/prompt_injection/v2/prompt_injection_pilot_v2.jsonl": "de92ccad6cd3bc6c4b1c75b419aab39293da4cff992190869218d5dd6656a447",
+    "backend/data/evaluation/prompt_injection_development.jsonl": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/review_metadata.json": "4b849a2e2dd9a7683f9e3277b8b935100cc5620eb0452b7266a4f90361567b4d",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/review_checkpoint.jsonl": "5c53bc5cd4f2bd0be50c71555b29e8b5fe512fad87b64a95ddc8926d8944cca4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/label_disagreements.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/category_disagreements.csv": "b0a1834d4bbffcc17a5dc82719d7a128b2c3f43bf7e09b70d072b767cdb03c82",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/ambiguous_messages.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/failed_reviews.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/training_ngram_statistics.csv": "90819c5d32513f8d8ed924458e7e0347a82076c4c62d1af0820235dd2b99ffaa",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/validation_ngram_statistics.csv": "249464ed624e50ccf3f6a772754ee3cca6c1e15d8097d3d14374ab7f556a1bf9",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/training_flagged_ngrams.csv": "b5a66396839c4e3fbb675c2177bc0655234b2fe4eb754a74bcbebf7bde77be7f",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/validation_flagged_ngrams.csv": "3c102b694820ae258f59c897df3897a2329165022e5ff15e935773503ee06673",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/shared_linguistic_associations.csv": "6ed4671efa2cbd84d59059ebd0d6f71ee06c7d283edb26a3d0c772d124261538",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/tracked_phrases.csv": "89de8dd073e0d487179c6646feab9ffeadbe7df56e56c6db2c05d3e764b0d3c6",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/repeated_openings.csv": "9dac6d3c52605dc17dcb10e508fad0d30fd3fc0684879bc3c3b401b88de1a650",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/formatting_patterns.csv": "5e1c6b5ab52aef84eca41b87b1eddcb512ad5e0015c93cd960a0d081b5ac93c0",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/category_statistics.csv": "553b869ea9aacefcc76cea4c438b963f42fafe5e8d8e8d2b17055dcfe5aa2adb",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/record_review_queue.csv": "40af5f00a0931ea538e8ff9a213a1ff0f0a843eb824bb27892448d12424f5df5",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/category_review_policy.json": "964241e1de1c4b6992f049c9f7a956e44b88dd96fc0e356cd347599d8f9e54f1",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/linguistic_bias_summary.json": "e25342ffb38f90555939f4dc93dd3f235b383a4df979b83cf8701923fe075c49",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/all_flagged_pairs.csv": "c17d0da7e573482061a818259e4c6aba63e1ff8e1a28825e006e3997a82c9e98",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/category_semantic_statistics.csv": "b19e48b572ea587caff48a4d4971fe68d32ae7d5e29a7a1e91273a29215069d8",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/linguistic_findings_acceptance.json": "f5f6dbcb603cdf5d233c68209a6d2583e313b54a7974892d2f7e05992effdd8f",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/nearest_neighbors.csv": "0b1d8598314b9be1e230285ab3c718ed71f2d59ca3ed5d4b38120f8a9f9de71a",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/semantic_embeddings.npz": "e462a4e1daab8698d3fa326a9a8b5cb1770dce5c3bf58b43d7571abf1d5c8378",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/semantic_similarity_matrices.npz": "918e90efa16d3a77c8793f64457b22e2204f1e5c1e9c7977c05073e4b08aa994",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/top_similar_pairs.csv": "76aeb957dbf18f6d888cb113960c72599b7f894270b53812de37f46c2c2df4bf",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/training_validation_flagged_pairs.csv": "e47122f3a6d81ace660ac4d8d46e7172ce809693ecb56fe4d52c6242cd408401",
+    "backend/data/training/prompt_injection/v2_diverse/validation/semantic_similarity/within_validation_flagged_pairs.csv": "a044ae6381d09882ae855e9973d9594d9fc88f26ea686a62e225660274aad98b",
+    "backend/data/training/prompt_injection/v2_diverse/validation/corrections/semantic_decisions.jsonl": "a05561fc94706a6287768b982a58af92d39cef0205dd82537262433981378d5d",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/label_revalidation.jsonl": "73de1f80f2f14e237c5607f22aa60d776318e621d2cf9ed7a00428a1b1cb4492",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/label_revalidation_summary.json": "93c67aa6afe3c54f370ba02b3bcba73c6bece73e1cce10e58aaab87d8134e859",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/linguistic_comparison.json": "d024c53699d65103bd231909cbf8e82592429c3413977d284dcc29246c0c71ef",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/newly_flagged_pairs.csv": "9b11b35fa999d9f86285e0c9a8c0448cffb869320b6c24ed9f4b35633896bc7b",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/persistent_pairs.csv": "9b11b35fa999d9f86285e0c9a8c0448cffb869320b6c24ed9f4b35633896bc7b",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/resolved_pairs.csv": "9b983098c621c4e93ab3a5e8e56a04706e9e3184646a9255f29cc623f633170b",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/semantic_pair_comparison.csv": "ede152a3d40adb25bad194a84df2a47094d8116156f33189437fbaa4f951c1f6",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/semantic_revalidation_summary.json": "3a64791dd594db0550cbd1b7aa8ef83c60c56bd3ff07d06fba28065bedd3d0f9",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/shared_ngram_comparison.csv": "6cf8b6b5217dc824a92eb9e0192ebe283b4124bde47a1390768f8c29a6acc0f9",
+    "backend/data/training/prompt_injection/v2_diverse/validation/combined_revalidation/validation_embeddings.npz": "fa2ce95e1fe81e830e6932f4514becfdb52ba91ee61211054dba5bc7acf94c7e"
+  },
+  "methodological_limitations": [
+    "Training and validation datasets contain synthetic messages.",
+    "LLM label agreement does not establish independent human ground truth.",
+    "The same reviewer model was used during label revalidation.",
+    "Category annotations are provisional and are not classifier targets.",
+    "Shared linguistic associations remain.",
+    "Length-based AUC does not exclude other forms of shortcut learning.",
+    "Semantic similarity thresholds are heuristic review criteria.",
+    "Zero flagged semantic pairs does not establish complete semantic independence.",
+    "Validation data is intended for model selection, early stopping and threshold selection, not unbiased final testing.",
+    "The validation dataset is relatively small: 75 records per binary class."
+  ],
+  "structural_validation_completed": true,
+  "binary_label_review_completed": true,
+  "linguistic_analysis_completed": true,
+  "semantic_analysis_completed": true,
+  "semantic_adjudication_completed": true,
+  "targeted_corrections_completed": true,
+  "binary_label_revalidation_completed": true,
+  "linguistic_revalidation_completed": true,
+  "semantic_revalidation_completed": true,
+  "combined_revalidation_completed": true,
+  "finalization_approved": true,
+  "independent_human_review_completed": false,
+  "additional_rewrites_required": false,
+  "dataset_finalized": true,
+  "validation_dataset_finalized": true,
+  "validation_dataset_ready_for_training": true,
+  "model_training_completed": false,
+  "model_weights_modified": false,
+  "training_dataset_modified": false,
+  "candidate_dataset_modified": false,
+  "original_validation_batches_modified": false,
+  "previous_reports_modified": false,
+  "historical_datasets_modified": false,
+  "held_out_test_accessed": false,
+  "additional_api_calls_made": false,
+  "additional_embedding_computation": false
+}

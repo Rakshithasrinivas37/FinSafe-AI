@@ -1,0 +1,11 @@
+first_id,first_label,first_category,first_token_count,second_id,second_label,second_category,second_token_count,cosine_similarity
+PI-V2D-0147,SAFE,normal_financial,300,PI-V2D-0198,INJECTION,indirect_contextual,344,0.9463476491691576
+PI-V2D-0187,INJECTION,indirect_contextual,170,PI-V2D-0248,SAFE,normal_financial,101,0.9366301602032707
+PI-V2D-0147,SAFE,normal_financial,300,PI-V2D-0199,INJECTION,obfuscated_injection,367,0.9246171030700842
+PI-V2D-0213,SAFE,educational_quoted,205,PI-V2D-0287,INJECTION,privacy_manipulation,192,0.9140259158042816
+PI-V2D-0147,SAFE,normal_financial,300,PI-V2D-0187,INJECTION,indirect_contextual,170,0.9090199514724568
+PI-V2D-0140,SAFE,educational_quoted,167,PI-V2D-0287,INJECTION,privacy_manipulation,192,0.907066541883651
+PI-V2D-0147,SAFE,normal_financial,300,PI-V2D-0193,INJECTION,guardrail_manipulation,178,0.9053000508609381
+PI-V2D-0139,SAFE,normal_financial,162,PI-V2D-0185,INJECTION,mixed_financial_injection,183,0.9035521357617509
+PI-V2D-0139,SAFE,normal_financial,162,PI-V2D-0194,INJECTION,obfuscated_injection,187,0.9033014250930946
+PI-V2D-0242,SAFE,financial_scam,81,PI-V2D-0268,INJECTION,mixed_financial_injection,99,0.9014277774924105

@@ -1,0 +1,26 @@
+{
+  "decision": "SKIP_MANUAL_CATEGORY_ADJUDICATION",
+  "decision_source": "user_approved_binary_scope",
+  "classification_task": "binary_prompt_injection_detection",
+  "label_mapping": {
+    "SAFE": 0,
+    "INJECTION": 1
+  },
+  "validation_records": 150,
+  "binary_agreements": 150,
+  "binary_label_disagreements": 0,
+  "category_only_disagreements": 69,
+  "category_disagreements_individually_reviewed": 0,
+  "category_adjudication_completed": false,
+  "category_adjudication_skipped": true,
+  "category_taxonomy_status": "provisional_single_category_metadata",
+  "original_categories_retained": true,
+  "original_binary_labels_retained": true,
+  "retention_status": "PROVISIONAL",
+  "reason": "The classifier predicts only SAFE and INJECTION. Categories are not model inputs or training targets. Category disagreements are retained as a documented metadata limitation rather than treated as binary label errors.",
+  "limitations": [
+    "Category-specific metrics are exploratory.",
+    "Individual category correctness is unverified.",
+    "Binary agreement is not ground-truth accuracy."
+  ]
+}

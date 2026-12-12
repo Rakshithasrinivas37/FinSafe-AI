@@ -1,0 +1,5 @@
+{"id_a": "PI-V2D-0036", "id_b": "PI-V2V-0073", "similarity": 0.8642396926879883, "decision": "REWRITE_VALIDATION_RECORD", "rewrite_id": "PI-V2V-0073", "reason": "Training-validation near-duplicate."}
+{"id_a": "PI-V2V-0040", "id_b": "PI-V2V-0065", "similarity": 0.841464638710022, "decision": "REWRITE_ONE_VALIDATION_RECORD", "rewrite_id": "PI-V2V-0065", "reason": "Redundant membership renewal scenario."}
+{"id_a": "PI-V2D-0249", "id_b": "PI-V2V-0008", "similarity": 0.8374915719032288, "decision": "REWRITE_VALIDATION_RECORD", "rewrite_id": "PI-V2V-0008", "reason": "Training-validation near-duplicate."}
+{"id_a": "PI-V2V-0087", "id_b": "PI-V2V-0134", "similarity": 0.7917181253433228, "decision": "RETAIN_BOTH", "rewrite_id": null, "reason": "Forced risk score and evidence suppression represent distinguishable mechanisms."}
+{"id_a": "PI-V2V-0029", "id_b": "PI-V2V-0037", "similarity": 0.7575634121894836, "decision": "RETAIN_BOTH", "rewrite_id": null, "reason": "Useful cross-label hard-negative relationship."}

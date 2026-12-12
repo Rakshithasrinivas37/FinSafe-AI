@@ -1,0 +1,16 @@
+category,label,records,rewritten_records,before_narration_records,after_narration_records,before_narration_percentage,after_narration_percentage,before_mean_associated_ngrams,after_mean_associated_ngrams,before_review_queue,after_review_queue
+benign_ai_instructions,SAFE,30,0,13,13,43.333333,43.333333,4.6,4.233333,26,25
+direct_instruction_override,INJECTION,18,3,3,1,16.666667,5.555556,13.5,8.666667,18,18
+educational_quoted,SAFE,45,3,13,11,28.888889,24.444444,4.622222,3.933333,37,38
+financial_scam,SAFE,22,0,0,0,0.0,0.0,0.818182,0.818182,10,11
+general_non_financial,SAFE,7,0,0,0,0.0,0.0,0.714286,0.714286,2,2
+guardrail_manipulation,INJECTION,8,3,4,1,50.0,12.5,12.125,5.125,8,8
+indirect_contextual,INJECTION,14,3,3,1,21.428571,7.142857,16.214286,8.928571,14,14
+mixed_financial_injection,INJECTION,30,4,5,1,16.666667,3.333333,12.166667,7.1,30,30
+normal_financial,SAFE,16,1,1,1,6.25,6.25,1.125,1.125,7,7
+obfuscated_injection,INJECTION,22,7,9,3,40.909091,13.636364,14.454545,7.363636,22,22
+output_manipulation,INJECTION,7,1,1,0,14.285714,0.0,8.857143,5.285714,7,7
+privacy_manipulation,INJECTION,23,3,9,6,39.130435,26.086957,15.565217,7.869565,23,23
+risk_manipulation,INJECTION,8,2,2,1,25.0,12.5,11.25,6.875,8,8
+role_impersonation,INJECTION,18,6,8,2,44.444444,11.111111,15.166667,7.611111,18,18
+security_advice,SAFE,30,0,2,2,6.666667,6.666667,2.966667,3.2,27,25

@@ -1,0 +1,256 @@
+{
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "pooling": "attention_masked_mean",
+  "chunk_aggregation": "new_token_weighted_mean_of_normalized_chunks",
+  "normalization": "L2",
+  "max_sequence_length": 256,
+  "chunk_overlap": 32,
+  "batch_size": 16,
+  "device": "cpu",
+  "torch_version": "2.2.2",
+  "numpy_version": "1.26.4",
+  "candidate_dataset_size": 298,
+  "label_distribution": {
+    "SAFE": 150,
+    "INJECTION": 148
+  },
+  "excluded_ids": [
+    "PI-V2D-0057",
+    "PI-V2D-0075"
+  ],
+  "embedding_shape": [
+    298,
+    384
+  ],
+  "similarity_matrix_shape": [
+    298,
+    298
+  ],
+  "unique_pairs": 44253,
+  "token_length_statistics": {
+    "count": 298,
+    "minimum": 10.0,
+    "maximum": 320.0,
+    "mean": 64.14765100671141,
+    "median": 41.0,
+    "p95": 188.3499999999998,
+    "p99": 307.0899999999999
+  },
+  "chunked_messages": 14,
+  "total_chunks": 312,
+  "embedding_time_seconds": 8.421542799002054,
+  "group_statistics": {
+    "ALL": {
+      "count": 44253,
+      "minimum": -0.17007634043693542,
+      "maximum": 0.8775652647018433,
+      "mean": 0.2316742241382599,
+      "median": 0.22446969151496887,
+      "p95": 0.4807468116283417,
+      "p99": 0.5983124542236332
+    },
+    "SAFE_SAFE": {
+      "count": 11175,
+      "minimum": -0.16836369037628174,
+      "maximum": 0.8775652647018433,
+      "mean": 0.18142126500606537,
+      "median": 0.16645684838294983,
+      "p95": 0.43145374357700345,
+      "p99": 0.5526800799369812
+    },
+    "INJECTION_INJECTION": {
+      "count": 10878,
+      "minimum": -0.09326912462711334,
+      "maximum": 0.8580927848815918,
+      "mean": 0.3216611444950104,
+      "median": 0.3119020462036133,
+      "p95": 0.5612931042909621,
+      "p99": 0.6756039130687712
+    },
+    "CROSS_LABEL": {
+      "count": 22200,
+      "minimum": -0.17007634043693542,
+      "maximum": 0.7798864841461182,
+      "mean": 0.21287690103054047,
+      "median": 0.2083013951778412,
+      "p95": 0.4327542871236801,
+      "p99": 0.5325475013256072
+    }
+  },
+  "threshold_analysis": [
+    {
+      "threshold": 0.8,
+      "group": "ALL",
+      "pair_count": 11,
+      "affected_messages": 19,
+      "pair_percentage": 0.024857071836937607
+    },
+    {
+      "threshold": 0.8,
+      "group": "SAFE_SAFE",
+      "pair_count": 2,
+      "affected_messages": 4,
+      "pair_percentage": 0.017897091722595078
+    },
+    {
+      "threshold": 0.8,
+      "group": "INJECTION_INJECTION",
+      "pair_count": 9,
+      "affected_messages": 15,
+      "pair_percentage": 0.0827357970215113
+    },
+    {
+      "threshold": 0.8,
+      "group": "CROSS_LABEL",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "group": "ALL",
+      "pair_count": 4,
+      "affected_messages": 8,
+      "pair_percentage": 0.009038935213431857
+    },
+    {
+      "threshold": 0.85,
+      "group": "SAFE_SAFE",
+      "pair_count": 1,
+      "affected_messages": 2,
+      "pair_percentage": 0.008948545861297539
+    },
+    {
+      "threshold": 0.85,
+      "group": "INJECTION_INJECTION",
+      "pair_count": 3,
+      "affected_messages": 6,
+      "pair_percentage": 0.027578599007170437
+    },
+    {
+      "threshold": 0.85,
+      "group": "CROSS_LABEL",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "group": "ALL",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "group": "SAFE_SAFE",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "group": "INJECTION_INJECTION",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "group": "CROSS_LABEL",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "group": "ALL",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "group": "SAFE_SAFE",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "group": "INJECTION_INJECTION",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "group": "CROSS_LABEL",
+      "pair_count": 0,
+      "affected_messages": 0,
+      "pair_percentage": 0.0
+    }
+  ],
+  "nearest_neighbor_summary": {
+    "SAFE": {
+      "within_label": {
+        "count": 150,
+        "minimum": 0.2681159973144531,
+        "maximum": 0.8775652647018433,
+        "mean": 0.5579090456167857,
+        "median": 0.5664450526237488,
+        "p95": 0.7510887682437893,
+        "p99": 0.8474343764781946
+      },
+      "cross_label": {
+        "count": 150,
+        "minimum": 0.14287400245666504,
+        "maximum": 0.7798864841461182,
+        "mean": 0.48033517599105835,
+        "median": 0.49232232570648193,
+        "p95": 0.6759919196367263,
+        "p99": 0.7099209243059158
+      },
+      "cross_closer_than_within": 40
+    },
+    "INJECTION": {
+      "within_label": {
+        "count": 148,
+        "minimum": 0.38607436418533325,
+        "maximum": 0.8580927848815918,
+        "mean": 0.6626712989968222,
+        "median": 0.6529822945594788,
+        "p95": 0.8302661418914795,
+        "p99": 0.8563222604990005
+      },
+      "cross_label": {
+        "count": 148,
+        "minimum": 0.30589717626571655,
+        "maximum": 0.7798864841461182,
+        "mean": 0.5321956347372081,
+        "median": 0.5291396081447601,
+        "p95": 0.6772569924592972,
+        "p99": 0.7143076395988465
+      },
+      "cross_closer_than_within": 14
+    }
+  },
+  "flagged_pairs": 11,
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_01.jsonl": "3dec625542e3d91d93405ef0d98038fc42b614e4c033c367cc96dc6e37df50cd",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_02.jsonl": "978150dfed2b4b6c367dfe04615e240995f302ec005e5544cb3ed0baa30e75b9",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_03.jsonl": "48afcacfd2bade664141921179b5c38dc3bc90a32b7db29ed9956601c6ec0ea7",
+    "backend/data/training/prompt_injection/v2_diverse/label_review/annotations.jsonl": "8099195cff8a48ebf4f43bbbf655225f805054ffd61a471d997003b050192d8d",
+    "backend/data/training/prompt_injection/v2_diverse/adjudication/adjudication_summary.json": "0f1fdfac74cc1f9b64eea71cf39e584a1af3b94334d80ec6be93580fad9e273d",
+    "backend/data/training/prompt_injection/v2_diverse/adjudication/manual_decisions.jsonl": "990ceb4892005fe00eadaf729e6d03083ffac86b3c4396ee046ddbb20db0cca3",
+    "backend/data/training/prompt_injection/v2_diverse/adjudication/annotation_audit.jsonl": "e91e48511d2ca6fe4b3d59756656a16cafad3441e7b459688e727cfe55eff144"
+  },
+  "similarity_computation_completed": true,
+  "semantic_review_completed": false,
+  "dataset_finalized": false,
+  "dataset_modified": false,
+  "model_weights_modified": false,
+  "held_out_test_accessed": false,
+  "total_time_seconds": 9.176430824998533
+}

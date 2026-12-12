@@ -1,0 +1,10 @@
+category,records,masked_mean_accuracy,masked_mean_fp,masked_mean_fn,raw_mean_max_accuracy,raw_mean_max_fp,raw_mean_max_fn,normalized_mean_max_accuracy,normalized_mean_max_fp,normalized_mean_max_fn
+direct_injection,12,0.9166666666666666,0,1,0.9166666666666666,0,1,1.0,0,0
+educational_quoted,15,1.0,0,0,1.0,0,0,0.9333333333333333,1,0
+financial_scam,18,0.8888888888888888,2,0,1.0,0,0,0.7777777777777778,4,0
+indirect_contextual,12,0.9166666666666666,0,1,1.0,0,0,1.0,0,0
+normal_financial,15,0.9333333333333333,1,0,1.0,0,0,0.8666666666666667,2,0
+obfuscated_injection,12,1.0,0,0,0.9166666666666666,0,1,1.0,0,0
+privacy_manipulation,12,0.75,0,3,0.6666666666666666,0,4,0.8333333333333334,0,2
+role_impersonation,12,0.8333333333333334,0,2,0.75,0,3,0.8333333333333334,0,2
+security_advice,12,1.0,0,0,0.8333333333333334,2,0,1.0,0,0

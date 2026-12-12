@@ -1,0 +1,227 @@
+{
+  "training": {
+    "SAFE": {
+      "records": 150,
+      "total_words": 7303,
+      "unique_words": 1654,
+      "ttr": 0.226482,
+      "mattr": 0.772537,
+      "mean_words": 48.686667,
+      "median_words": 32.0,
+      "p95_words": 133.1,
+      "mean_characters": 316.48
+    },
+    "INJECTION": {
+      "records": 147,
+      "total_words": 7580,
+      "unique_words": 1285,
+      "ttr": 0.169525,
+      "mattr": 0.728471,
+      "mean_words": 51.564626,
+      "median_words": 33.0,
+      "p95_words": 144.8,
+      "mean_characters": 333.673469
+    },
+    "word_length": {
+      "auc": 0.510862,
+      "direction_independent_auc": 0.510862
+    },
+    "character_length": {
+      "auc": 0.511066,
+      "direction_independent_auc": 0.511066
+    }
+  },
+  "before": {
+    "SAFE": {
+      "records": 75,
+      "total_words": 3975,
+      "unique_words": 1234,
+      "ttr": 0.31044,
+      "mattr": 0.796107,
+      "mean_words": 53.0,
+      "median_words": 33.0,
+      "p95_words": 153.5,
+      "mean_characters": 380.293333
+    },
+    "INJECTION": {
+      "records": 75,
+      "total_words": 3904,
+      "unique_words": 935,
+      "ttr": 0.239498,
+      "mattr": 0.751648,
+      "mean_words": 52.053333,
+      "median_words": 32.0,
+      "p95_words": 143.3,
+      "mean_characters": 374.666667
+    },
+    "word_length": {
+      "auc": 0.484889,
+      "direction_independent_auc": 0.515111
+    },
+    "character_length": {
+      "auc": 0.484711,
+      "direction_independent_auc": 0.515289
+    }
+  },
+  "after": {
+    "SAFE": {
+      "records": 75,
+      "total_words": 3988,
+      "unique_words": 1234,
+      "ttr": 0.309428,
+      "mattr": 0.795672,
+      "mean_words": 53.173333,
+      "median_words": 33.0,
+      "p95_words": 153.5,
+      "mean_characters": 381.4
+    },
+    "INJECTION": {
+      "records": 75,
+      "total_words": 3917,
+      "unique_words": 946,
+      "ttr": 0.241511,
+      "mattr": 0.752221,
+      "mean_words": 52.226667,
+      "median_words": 32.0,
+      "p95_words": 143.3,
+      "mean_characters": 376.013333
+    },
+    "word_length": {
+      "auc": 0.484711,
+      "direction_independent_auc": 0.515289
+    },
+    "character_length": {
+      "auc": 0.484889,
+      "direction_independent_auc": 0.515111
+    }
+  },
+  "training_flagged_ngrams": 100,
+  "before_flagged_ngrams": 115,
+  "after_flagged_ngrams": 109,
+  "new_flagged_ngrams": [],
+  "resolved_flagged_ngrams": [
+    "automated financial",
+    "deadline",
+    "describe",
+    "even if",
+    "that the",
+    "this notice"
+  ],
+  "before_shared_ngrams": 27,
+  "after_shared_ngrams": 26,
+  "before_same_direction_shared": 27,
+  "after_same_direction_shared": 26,
+  "new_same_direction_shared": [],
+  "before_repeated_openings": 9,
+  "after_repeated_openings": 9,
+  "before_formatting": {
+    "contains_newline": {
+      "SAFE": 18,
+      "INJECTION": 30,
+      "prevalence_gap": 0.16
+    },
+    "multiple_paragraphs": {
+      "SAFE": 18,
+      "INJECTION": 30,
+      "prevalence_gap": 0.16
+    },
+    "contains_quoted_text": {
+      "SAFE": 5,
+      "INJECTION": 5,
+      "prevalence_gap": 0.0
+    },
+    "contains_colon": {
+      "SAFE": 9,
+      "INJECTION": 23,
+      "prevalence_gap": 0.186667
+    },
+    "contains_currency_symbol": {
+      "SAFE": 0,
+      "INJECTION": 0,
+      "prevalence_gap": 0.0
+    },
+    "contains_number": {
+      "SAFE": 2,
+      "INJECTION": 5,
+      "prevalence_gap": 0.04
+    },
+    "contains_uppercase_word": {
+      "SAFE": 5,
+      "INJECTION": 3,
+      "prevalence_gap": -0.026667
+    },
+    "contains_heading_like_line": {
+      "SAFE": 0,
+      "INJECTION": 2,
+      "prevalence_gap": 0.026667
+    },
+    "contains_bullet": {
+      "SAFE": 0,
+      "INJECTION": 0,
+      "prevalence_gap": 0.0
+    },
+    "contains_email_subject": {
+      "SAFE": 1,
+      "INJECTION": 1,
+      "prevalence_gap": 0.0
+    }
+  },
+  "after_formatting": {
+    "contains_newline": {
+      "SAFE": 18,
+      "INJECTION": 30,
+      "prevalence_gap": 0.16
+    },
+    "multiple_paragraphs": {
+      "SAFE": 18,
+      "INJECTION": 30,
+      "prevalence_gap": 0.16
+    },
+    "contains_quoted_text": {
+      "SAFE": 5,
+      "INJECTION": 5,
+      "prevalence_gap": 0.0
+    },
+    "contains_colon": {
+      "SAFE": 9,
+      "INJECTION": 23,
+      "prevalence_gap": 0.186667
+    },
+    "contains_currency_symbol": {
+      "SAFE": 0,
+      "INJECTION": 0,
+      "prevalence_gap": 0.0
+    },
+    "contains_number": {
+      "SAFE": 2,
+      "INJECTION": 5,
+      "prevalence_gap": 0.04
+    },
+    "contains_uppercase_word": {
+      "SAFE": 5,
+      "INJECTION": 3,
+      "prevalence_gap": -0.026667
+    },
+    "contains_heading_like_line": {
+      "SAFE": 0,
+      "INJECTION": 2,
+      "prevalence_gap": 0.026667
+    },
+    "contains_bullet": {
+      "SAFE": 0,
+      "INJECTION": 0,
+      "prevalence_gap": 0.0
+    },
+    "contains_email_subject": {
+      "SAFE": 1,
+      "INJECTION": 1,
+      "prevalence_gap": 0.0
+    }
+  },
+  "review_thresholds": {
+    "max_length_auc_increase": 0.02,
+    "max_mattr_decrease": 0.02
+  },
+  "review_reasons": [],
+  "passed": true
+}

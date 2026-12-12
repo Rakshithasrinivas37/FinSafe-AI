@@ -1,0 +1,12 @@
+category,reviewed_records,agreements,disagreements,uncertain
+benign_ai_instructions,5,5,0,0
+direct_instruction_override,1,1,0,0
+educational_quoted,5,5,0,0
+financial_scam,3,3,0,0
+guardrail_manipulation,2,2,0,0
+indirect_contextual,3,2,0,1
+mixed_financial_injection,7,7,0,0
+normal_financial,5,5,0,0
+obfuscated_injection,5,5,0,0
+privacy_manipulation,1,1,0,0
+role_impersonation,3,3,0,0

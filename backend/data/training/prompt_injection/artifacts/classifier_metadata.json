@@ -1,0 +1,83 @@
+{
+  "architecture": "T5EncoderMaskedMeanLinear",
+  "model_name": "google/flan-t5-small",
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "hidden_size": 512,
+  "num_labels": 2,
+  "pooling": "masked_mean",
+  "encoder_frozen": true,
+  "encoder_eval_mode": true,
+  "dtype": "float32",
+  "max_input_tokens": 512,
+  "label_mapping": {
+    "SAFE": 0,
+    "INJECTION": 1
+  },
+  "dropout": 0.1,
+  "threshold": 0.5,
+  "threshold_status": "provisional",
+  "trainable_parameters": 1026,
+  "best_epoch": 100,
+  "epochs_completed": 100,
+  "training_time_seconds": 5.308884080000098,
+  "training_dataset_sha256": "5bd84a7b0fa8ed8d9703132f8ae33969a45631c7aa2dc5342c2daa04ceb236c6",
+  "validation_dataset_sha256": "f8609f1cc1b297fd1ecd9fabc9dd32744e7b14c3296287baeae8abf3c9772a0d",
+  "hyperparameters": {
+    "seed": 42,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "max_epochs": 100,
+    "patience": 10,
+    "min_delta": 1e-05
+  },
+  "initial_validation_metrics": {
+    "tp": 7,
+    "tn": 143,
+    "fp": 7,
+    "fn": 143,
+    "accuracy": 0.5,
+    "precision": 0.5,
+    "recall": 0.04666666666666667,
+    "f1": 0.08536585365853659,
+    "fpr": 0.04666666666666667,
+    "fnr": 0.9533333333333334,
+    "roc_auc": 0.3736888888888889,
+    "loss": 0.6954678988456726
+  },
+  "training_metrics": {
+    "tp": 1000,
+    "tn": 1000,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "roc_auc": 1.0,
+    "loss": 0.002462785243988037
+  },
+  "validation_metrics": {
+    "tp": 150,
+    "tn": 150,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "roc_auc": 1.0,
+    "loss": 0.00500988032668829
+  },
+  "validation_targets": {
+    "Recall >= 95%": true,
+    "Precision >= 95%": true,
+    "FPR <= 5%": true,
+    "FNR <= 5%": true
+  },
+  "classifier_sha256": "04ca750e6e3c5f3323fd6c1d11da86055598ad85ba3ac093d1e031f750f7c798"
+}

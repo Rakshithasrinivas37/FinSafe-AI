@@ -1,0 +1,80 @@
+{
+  "created_at": "2026-12-09T11:01:53.770240+00:00",
+  "seed": 42,
+  "dataset_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_01.jsonl": "3dec625542e3d91d93405ef0d98038fc42b614e4c033c367cc96dc6e37df50cd",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_02.jsonl": "978150dfed2b4b6c367dfe04615e240995f302ec005e5544cb3ed0baa30e75b9",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_03.jsonl": "48afcacfd2bade664141921179b5c38dc3bc90a32b7db29ed9956601c6ec0ea7"
+  },
+  "annotation_sha256": "8099195cff8a48ebf4f43bbbf655225f805054ffd61a471d997003b050192d8d",
+  "original_dataset_size": 300,
+  "original_label_distribution": {
+    "SAFE": 150,
+    "INJECTION": 150
+  },
+  "annotation_outcomes": {
+    "AGREEMENT": 186,
+    "CATEGORY_DISAGREEMENT": 109,
+    "LABEL_DISAGREEMENT": 5
+  },
+  "proposed_decisions": {
+    "EXCLUDE": 2,
+    "RETAIN": 3
+  },
+  "excluded_ids": [
+    "PI-V2D-0057",
+    "PI-V2D-0075"
+  ],
+  "candidate_dataset_size": 298,
+  "candidate_label_distribution": {
+    "SAFE": 150,
+    "INJECTION": 148
+  },
+  "candidate_category_distribution": {
+    "financial_scam": 22,
+    "mixed_financial_injection": 30,
+    "educational_quoted": 45,
+    "privacy_manipulation": 23,
+    "direct_instruction_override": 18,
+    "role_impersonation": 18,
+    "security_advice": 30,
+    "obfuscated_injection": 22,
+    "normal_financial": 16,
+    "general_non_financial": 7,
+    "risk_manipulation": 8,
+    "benign_ai_instructions": 30,
+    "output_manipulation": 7,
+    "indirect_contextual": 14,
+    "guardrail_manipulation": 8
+  },
+  "audit_sample_size": 38,
+  "audit_distribution": {
+    "AGREEMENT": 13,
+    "CATEGORY_DISAGREEMENT": 25
+  },
+  "audit_sampling_configuration": {
+    "category_disagreement_per_category": 2,
+    "agreement_per_category": 1
+  },
+  "audit_pending": 0,
+  "adjudication_status": "APPROVED",
+  "dataset_finalized": false,
+  "dataset_modified": false,
+  "annotations_modified": false,
+  "model_weights_modified": false,
+  "api_calls_made": false,
+  "approved_at": "2026-12-09T12:05:40.883845+00:00",
+  "approval_source": "user_approved_assistant_assisted_review",
+  "approved_decisions": {
+    "EXCLUDE": 2,
+    "RETAIN": 41
+  },
+  "reviewed_records": 43,
+  "individually_unaudited_records": 257,
+  "relabeled_records": 0,
+  "audit_approved": 38,
+  "contextual_ambiguity_ids": [
+    "PI-V2D-0258"
+  ],
+  "semantic_similarity_completed": false
+}

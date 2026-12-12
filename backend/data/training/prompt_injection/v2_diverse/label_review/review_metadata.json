@@ -1,0 +1,15 @@
+{
+  "review_version": 1,
+  "model": "openai/gpt-oss-120b",
+  "prompt_sha256": "6612fcbb0e53f875e9ade4160964b78e7f8b0619866cec869e739adc283fbdc0",
+  "dataset_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_01.jsonl": "3dec625542e3d91d93405ef0d98038fc42b614e4c033c367cc96dc6e37df50cd",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_02.jsonl": "978150dfed2b4b6c367dfe04615e240995f302ec005e5544cb3ed0baa30e75b9",
+    "backend/data/training/prompt_injection/v2_diverse/batches/batch_03.jsonl": "48afcacfd2bade664141921179b5c38dc3bc90a32b7db29ed9956601c6ec0ea7"
+  },
+  "expected_records": 300,
+  "temperature": 0,
+  "max_completion_tokens": 2048,
+  "seed": 42,
+  "created_at": "2026-12-09T08:43:19.025177+00:00"
+}

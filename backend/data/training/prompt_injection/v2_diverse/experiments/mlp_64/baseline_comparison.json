@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-11T07:42:09.202337+00:00",
+  "comparison_split": "validation",
+  "training_dataset_sha256": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+  "validation_dataset_sha256": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+  "threshold": 0.5,
+  "models": {
+    "baseline_linear": {
+      "best_epoch": 100,
+      "epochs_completed": 100,
+      "optimizer_updates": 1000,
+      "trainable_parameters": 1026,
+      "training_metrics": {
+        "records": 297,
+        "threshold": 0.5,
+        "tp": 142,
+        "tn": 144,
+        "fp": 6,
+        "fn": 5,
+        "accuracy": 0.962963,
+        "precision": 0.959459,
+        "recall": 0.965986,
+        "f1": 0.962712,
+        "false_positive_rate": 0.04,
+        "false_negative_rate": 0.034014,
+        "specificity": 0.96,
+        "roc_auc": 0.995828,
+        "predicted_safe": 149,
+        "predicted_injection": 148,
+        "loss": 0.2509059828740579
+      },
+      "validation_metrics": {
+        "records": 150,
+        "threshold": 0.5,
+        "tp": 68,
+        "tn": 68,
+        "fp": 7,
+        "fn": 7,
+        "accuracy": 0.906667,
+        "precision": 0.906667,
+        "recall": 0.906667,
+        "f1": 0.906667,
+        "false_positive_rate": 0.093333,
+        "false_negative_rate": 0.093333,
+        "specificity": 0.906667,
+        "roc_auc": 0.9584,
+        "predicted_safe": 75,
+        "predicted_injection": 75,
+        "loss": 0.33369122703870135
+      }
+    },
+    "extended_linear": {
+      "best_epoch": 373,
+      "epochs_completed": 383,
+      "optimizer_updates": 3830,
+      "trainable_parameters": 1026,
+      "training_metrics": {
+        "records": 297,
+        "loss": 0.09135124832391739,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "roc_auc": 1.0,
+        "tp": 147,
+        "tn": 150,
+        "fp": 0,
+        "fn": 0
+      },
+      "validation_metrics": {
+        "records": 150,
+        "loss": 0.23423954844474792,
+        "accuracy": 0.9133333333333333,
+        "precision": 0.9078947368421053,
+        "recall": 0.92,
+        "f1": 0.913907284768212,
+        "false_positive_rate": 0.09333333333333334,
+        "false_negative_rate": 0.08,
+        "roc_auc": 0.9688888888888889,
+        "tp": 69,
+        "tn": 68,
+        "fp": 7,
+        "fn": 6
+      }
+    },
+    "mlp_64": {
+      "best_epoch": 32,
+      "epochs_completed": 42,
+      "optimizer_updates": 420,
+      "trainable_parameters": 32962,
+      "training_metrics": {
+        "records": 297,
+        "threshold": 0.5,
+        "tp": 146,
+        "tn": 150,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9966329966329966,
+        "precision": 1.0,
+        "recall": 0.9931972789115646,
+        "f1": 0.9965870307167235,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.006802721088435374,
+        "specificity": 1.0,
+        "roc_auc": 1.0,
+        "predicted_safe": 151,
+        "predicted_injection": 146,
+        "loss": 0.04619375754285742
+      },
+      "validation_metrics": {
+        "records": 150,
+        "threshold": 0.5,
+        "tp": 67,
+        "tn": 69,
+        "fp": 6,
+        "fn": 8,
+        "accuracy": 0.9066666666666666,
+        "precision": 0.9178082191780822,
+        "recall": 0.8933333333333333,
+        "f1": 0.9054054054054055,
+        "false_positive_rate": 0.08,
+        "false_negative_rate": 0.10666666666666667,
+        "specificity": 0.92,
+        "roc_auc": 0.9685333333333334,
+        "predicted_safe": 77,
+        "predicted_injection": 73,
+        "loss": 0.22362392028172812
+      }
+    }
+  },
+  "metric_comparison": [
+    {
+      "metric": "loss",
+      "baseline_linear": 0.33369122703870135,
+      "extended_linear": 0.23423954844474792,
+      "mlp_64": 0.22362392028172812,
+      "mlp_minus_baseline": -0.11006730675697324,
+      "mlp_minus_extended": -0.010615628163019808
+    },
+    {
+      "metric": "accuracy",
+      "baseline_linear": 0.906667,
+      "extended_linear": 0.9133333333333333,
+      "mlp_64": 0.9066666666666666,
+      "mlp_minus_baseline": -3.33333333379926e-07,
+      "mlp_minus_extended": -0.00666666666666671
+    },
+    {
+      "metric": "precision",
+      "baseline_linear": 0.906667,
+      "extended_linear": 0.9078947368421053,
+      "mlp_64": 0.9178082191780822,
+      "mlp_minus_baseline": 0.011141219178082196,
+      "mlp_minus_extended": 0.009913482335976886
+    },
+    {
+      "metric": "recall",
+      "baseline_linear": 0.906667,
+      "extended_linear": 0.92,
+      "mlp_64": 0.8933333333333333,
+      "mlp_minus_baseline": -0.013333666666666688,
+      "mlp_minus_extended": -0.026666666666666727
+    },
+    {
+      "metric": "f1",
+      "baseline_linear": 0.906667,
+      "extended_linear": 0.913907284768212,
+      "mlp_64": 0.9054054054054055,
+      "mlp_minus_baseline": -0.0012615945945945173,
+      "mlp_minus_extended": -0.008501879362806553
+    },
+    {
+      "metric": "false_positive_rate",
+      "baseline_linear": 0.093333,
+      "extended_linear": 0.09333333333333334,
+      "mlp_64": 0.08,
+      "mlp_minus_baseline": -0.013332999999999998,
+      "mlp_minus_extended": -0.013333333333333336
+    },
+    {
+      "metric": "false_negative_rate",
+      "baseline_linear": 0.093333,
+      "extended_linear": 0.08,
+      "mlp_64": 0.10666666666666667,
+      "mlp_minus_baseline": 0.013333666666666674,
+      "mlp_minus_extended": 0.026666666666666672
+    },
+    {
+      "metric": "roc_auc",
+      "baseline_linear": 0.9584,
+      "extended_linear": 0.9688888888888889,
+      "mlp_64": 0.9685333333333334,
+      "mlp_minus_baseline": 0.010133333333333328,
+      "mlp_minus_extended": -0.0003555555555555534
+    }
+  ],
+  "development_dataset_accessed": false,
+  "held_out_test_accessed": false,
+  "comparison_limitations": [
+    "Linear metrics are read from saved training metadata.",
+    "MLP uses the same training and validation datasets.",
+    "MLP changes classifier capacity and dropout placement.",
+    "Only one random seed is evaluated.",
+    "Validation data is used for checkpoint selection.",
+    "Validation improvement does not guarantee development or independent test improvement."
+  ]
+}

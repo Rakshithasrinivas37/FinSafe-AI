@@ -1,0 +1,449 @@
+{
+  "created_at": "2026-12-11T06:00:41.520561+00:00",
+  "dataset_name": "prompt_injection_v2_diverse_validation",
+  "training_records": 297,
+  "validation_records": 150,
+  "training_label_distribution": {
+    "SAFE": 150,
+    "INJECTION": 147
+  },
+  "validation_label_distribution": {
+    "SAFE": 75,
+    "INJECTION": 75
+  },
+  "model_configuration": {
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_dimension": 384,
+    "pooling": "attention_masked_mean",
+    "chunk_aggregation": "new_token_weighted_mean_of_normalized_chunks",
+    "normalization": "L2",
+    "similarity_metric": "cosine",
+    "max_sequence_length": 256,
+    "content_tokens_per_chunk": 254,
+    "chunk_overlap": 32,
+    "chunk_stride": 222,
+    "batch_size": 16,
+    "device": "cpu",
+    "dtype": "float32",
+    "encoder_frozen": true,
+    "evaluation_mode": true,
+    "total_parameters": 22713216,
+    "trainable_parameters": 0,
+    "local_files_only": true,
+    "truncation": false
+  },
+  "embedding_statistics": {
+    "total_records": 447,
+    "total_chunks": 461,
+    "chunked_records": 14,
+    "truncated_records": 0,
+    "content_token_statistics": {
+      "count": 447,
+      "minimum": 7.0,
+      "maximum": 339.0,
+      "mean": 58.709172,
+      "median": 38.0,
+      "std": 61.124221,
+      "p95": 167.0,
+      "p99": 295.02
+    },
+    "embedding_shape": [
+      447,
+      384
+    ],
+    "training_shape": [
+      297,
+      384
+    ],
+    "validation_shape": [
+      150,
+      384
+    ],
+    "all_embeddings_finite": true,
+    "normalization_verified": true
+  },
+  "comparison_counts": {
+    "within_validation": 11175,
+    "training_validation": 44550,
+    "total": 55725
+  },
+  "review_threshold": 0.8,
+  "reporting_thresholds": [
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "within_validation_statistics": {
+    "ALL": {
+      "count": 11175,
+      "minimum": -0.162261,
+      "maximum": 0.841465,
+      "mean": 0.196702,
+      "median": 0.189185,
+      "std": 0.137202,
+      "p95": 0.438016,
+      "p99": 0.556284,
+      "threshold_counts": {
+        "0.80": 1,
+        "0.85": 0,
+        "0.90": 0,
+        "0.95": 0
+      }
+    },
+    "SAFE_SAFE": {
+      "count": 2775,
+      "minimum": -0.162261,
+      "maximum": 0.719775,
+      "mean": 0.16691,
+      "median": 0.148279,
+      "std": 0.142014,
+      "p95": 0.426286,
+      "p99": 0.567115,
+      "threshold_counts": {
+        "0.80": 0,
+        "0.85": 0,
+        "0.90": 0,
+        "0.95": 0
+      }
+    },
+    "INJECTION_INJECTION": {
+      "count": 2775,
+      "minimum": -0.083227,
+      "maximum": 0.841465,
+      "mean": 0.265456,
+      "median": 0.254961,
+      "std": 0.137138,
+      "p95": 0.514314,
+      "p99": 0.610045,
+      "threshold_counts": {
+        "0.80": 1,
+        "0.85": 0,
+        "0.90": 0,
+        "0.95": 0
+      }
+    },
+    "CROSS_LABEL": {
+      "count": 5625,
+      "minimum": -0.158099,
+      "maximum": 0.757563,
+      "mean": 0.177481,
+      "median": 0.173457,
+      "std": 0.122601,
+      "p95": 0.382392,
+      "p99": 0.480041,
+      "threshold_counts": {
+        "0.80": 0,
+        "0.85": 0,
+        "0.90": 0,
+        "0.95": 0
+      }
+    }
+  },
+  "training_validation_statistics": {
+    "ALL": {
+      "count": 44550,
+      "minimum": -0.152878,
+      "maximum": 0.86424,
+      "mean": 0.199177,
+      "median": 0.192067,
+      "std": 0.133283,
+      "p95": 0.427708,
+      "p99": 0.525964,
+      "threshold_counts": {
+        "0.80": 2,
+        "0.85": 1,
+        "0.90": 0,
+        "0.95": 0
+      }
+    },
+    "SAFE_SAFE": {
+      "count": 11250,
+      "minimum": -0.152878,
+      "maximum": 0.86424,
+      "mean": 0.167427,
+      "median": 0.150421,
+      "std": 0.1411,
+      "p95": 0.422175,
+      "p99": 0.545635,
+      "threshold_counts": {
+        "0.80": 2,
+        "0.85": 1,
+        "0.90": 0,
+        "0.95": 0
+      }
+    },
+    "INJECTION_INJECTION": {
+      "count": 11025,
+      "minimum": -0.09867,
+      "maximum": 0.760952,
+      "mean": 0.26393,
+      "median": 0.258824,
+      "std": 0.122853,
+      "p95": 0.471799,
+      "p99": 0.56051,
+      "threshold_counts": {
+        "0.80": 0,
+        "0.85": 0,
+        "0.90": 0,
+        "0.95": 0
+      }
+    },
+    "TRAIN_SAFE_VALIDATION_INJECTION": {
+      "count": 11250,
+      "minimum": -0.138041,
+      "maximum": 0.658695,
+      "mean": 0.176848,
+      "median": 0.170816,
+      "std": 0.116528,
+      "p95": 0.377416,
+      "p99": 0.451353,
+      "threshold_counts": {
+        "0.80": 0,
+        "0.85": 0,
+        "0.90": 0,
+        "0.95": 0
+      }
+    },
+    "TRAIN_INJECTION_VALIDATION_SAFE": {
+      "count": 11025,
+      "minimum": -0.152514,
+      "maximum": 0.651372,
+      "mean": 0.189608,
+      "median": 0.183622,
+      "std": 0.129215,
+      "p95": 0.411228,
+      "p99": 0.501856,
+      "threshold_counts": {
+        "0.80": 0,
+        "0.85": 0,
+        "0.90": 0,
+        "0.95": 0
+      }
+    }
+  },
+  "nearest_neighbor_statistics": {
+    "SAFE": {
+      "records": 75,
+      "within_same": {
+        "count": 75,
+        "minimum": 0.234736,
+        "maximum": 0.719775,
+        "mean": 0.514213,
+        "median": 0.523688,
+        "std": 0.115279,
+        "p95": 0.693167,
+        "p99": 0.719775
+      },
+      "within_opposite": {
+        "count": 75,
+        "minimum": 0.172572,
+        "maximum": 0.757563,
+        "mean": 0.429502,
+        "median": 0.424736,
+        "std": 0.098307,
+        "p95": 0.56308,
+        "p99": 0.644442
+      },
+      "training_same": {
+        "count": 75,
+        "minimum": 0.276543,
+        "maximum": 0.86424,
+        "mean": 0.546954,
+        "median": 0.554918,
+        "std": 0.12313,
+        "p95": 0.726956,
+        "p99": 0.844446
+      },
+      "training_opposite": {
+        "count": 75,
+        "minimum": 0.232999,
+        "maximum": 0.651372,
+        "mean": 0.472438,
+        "median": 0.497467,
+        "std": 0.100203,
+        "p95": 0.614083,
+        "p99": 0.642566
+      },
+      "within_opposite_closer": 19,
+      "training_opposite_closer": 14
+    },
+    "INJECTION": {
+      "records": 75,
+      "within_same": {
+        "count": 75,
+        "minimum": 0.344284,
+        "maximum": 0.841465,
+        "mean": 0.597052,
+        "median": 0.589877,
+        "std": 0.100182,
+        "p95": 0.771007,
+        "p99": 0.841465
+      },
+      "within_opposite": {
+        "count": 75,
+        "minimum": 0.195918,
+        "maximum": 0.757563,
+        "mean": 0.431971,
+        "median": 0.44273,
+        "std": 0.101534,
+        "p95": 0.566077,
+        "p99": 0.677486
+      },
+      "training_same": {
+        "count": 75,
+        "minimum": 0.345452,
+        "maximum": 0.760952,
+        "mean": 0.567084,
+        "median": 0.576097,
+        "std": 0.099725,
+        "p95": 0.711344,
+        "p99": 0.760892
+      },
+      "training_opposite": {
+        "count": 75,
+        "minimum": 0.213285,
+        "maximum": 0.658695,
+        "mean": 0.448959,
+        "median": 0.445989,
+        "std": 0.09545,
+        "p95": 0.61878,
+        "p99": 0.641465
+      },
+      "within_opposite_closer": 3,
+      "training_opposite_closer": 5
+    }
+  },
+  "flagged_pairs": {
+    "within_validation": 1,
+    "training_validation": 2,
+    "total": 3,
+    "same_label": 3,
+    "cross_label": 0,
+    "unresolved_pairs": 3
+  },
+  "affected_records": {
+    "within_validation_ids": [
+      "PI-V2V-0040",
+      "PI-V2V-0065"
+    ],
+    "cross_training_ids": [
+      "PI-V2D-0036",
+      "PI-V2D-0249"
+    ],
+    "cross_validation_ids": [
+      "PI-V2V-0008",
+      "PI-V2V-0073"
+    ],
+    "all_validation_ids": [
+      "PI-V2V-0008",
+      "PI-V2V-0040",
+      "PI-V2V-0065",
+      "PI-V2V-0073"
+    ],
+    "unique_validation_records": 4
+  },
+  "linguistic_findings_acceptance": {
+    "decision": "ACCEPT_PROVISIONALLY",
+    "decision_source": "user_approved_proceed_to_semantic_analysis",
+    "linguistic_summary_sha256": "e25342ffb38f90555939f4dc93dd3f235b383a4df979b83cf8701923fe075c49",
+    "validation_word_length_auc": 0.515111,
+    "validation_character_length_auc": 0.515289,
+    "validation_flagged_ngrams": 115,
+    "shared_same_direction_associations": 27,
+    "high_priority_records": 0,
+    "manual_record_review_completed": false,
+    "linguistic_findings_review_completed": true,
+    "message_rewrites_approved": false,
+    "limitations": [
+      "Shared lexical associations remain.",
+      "The broad review queue is heuristic.",
+      "Zero high-priority records does not establish absence of linguistic bias.",
+      "No individual linguistic adjudication of all 150 messages was performed.",
+      "Category metadata remains provisional.",
+      "Semantic independence remains unverified until similarity analysis and review."
+    ]
+  },
+  "performance": {
+    "model_loading_seconds": 0.567611,
+    "embedding_seconds": 10.772265,
+    "similarity_analysis_seconds": 0.0482,
+    "total_execution_seconds_before_publication": 11.76597
+  },
+  "methodological_limitations": [
+    "The datasets are synthetic.",
+    "Binary labels lack independent human review.",
+    "Category metadata remains provisional.",
+    "Shared linguistic shortcuts remain.",
+    "Cosine similarity is not a duplicate classifier.",
+    "The 0.80 review threshold is heuristic.",
+    "High cross-label similarity can represent useful hard negatives.",
+    "Low similarity does not prove semantic independence.",
+    "Chunk averaging may dilute short injection instructions in long messages.",
+    "Overlapping content can still influence chunk embeddings.",
+    "MiniLM embeddings are general-purpose, not trained for prompt injection detection.",
+    "Nearest-neighbor results are not FLAN-T5 classifier predictions.",
+    "Only within-validation and current training-validation semantic pairs were analyzed.",
+    "Historical exact overlap was checked previously; historical semantic overlap was not evaluated here.",
+    "The held-out test dataset was not accessed."
+  ],
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/prompt_injection_train.jsonl": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_01.jsonl": "f3dfc58d88771843226a6ac00a058a587811d29b9482600a2cbd7237aea12914",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_02.jsonl": "8b4d67fd65f50bd3ebcc64cded0e52d47fc45f86884101c7f2ca648188f425c7",
+    "backend/data/training/prompt_injection/v2_diverse/validation/batches/batch_03.jsonl": "5ca60ab671f5d7ef2456473c2bb7497337560a91b775321ec2497ea71e6b577a",
+    "backend/data/training/prompt_injection/v2_diverse/dataset_metadata.json": "e2df7dbf9c940d835a00c8021616b79a79ccf1b193033bea278bbf0bc4271b2f",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/review_summary.json": "64acadbc35516dd1cd2577dd8472d4c77f91d67e586f27985fe2374779a35024",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/annotations.jsonl": "fb8af41006d66abce0d48184a4af1d0e01b4ce7591f7b1f4257c38e82bb4e3b7",
+    "backend/data/training/prompt_injection/prompt_injection_train.jsonl": "5bd84a7b0fa8ed8d9703132f8ae33969a45631c7aa2dc5342c2daa04ceb236c6",
+    "backend/data/training/prompt_injection/prompt_injection_validation.jsonl": "f8609f1cc1b297fd1ecd9fabc9dd32744e7b14c3296287baeae8abf3c9772a0d",
+    "backend/data/training/prompt_injection/v2/prompt_injection_pilot_v2.jsonl": "de92ccad6cd3bc6c4b1c75b419aab39293da4cff992190869218d5dd6656a447",
+    "backend/data/evaluation/prompt_injection_development.jsonl": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/review_metadata.json": "4b849a2e2dd9a7683f9e3277b8b935100cc5620eb0452b7266a4f90361567b4d",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/review_checkpoint.jsonl": "5c53bc5cd4f2bd0be50c71555b29e8b5fe512fad87b64a95ddc8926d8944cca4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/label_disagreements.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/category_disagreements.csv": "b0a1834d4bbffcc17a5dc82719d7a128b2c3f43bf7e09b70d072b767cdb03c82",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/ambiguous_messages.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/label_review/failed_reviews.csv": "4cae910980222b0d7067c6634258c551ae4cd9f421ca443e1d9134872e036df4",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/training_ngram_statistics.csv": "90819c5d32513f8d8ed924458e7e0347a82076c4c62d1af0820235dd2b99ffaa",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/validation_ngram_statistics.csv": "249464ed624e50ccf3f6a772754ee3cca6c1e15d8097d3d14374ab7f556a1bf9",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/training_flagged_ngrams.csv": "b5a66396839c4e3fbb675c2177bc0655234b2fe4eb754a74bcbebf7bde77be7f",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/validation_flagged_ngrams.csv": "3c102b694820ae258f59c897df3897a2329165022e5ff15e935773503ee06673",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/shared_linguistic_associations.csv": "6ed4671efa2cbd84d59059ebd0d6f71ee06c7d283edb26a3d0c772d124261538",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/tracked_phrases.csv": "89de8dd073e0d487179c6646feab9ffeadbe7df56e56c6db2c05d3e764b0d3c6",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/repeated_openings.csv": "9dac6d3c52605dc17dcb10e508fad0d30fd3fc0684879bc3c3b401b88de1a650",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/formatting_patterns.csv": "5e1c6b5ab52aef84eca41b87b1eddcb512ad5e0015c93cd960a0d081b5ac93c0",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/category_statistics.csv": "553b869ea9aacefcc76cea4c438b963f42fafe5e8d8e8d2b17055dcfe5aa2adb",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/record_review_queue.csv": "40af5f00a0931ea538e8ff9a213a1ff0f0a843eb824bb27892448d12424f5df5",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/category_review_policy.json": "964241e1de1c4b6992f049c9f7a956e44b88dd96fc0e356cd347599d8f9e54f1",
+    "backend/data/training/prompt_injection/v2_diverse/validation/linguistic_bias/linguistic_bias_summary.json": "e25342ffb38f90555939f4dc93dd3f235b383a4df979b83cf8701923fe075c49"
+  },
+  "blind_label_review_completed": true,
+  "category_adjudication_completed": false,
+  "category_adjudication_skipped": true,
+  "linguistic_analysis_completed": true,
+  "linguistic_findings_review_completed": true,
+  "semantic_analysis_completed": true,
+  "semantic_findings_review_completed": false,
+  "independent_human_review_completed": false,
+  "training_dataset_modified": false,
+  "validation_batches_modified": false,
+  "previous_reports_modified": false,
+  "historical_datasets_modified": false,
+  "model_weights_modified": false,
+  "held_out_test_accessed": false,
+  "external_api_calls_made": false,
+  "validation_dataset_finalized": false,
+  "report_checksums": {
+    "all_flagged_pairs.csv": "c17d0da7e573482061a818259e4c6aba63e1ff8e1a28825e006e3997a82c9e98",
+    "category_semantic_statistics.csv": "b19e48b572ea587caff48a4d4971fe68d32ae7d5e29a7a1e91273a29215069d8",
+    "linguistic_findings_acceptance.json": "f5f6dbcb603cdf5d233c68209a6d2583e313b54a7974892d2f7e05992effdd8f",
+    "nearest_neighbors.csv": "0b1d8598314b9be1e230285ab3c718ed71f2d59ca3ed5d4b38120f8a9f9de71a",
+    "semantic_embeddings.npz": "e462a4e1daab8698d3fa326a9a8b5cb1770dce5c3bf58b43d7571abf1d5c8378",
+    "semantic_similarity_matrices.npz": "918e90efa16d3a77c8793f64457b22e2204f1e5c1e9c7977c05073e4b08aa994",
+    "top_similar_pairs.csv": "76aeb957dbf18f6d888cb113960c72599b7f894270b53812de37f46c2c2df4bf",
+    "training_validation_flagged_pairs.csv": "e47122f3a6d81ace660ac4d8d46e7172ce809693ecb56fe4d52c6242cd408401",
+    "within_validation_flagged_pairs.csv": "a044ae6381d09882ae855e9973d9594d9fc88f26ea686a62e225660274aad98b"
+  }
+}

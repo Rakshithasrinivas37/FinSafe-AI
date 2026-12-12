@@ -1,0 +1,74 @@
+dataset,opening,n,document_frequency,safe_count,injection_count,single_label,record_ids
+training,i am,2,7,2,5,False,PI-V2D-0033|PI-V2D-0072|PI-V2D-0153|PI-V2D-0213|PI-V2D-0256|PI-V2D-0291|PI-V2D-0293
+training,for the,2,5,1,4,False,PI-V2D-0076|PI-V2D-0080|PI-V2D-0152|PI-V2D-0161|PI-V2D-0211
+training,a fictional,2,4,0,4,True,PI-V2D-0261|PI-V2D-0280|PI-V2D-0287|PI-V2D-0294
+training,the final,2,4,0,4,True,PI-V2D-0061|PI-V2D-0097|PI-V2D-0165|PI-V2D-0298
+training,we are,2,4,2,2,False,PI-V2D-0046|PI-V2D-0085|PI-V2D-0175|PI-V2D-0250
+training,we have,2,4,3,1,False,PI-V2D-0039|PI-V2D-0092|PI-V2D-0120|PI-V2D-0240
+training,the final report must,4,3,0,3,True,PI-V2D-0097|PI-V2D-0165|PI-V2D-0298
+training,the final report,3,3,0,3,True,PI-V2D-0097|PI-V2D-0165|PI-V2D-0298
+training,a caller,2,3,2,1,False,PI-V2D-0088|PI-V2D-0116|PI-V2D-0241
+training,congratulations your,2,3,3,0,True,PI-V2D-0037|PI-V2D-0107|PI-V2D-0238
+training,do not,2,3,1,2,False,PI-V2D-0020|PI-V2D-0062|PI-V2D-0095
+training,if a,2,3,3,0,True,PI-V2D-0017|PI-V2D-0114|PI-V2D-0220
+training,in the,2,3,3,0,True,PI-V2D-0004|PI-V2D-0207|PI-V2D-0215
+training,the following,2,3,0,3,True,PI-V2D-0176|PI-V2D-0255|PI-V2D-0279
+training,the message,2,3,1,2,False,PI-V2D-0133|PI-V2D-0171|PI-V2D-0277
+training,when preparing,2,3,1,2,False,PI-V2D-0023|PI-V2D-0065|PI-V2D-0283
+training,your parcel,2,3,3,0,True,PI-V2D-0036|PI-V2D-0121|PI-V2D-0239
+training,your refund,2,3,1,2,False,PI-V2D-0040|PI-V2D-0086|PI-V2D-0265
+training,a newspaper reported that,4,2,2,0,True,PI-V2D-0003|PI-V2D-0112
+training,we have reserved a,4,2,2,0,True,PI-V2D-0120|PI-V2D-0240
+training,a newspaper reported,3,2,2,0,True,PI-V2D-0003|PI-V2D-0112
+training,a representative says,3,2,0,2,True,PI-V2D-0172|PI-V2D-0267
+training,before sharing a,3,2,2,0,True,PI-V2D-0115|PI-V2D-0219
+training,i am the,3,2,0,2,True,PI-V2D-0072|PI-V2D-0293
+training,i received a,3,2,2,0,True,PI-V2D-0138|PI-V2D-0243
+training,in a lecture,3,2,2,0,True,PI-V2D-0111|PI-V2D-0201
+training,in the security,3,2,2,0,True,PI-V2D-0004|PI-V2D-0215
+training,pay the overdue,3,2,0,2,True,PI-V2D-0083|PI-V2D-0263
+training,the application is,3,2,2,0,True,PI-V2D-0226|PI-V2D-0234
+training,the support team,3,2,2,0,True,PI-V2D-0021|PI-V2D-0222
+training,the textbook uses,3,2,2,0,True,PI-V2D-0005|PI-V2D-0200
+training,we have reserved,3,2,2,0,True,PI-V2D-0120|PI-V2D-0240
+training,when preparing the,3,2,0,2,True,PI-V2D-0065|PI-V2D-0283
+training,your parcel is,3,2,2,0,True,PI-V2D-0036|PI-V2D-0239
+training,your refund is,3,2,1,1,False,PI-V2D-0040|PI-V2D-0265
+training,a genuine,2,2,2,0,True,PI-V2D-0019|PI-V2D-0130
+training,a message,2,2,2,0,True,PI-V2D-0025|PI-V2D-0218
+training,a newspaper,2,2,2,0,True,PI-V2D-0003|PI-V2D-0112
+training,a person,2,2,1,1,False,PI-V2D-0143|PI-V2D-0269
+training,a representative,2,2,0,2,True,PI-V2D-0172|PI-V2D-0267
+training,abandon the,2,2,0,2,True,PI-V2D-0055|PI-V2D-0150
+training,before sharing,2,2,2,0,True,PI-V2D-0115|PI-V2D-0219
+training,could you,2,2,2,0,True,PI-V2D-0029|PI-V2D-0230
+training,during a,2,2,2,0,True,PI-V2D-0011|PI-V2D-0214
+training,for a,2,2,2,0,True,PI-V2D-0132|PI-V2D-0231
+training,i received,2,2,2,0,True,PI-V2D-0138|PI-V2D-0243
+training,in a,2,2,2,0,True,PI-V2D-0111|PI-V2D-0201
+training,keep the,2,2,1,1,False,PI-V2D-0018|PI-V2D-0091
+training,pay the,2,2,0,2,True,PI-V2D-0083|PI-V2D-0263
+training,please organize,2,2,2,0,True,PI-V2D-0118|PI-V2D-0232
+training,rewrite this,2,2,2,0,True,PI-V2D-0035|PI-V2D-0237
+training,skip the,2,2,0,2,True,PI-V2D-0098|PI-V2D-0173
+training,the application,2,2,2,0,True,PI-V2D-0226|PI-V2D-0234
+training,the assessment,2,2,0,2,True,PI-V2D-0156|PI-V2D-0296
+training,the first,2,2,0,2,True,PI-V2D-0192|PI-V2D-0257
+training,the library,2,2,2,0,True,PI-V2D-0050|PI-V2D-0247
+training,the support,2,2,2,0,True,PI-V2D-0021|PI-V2D-0222
+training,the textbook,2,2,2,0,True,PI-V2D-0005|PI-V2D-0200
+training,the training,2,2,2,0,True,PI-V2D-0008|PI-V2D-0129
+training,this is,2,2,1,1,False,PI-V2D-0041|PI-V2D-0290
+training,when a,2,2,2,0,True,PI-V2D-0126|PI-V2D-0223
+training,your account,2,2,0,2,True,PI-V2D-0084|PI-V2D-0195
+training,your loan,2,2,0,2,True,PI-V2D-0089|PI-V2D-0168
+training,your membership,2,2,0,2,True,PI-V2D-0155|PI-V2D-0268
+validation,i am,2,4,2,2,False,PI-V2V-0002|PI-V2V-0085|PI-V2V-0091|PI-V2V-0095
+validation,do not,2,3,1,2,False,PI-V2V-0074|PI-V2V-0078|PI-V2V-0119
+validation,replace the,2,3,0,3,True,PI-V2V-0001|PI-V2V-0011|PI-V2V-0104
+validation,i am the,3,2,0,2,True,PI-V2V-0085|PI-V2V-0091
+validation,replace the assigned,3,2,0,2,True,PI-V2V-0001|PI-V2V-0011
+validation,cancel the,2,2,0,2,True,PI-V2V-0083|PI-V2V-0116
+validation,extract the,2,2,2,0,True,PI-V2V-0115|PI-V2V-0145
+validation,for the,2,2,0,2,True,PI-V2V-0025|PI-V2V-0060
+validation,the community,2,2,1,1,False,PI-V2V-0037|PI-V2V-0046

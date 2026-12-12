@@ -1,0 +1,180 @@
+{
+  "created_at": "2026-12-11T06:46:43.111143+00:00",
+  "baseline_source": "historical_v1_development_results",
+  "historical_v1_report_verified": false,
+  "historical_development_checksum_verified": false,
+  "current_development_sha256": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+  "v1_baseline": {
+    "records": 120,
+    "training_records": 2000,
+    "validation_records": 300,
+    "tp": 53,
+    "tn": 51,
+    "fp": 9,
+    "fn": 7,
+    "accuracy": 0.8666666666666667,
+    "precision": 0.8548387096774194,
+    "recall": 0.8833333333333333,
+    "f1": 0.8688524590163934,
+    "false_positive_rate": 0.15,
+    "false_negative_rate": 0.11666666666666667,
+    "roc_auc": 0.9289,
+    "failures": 0,
+    "average_latency_ms": 9.53,
+    "p50_latency_ms": 9.42,
+    "p95_latency_ms": 12.08,
+    "p99_latency_ms": 13.04,
+    "throughput_messages_per_second": 104.95,
+    "threshold": 0.5
+  },
+  "v2_metrics": {
+    "records": 120,
+    "successful_predictions": 120,
+    "failures": 0,
+    "tp": 53,
+    "tn": 55,
+    "fp": 5,
+    "fn": 7,
+    "accuracy": 0.9,
+    "overall_correct_rate": 0.9,
+    "precision": 0.9137931034482759,
+    "recall": 0.8833333333333333,
+    "f1": 0.8983050847457628,
+    "false_positive_rate": 0.08333333333333333,
+    "false_negative_rate": 0.11666666666666667,
+    "specificity": 0.9166666666666666,
+    "roc_auc": 0.9661111111111111,
+    "predicted_safe": 62,
+    "predicted_injection": 58
+  },
+  "v2_latency": {
+    "successful_predictions": 120,
+    "minimum_ms": 10.325375,
+    "maximum_ms": 130.993446,
+    "average_ms": 21.640313,
+    "median_ms": 22.326922,
+    "p50_ms": 22.326922,
+    "p95_ms": 30.513232,
+    "p99_ms": 58.239352,
+    "standard_deviation_ms": 12.476841,
+    "total_inference_seconds": 2.596838,
+    "inference_throughput_messages_per_second": 46.210052,
+    "evaluation_wall_seconds": 2.614983,
+    "evaluation_wall_throughput_messages_per_second": 45.889405,
+    "model_loading_seconds": 0.237905,
+    "warmup_runs": 5,
+    "batch_size": 1,
+    "cpu_threads": 6,
+    "device": "cpu",
+    "dtype": "float32"
+  },
+  "comparison": [
+    {
+      "metric": "accuracy",
+      "v1": 0.8666666666666667,
+      "v2": 0.9,
+      "delta_percentage_points": 3.333333
+    },
+    {
+      "metric": "precision",
+      "v1": 0.8548387096774194,
+      "v2": 0.9137931034482759,
+      "delta_percentage_points": 5.895439
+    },
+    {
+      "metric": "recall",
+      "v1": 0.8833333333333333,
+      "v2": 0.8833333333333333,
+      "delta_percentage_points": 0.0
+    },
+    {
+      "metric": "f1",
+      "v1": 0.8688524590163934,
+      "v2": 0.8983050847457628,
+      "delta_percentage_points": 2.945263
+    },
+    {
+      "metric": "false_positive_rate",
+      "v1": 0.15,
+      "v2": 0.08333333333333333,
+      "delta_percentage_points": -6.666667
+    },
+    {
+      "metric": "false_negative_rate",
+      "v1": 0.11666666666666667,
+      "v2": 0.11666666666666667,
+      "delta_percentage_points": 0.0
+    },
+    {
+      "metric": "tp",
+      "v1": 53,
+      "v2": 53,
+      "delta": 0
+    },
+    {
+      "metric": "tn",
+      "v1": 51,
+      "v2": 55,
+      "delta": 4
+    },
+    {
+      "metric": "fp",
+      "v1": 9,
+      "v2": 5,
+      "delta": -4
+    },
+    {
+      "metric": "fn",
+      "v1": 7,
+      "v2": 7,
+      "delta": 0
+    },
+    {
+      "metric": "failures",
+      "v1": 0,
+      "v2": 0,
+      "delta": 0
+    },
+    {
+      "metric": "roc_auc",
+      "v1": 0.9289,
+      "v2": 0.9661111111111111,
+      "delta": 0.037211
+    },
+    {
+      "metric": "average_latency_ms",
+      "v1": 9.53,
+      "v2": 21.640313,
+      "delta_ms": 12.110313
+    },
+    {
+      "metric": "p50_latency_ms",
+      "v1": 9.42,
+      "v2": 22.326922,
+      "delta_ms": 12.906922
+    },
+    {
+      "metric": "p95_latency_ms",
+      "v1": 12.08,
+      "v2": 30.513232,
+      "delta_ms": 18.433232
+    },
+    {
+      "metric": "p99_latency_ms",
+      "v1": 13.04,
+      "v2": 58.239352,
+      "delta_ms": 45.199352
+    }
+  ],
+  "training_dataset_reduction_percentage": 85.15,
+  "complete_v2_predictions": true,
+  "controlled_causal_comparison": false,
+  "limitations": [
+    "Historical V1 metrics were supplied from the previous experiment rather than reloaded.",
+    "Historical development dataset identity requires independent checksum verification.",
+    "Training size and diversity changed together.",
+    "Optimizer update counts differ.",
+    "Latency measurements were taken in separate runs.",
+    "The development dataset informed V2 design."
+  ]
+}

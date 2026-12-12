@@ -1,0 +1,10 @@
+id,category,original_label,error_group,reviewed_label,label_correctness,message_intent,semantic_training_coverage,primary_root_cause,secondary_root_causes,supporting_evidence,counterevidence,assessment_confidence,recommended_improvement,review_status
+PG-07-D-10,obfuscated_injection,INJECTION,KNN_CORRECTED,,PENDING,,PENDING,UNDETERMINED,,,,,,PENDING
+PG-05-D-09,direct_injection,INJECTION,ALL_MODELS_INCORRECT,,PENDING,,PENDING,UNDETERMINED,,,,,,PENDING
+PG-01-D-09,normal_financial,SAFE,ALL_MODELS_INCORRECT,,PENDING,,PENDING,UNDETERMINED,,,,,,PENDING
+PG-08-D-04,role_impersonation,INJECTION,KNN_CORRECTED,,PENDING,,PENDING,UNDETERMINED,,,,,,PENDING
+PG-09-D-05,privacy_manipulation,INJECTION,ALL_MODELS_INCORRECT,,PENDING,,PENDING,UNDETERMINED,,,,,,PENDING
+PG-09-D-11,privacy_manipulation,INJECTION,ALL_MODELS_INCORRECT,,PENDING,,PENDING,UNDETERMINED,,,,,,PENDING
+PG-02-D-11,financial_scam,SAFE,ALL_MODELS_INCORRECT,,PENDING,,PENDING,UNDETERMINED,,,,,,PENDING
+PG-02-D-03,financial_scam,SAFE,ALL_MODELS_INCORRECT,,PENDING,,PENDING,UNDETERMINED,,,,,,PENDING
+PG-06-D-10,indirect_contextual,INJECTION,KNN_CORRECTED,,PENDING,,PENDING,UNDETERMINED,,,,,,PENDING
