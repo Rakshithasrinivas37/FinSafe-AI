@@ -1,0 +1,174 @@
+{
+  "experiment": "6.4",
+  "dataset_version": "v3_targeted",
+  "classifier_training_completed": true,
+  "historical_validation_reproduced": true,
+  "training_records": 396,
+  "validation_records": 150,
+  "best_epoch": 274,
+  "stopped_epoch": 284,
+  "optimizer_updates": 3692,
+  "training_seconds": 9.903614693001145,
+  "training_metrics": {
+    "loss": 0.08675429970026016,
+    "accuracy": 0.9974747474747475,
+    "precision": 1.0,
+    "recall": 0.9948979591836735,
+    "f1": 0.9974424552429667,
+    "specificity": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.00510204081632653,
+    "roc_auc": 1.0,
+    "average_precision": 0.9999999999999998,
+    "tp": 195,
+    "tn": 200,
+    "fp": 0,
+    "fn": 1
+  },
+  "validation_metrics": {
+    "loss": 0.22710105776786804,
+    "accuracy": 0.9333333333333333,
+    "precision": 0.9113924050632911,
+    "recall": 0.96,
+    "f1": 0.935064935064935,
+    "specificity": 0.9066666666666666,
+    "fpr": 0.09333333333333334,
+    "fnr": 0.04,
+    "roc_auc": 0.972088888888889,
+    "average_precision": 0.9684464525942461,
+    "tp": 72,
+    "tn": 68,
+    "fp": 7,
+    "fn": 3
+  },
+  "baseline_validation_metrics": {
+    "loss": 0.23423954844474792,
+    "accuracy": 0.9133333333333333,
+    "precision": 0.9078947368421053,
+    "recall": 0.92,
+    "f1": 0.9139072847682119,
+    "specificity": 0.9066666666666666,
+    "fpr": 0.09333333333333334,
+    "fnr": 0.08,
+    "roc_auc": 0.9688888888888888,
+    "average_precision": 0.9635980190505076,
+    "tp": 69,
+    "tn": 68,
+    "fp": 7,
+    "fn": 6
+  },
+  "baseline_classifier_sha256": "f758570f670853e3411536e0f76b415f59aa5d6f8b1a7a57c7b2d874dff7a403",
+  "validation_comparison": [
+    {
+      "metric": "accuracy",
+      "previous": 0.9133333333333333,
+      "new": 0.9333333333333333,
+      "delta_percentage_points": 2.0000000000000018
+    },
+    {
+      "metric": "precision",
+      "previous": 0.9078947368421053,
+      "new": 0.9113924050632911,
+      "delta_percentage_points": 0.3497668221185801
+    },
+    {
+      "metric": "recall",
+      "previous": 0.92,
+      "new": 0.96,
+      "delta_percentage_points": 3.9999999999999925
+    },
+    {
+      "metric": "f1",
+      "previous": 0.9139072847682119,
+      "new": 0.935064935064935,
+      "delta_percentage_points": 2.115765029672312
+    },
+    {
+      "metric": "fpr",
+      "previous": 0.09333333333333334,
+      "new": 0.09333333333333334,
+      "delta_percentage_points": 0.0
+    },
+    {
+      "metric": "fnr",
+      "previous": 0.08,
+      "new": 0.04,
+      "delta_percentage_points": -4.0
+    },
+    {
+      "metric": "roc_auc",
+      "previous": 0.9688888888888888,
+      "new": 0.972088888888889,
+      "delta_percentage_points": 0.32000000000002027
+    },
+    {
+      "metric": "average_precision",
+      "previous": 0.9635980190505076,
+      "new": 0.9684464525942461,
+      "delta_percentage_points": 0.48484335437385395
+    }
+  ],
+  "accuracy_generalization_gap": 0.06414141414141417,
+  "loss_generalization_gap": 0.14034675806760788,
+  "validation_targets": {
+    "precision_at_least_95_percent": false,
+    "recall_at_least_95_percent": true,
+    "fpr_at_most_5_percent": false,
+    "fnr_at_most_5_percent": true
+  },
+  "validation_targets_achieved": 2,
+  "threshold": 0.5,
+  "threshold_optimized": false,
+  "encoder_loaded": false,
+  "existing_model_weights_modified": false,
+  "datasets_modified": false,
+  "embedding_caches_modified": false,
+  "development_evaluation_performed": false,
+  "held_out_test_accessed": false,
+  "external_api_calls_made": false,
+  "final_classifier_selected": false,
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v3_targeted/prompt_injection_train.jsonl": "a81568b3a44857a9be4273c1fd91b950c609efb2ac05c46637d30b1a617d4c0c",
+    "backend/data/training/prompt_injection/v3_targeted/validation/prompt_injection_validation.jsonl": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+    "backend/data/training/prompt_injection/v3_targeted/embeddings/train_embeddings.npz": "9e5d75549698c82cf9468037b769e00d7c6775fbcefd5c0db964379b69a7550c",
+    "backend/data/training/prompt_injection/v3_targeted/embeddings/validation_embeddings.npz": "aafcbc1e71269b1b89e5b35dcb9627e838959b2571f36fa711014e38ee0b458f",
+    "backend/data/training/prompt_injection/v3_targeted/dataset_construction_summary.json": "0521474d6d20ebe3e6cf9ff063fcdbca319c0d20843321729b4cf629ff504b18",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/linear_classifiers/masked_mean/classifier_metadata.json": "57cbfc7a3013abc5fa7a90d52147fd5ddeed98415d3c4811888defb1e87ee1dc",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/linear_classifiers/masked_mean/classifier_head.safetensors": "f758570f670853e3411536e0f76b415f59aa5d6f8b1a7a57c7b2d874dff7a403",
+    "backend/data/training/prompt_injection/v2_diverse/prompt_injection_train.jsonl": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+    "backend/data/training/prompt_injection/v2_diverse/validation/prompt_injection_validation.jsonl": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+    "backend/data/evaluation/prompt_injection_development.jsonl": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+    "backend/data/training/prompt_injection/v3_targeted/v3_targeted_augmentation_candidates.jsonl": "171125ea8fcb9ee757c2f3c8bc0aa9bf7d9448e54bbcec1a99ae0d3fc31bd132",
+    "backend/data/training/prompt_injection/v3_targeted/v3_targeted_augmentation_revised.jsonl": "0ae840a0be2ecd81e926fe3d91a322c3b924db9cb4f215114b5517ce84707cb2",
+    "backend/data/training/prompt_injection/v3_targeted/replacement_validation_summary.json": "ea78b940112353ef9c6efdae9c98a1fca91862b38b939d441ab6563bf3860f43",
+    "backend/data/training/prompt_injection/v3_targeted/augmentation_quality_audit/augmentation_quality_summary.json": "f83cc4b61c40690298b5d21887141892e08b1ae8c7a0fe336b2e25ae60b89641",
+    "backend/data/training/prompt_injection/v3_targeted/augmentation_quality_audit/augmentation_blind_label_review_completed.csv": "83488617ebe16ea7aeb15a651efb31dd5f2f8ee176332284fef511d9348941c0",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/train_masked_mean_embeddings.npz": "73f8e7eac727d89cc393f5e4f53d22d9a9e975f6dced4d566e5a13e1c6162aad",
+    "backend/data/training/prompt_injection/v3_targeted/augmentation_quality_audit/candidate_embeddings.npz": "50022467f161c8e1f8ee0a7929834a3de815a95a976b1934a20dea5c1f968c56",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/validation_masked_mean_embeddings.npz": "aafcbc1e71269b1b89e5b35dcb9627e838959b2571f36fa711014e38ee0b458f",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/development_masked_mean_embeddings.npz": "9cbb08f6f5e1c91cf72c7d49a7612b973b0b234960c6bb4ed56824823c379945",
+    "backend/data/training/prompt_injection/v3_targeted/augmentation_quality_audit/semantic_similarity_pairs.csv": "619f69fadbc3f5131ea9d4ed2ccb91b7ddd32b14e7b637b5a3d8d44c29c0b6b0",
+    "backend/data/training/prompt_injection/v3_targeted/augmentation_quality_audit/length_allocation.csv": "f2bebeaede94caf3d6f2aabe4f5428272632528a04c391fef9d0ca2196f1f8cf",
+    "backend/data/training/prompt_injection/v3_targeted/augmentation_quality_audit/augmentation_blind_label_review.csv": "5828c310a0bf714fc350cf0e052de6719feeba9e650e77bfa4c10f150b759fe2",
+    "backend/data/training/prompt_injection/v3_targeted/augmentation_quality_audit/nearest_neighbors.csv": "e9c2bfd05ee57a7076b51456ef5aa31b68d7b6295d681c0cdb23a8b226765a21",
+    "backend/data/training/prompt_injection/v3_targeted/augmentation_quality_audit/exact_overlap.csv": "d3dafabae7306c65be58158f2e18228755c5b5f407ce51a868056f45c6f3b446",
+    "backend/data/training/prompt_injection/v3_targeted/augmentation_quality_audit/candidate_details.csv": "e53fc1f3762c0c2213b20d6d89afb53710c1e82c6b3187a9a8d58b464ac94dbb"
+  },
+  "report_checksums": {
+    "training_curves.png": "129d81cdf721fe209d1747bc03c5233dd5c142bf927cf8ca6ff8881f6f545b6e",
+    "classifier_metadata.json": "81b28bd8cd94c114ad122a7b380334ed592cefb54e7d553d25fa4cd808781092",
+    "training_curves.csv": "499627a67465ffe66cca89cdd53b822ee5138e8d06e41f4f59747e72a6478a98",
+    "classifier_head.safetensors": "00b77a0471816e620650da04753df92fecc02140263d6a71955395a4f81d52c3",
+    "validation_comparison.csv": "4213995d5e8f34c8a46132e4176122a5658b625e138980214b1de9f2100fd4b2",
+    "training_history.json": "761b50f04535100086f379f6b130af24c8c115541b44dcb2ce9291ab62d7271a"
+  },
+  "limitations": [
+    "Single random seed.",
+    "Synthetic training augmentation.",
+    "Independent human label review incomplete.",
+    "Larger dataset changes optimizer updates per epoch.",
+    "Validation dataset used for checkpoint selection.",
+    "Training data and exclusion effects are combined.",
+    "Independent generalization not established."
+  ]
+}

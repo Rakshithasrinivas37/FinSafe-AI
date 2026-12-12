@@ -10,6 +10,10 @@ from backend.app.schemas.message import MessageAnalysisRequest
 from backend.app.schemas.risk import RiskAssessment
 from backend.app.services import message_service
 from backend.app.services.llm import llm_service, retry_service
+from backend.app.services.llm.evidence_descriptions import (
+    TEXT_EVIDENCE_DESCRIPTIONS,
+    URL_EVIDENCE_DESCRIPTIONS,
+)
 from backend.app.services.llm.llm_service import (
     LLMServiceError,
 )
@@ -30,13 +34,17 @@ def evidence_items():
             evidence_id="E001",
             source="text",
             category="urgency",
-            evidence="Language creating pressure",
+            evidence=TEXT_EVIDENCE_DESCRIPTIONS[
+                "urgency"
+            ],
         ),
         LLMEvidence(
             evidence_id="E002",
             source="url",
             category="url_shortener",
-            evidence="Known URL shortening service",
+            evidence=URL_EVIDENCE_DESCRIPTIONS[
+                "url_shortener"
+            ],
             url_index=1,
         ),
     ]
