@@ -42,3 +42,16 @@ dist/
 # Temporary files
 *.tmp
 *.swp
+
+# Virtual environments
+.venv/
+venv/
+env/
+.finsafe_env/
+.finsafe_unified_env/
+.gliner_env/
+.guardrails_env/
+.privacy_filter_env/
+
+# Generated prompt injection embeddings
+backend/data/training/prompt_injection/**/*.npz

@@ -1,14 +1,32 @@
+# API and backend
 fastapi
 uvicorn[standard]
-pydantic
+pydantic==2.14.4
 httpx
-pytest
-ruff
-streamlit
 requests
 python-dotenv
-spacy
+
+# Frontend
+streamlit
+
+# NLP and privacy detection
+numpy==1.26.4
+spacy==3.8.18
+thinc==8.3.14
+presidio-analyzer==2.2.366
+
+# URL analysis
 tldextract==5.4.0
 idna==3.20
 regex==2026.11.30
-presidio_analyzer==2.2.366
+
+# Prompt injection detection
+torch==2.2.2
+transformers==4.46.3
+huggingface-hub==0.36.2
+safetensors==0.8.0
+tokenizers==0.20.3
+
+# Testing and code quality
+pytest
+ruff
