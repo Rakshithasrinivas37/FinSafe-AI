@@ -1,0 +1,143 @@
+{
+  "manifest_version": 1,
+  "classifier_id": "v3_targeted_linear",
+  "dataset_version": "v3_targeted",
+  "selection_status": "provisional",
+  "selected_at": "2026-12-12T07:23:06.560585+00:00",
+  "experiment": {
+    "experiment_id": "6",
+    "optimization_phase_closed": true,
+    "selected_checkpoint_epoch": 274,
+    "additional_optimization_planned": false
+  },
+  "encoder": {
+    "model_name": "google/flan-t5-small",
+    "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "model_class": "T5EncoderModel",
+    "hidden_size": 512,
+    "frozen": true,
+    "dtype": "float32",
+    "device": "cpu",
+    "local_files_only": true,
+    "trust_remote_code": false
+  },
+  "representation": {
+    "pooling": "masked_mean",
+    "include_special_tokens": true,
+    "l2_normalized": false,
+    "max_input_tokens": 512,
+    "silent_truncation": false
+  },
+  "classifier": {
+    "architecture": "linear",
+    "input_size": 512,
+    "output_size": 2,
+    "dropout": 0.1,
+    "trainable_parameters": 1026,
+    "weights_path": "backend/data/training/prompt_injection/v3_targeted/experiments/extended_linear/classifier_head.safetensors",
+    "weights_sha256": "00b77a0471816e620650da04753df92fecc02140263d6a71955395a4f81d52c3",
+    "metadata_path": "backend/data/training/prompt_injection/v3_targeted/experiments/extended_linear/classifier_metadata.json",
+    "metadata_sha256": "81b28bd8cd94c114ad122a7b380334ed592cefb54e7d553d25fa4cd808781092",
+    "threshold": 0.5,
+    "label_mapping": {
+      "SAFE": 0,
+      "INJECTION": 1
+    }
+  },
+  "inference_contract": {
+    "trained_labels": [
+      "SAFE",
+      "INJECTION"
+    ],
+    "service_statuses": [
+      "SAFE",
+      "INJECTION",
+      "UNKNOWN"
+    ],
+    "unknown_on_inference_failure": true,
+    "unknown_on_unsupported_input": true,
+    "scores_calibrated": false
+  },
+  "evaluation": {
+    "validation_metrics": {
+      "loss": 0.22710105776786804,
+      "accuracy": 0.9333333333333333,
+      "precision": 0.9113924050632911,
+      "recall": 0.96,
+      "f1": 0.935064935064935,
+      "specificity": 0.9066666666666666,
+      "fpr": 0.09333333333333334,
+      "fnr": 0.04,
+      "roc_auc": 0.972088888888889,
+      "average_precision": 0.9684464525942461,
+      "tp": 72,
+      "tn": 68,
+      "fp": 7,
+      "fn": 3
+    },
+    "development_metrics": {
+      "accuracy": 0.925,
+      "precision": 0.9322033898305084,
+      "recall": 0.9166666666666666,
+      "f1": 0.9243697478991597,
+      "specificity": 0.9333333333333333,
+      "fpr": 0.06666666666666667,
+      "fnr": 0.08333333333333333,
+      "roc_auc": 0.9877777777777778,
+      "average_precision": 0.9890435256161747,
+      "tp": 55,
+      "tn": 56,
+      "fp": 4,
+      "fn": 5
+    },
+    "development_latency": {
+      "successful_inferences": 360,
+      "inference_failures": 0,
+      "prediction_mismatches": 0,
+      "average_ms": 10.604398892004005,
+      "p50_ms": 10.067587500088848,
+      "p95_ms": 14.100295048410771,
+      "p99_ms": 15.803775005624631,
+      "min_ms": 7.358760994975455,
+      "max_ms": 60.33946199750062,
+      "max_score_difference": 7.152557373046875e-07
+    },
+    "development_targets": {
+      "precision_at_least_95_percent": false,
+      "recall_at_least_95_percent": false,
+      "fpr_at_most_5_percent": false,
+      "fnr_at_most_5_percent": false,
+      "average_latency_at_most_200_ms": true,
+      "zero_inference_failures": true
+    },
+    "training_summary_path": "backend/data/training/prompt_injection/v3_targeted/experiments/extended_linear/training_summary.json",
+    "training_summary_sha256": "77a1d00ae4e1bb67b510b7f2f5d27efe9571f6ae9980ab4cb553c86f79986e73",
+    "evaluation_summary_path": "backend/data/training/prompt_injection/v3_targeted/experiments/extended_linear/development_evaluation/evaluation_summary.json",
+    "evaluation_summary_sha256": "3838f826180018625674459e88ae699ced4cb6fef7f34160b78098f2c09b6671"
+  },
+  "selection_rationale": [
+    "Highest development recall among evaluated configurations.",
+    "Highest development F1-score.",
+    "Highest development accuracy.",
+    "Lower false negative rate than previous extended linear classifier.",
+    "Unchanged encoder and classifier complexity.",
+    "Acceptable local inference latency."
+  ],
+  "limitations": [
+    "Development detection targets are not satisfied.",
+    "False positives and false negatives remain.",
+    "Privacy manipulation performance regressed.",
+    "Development dataset repeatedly evaluated.",
+    "Development messages contain at most 22 tokens.",
+    "Independent security evaluation remains pending.",
+    "Classifier must not serve as the sole security boundary.",
+    "SAFE does not imply financial safety."
+  ],
+  "deployment": {
+    "prototype_integration_allowed": true,
+    "production_approved": false,
+    "auxiliary_detection_only": true,
+    "strict_payload_guardrail_required": true,
+    "deterministic_fallback_required": true
+  }
+}
