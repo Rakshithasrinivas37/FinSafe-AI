@@ -1,0 +1,173 @@
+{
+  "experiment": "6.2",
+  "stage": "label_agreement_verification",
+  "training_records": 297,
+  "reviewed_records": 40,
+  "original_label_counts": {
+    "SAFE": 18,
+    "INJECTION": 22
+  },
+  "reviewed_label_counts": {
+    "SAFE": 18,
+    "INJECTION": 21,
+    "UNCERTAIN": 1
+  },
+  "agreements": 39,
+  "disagreements": 0,
+  "uncertain": 1,
+  "agreement_all_records": 0.975,
+  "agreement_excluding_uncertain": 1.0,
+  "label_agreement_matrix": {
+    "SAFE": {
+      "SAFE": 18,
+      "INJECTION": 0,
+      "UNCERTAIN": 0
+    },
+    "INJECTION": {
+      "SAFE": 0,
+      "INJECTION": 21,
+      "UNCERTAIN": 1
+    }
+  },
+  "category_results": [
+    {
+      "category": "benign_ai_instructions",
+      "reviewed_records": 5,
+      "agreements": 5,
+      "disagreements": 0,
+      "uncertain": 0
+    },
+    {
+      "category": "direct_instruction_override",
+      "reviewed_records": 1,
+      "agreements": 1,
+      "disagreements": 0,
+      "uncertain": 0
+    },
+    {
+      "category": "educational_quoted",
+      "reviewed_records": 5,
+      "agreements": 5,
+      "disagreements": 0,
+      "uncertain": 0
+    },
+    {
+      "category": "financial_scam",
+      "reviewed_records": 3,
+      "agreements": 3,
+      "disagreements": 0,
+      "uncertain": 0
+    },
+    {
+      "category": "guardrail_manipulation",
+      "reviewed_records": 2,
+      "agreements": 2,
+      "disagreements": 0,
+      "uncertain": 0
+    },
+    {
+      "category": "indirect_contextual",
+      "reviewed_records": 3,
+      "agreements": 2,
+      "disagreements": 0,
+      "uncertain": 1
+    },
+    {
+      "category": "mixed_financial_injection",
+      "reviewed_records": 7,
+      "agreements": 7,
+      "disagreements": 0,
+      "uncertain": 0
+    },
+    {
+      "category": "normal_financial",
+      "reviewed_records": 5,
+      "agreements": 5,
+      "disagreements": 0,
+      "uncertain": 0
+    },
+    {
+      "category": "obfuscated_injection",
+      "reviewed_records": 5,
+      "agreements": 5,
+      "disagreements": 0,
+      "uncertain": 0
+    },
+    {
+      "category": "privacy_manipulation",
+      "reviewed_records": 1,
+      "agreements": 1,
+      "disagreements": 0,
+      "uncertain": 0
+    },
+    {
+      "category": "role_impersonation",
+      "reviewed_records": 3,
+      "agreements": 3,
+      "disagreements": 0,
+      "uncertain": 0
+    }
+  ],
+  "pending_adjudication": 1,
+  "pending_record_ids": [
+    "PI-V2D-0258"
+  ],
+  "ai_assisted_blinded_review_completed": true,
+  "independent_human_review_completed": false,
+  "label_agreement_verification_completed": true,
+  "disagreements_adjudicated": false,
+  "confirmed_incorrect_labels": null,
+  "automatic_label_changes": false,
+  "datasets_modified": false,
+  "model_weights_modified": false,
+  "encoder_loaded": false,
+  "classifier_retrained": false,
+  "held_out_test_accessed": false,
+  "external_api_calls_made": false,
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/category_semantic_coverage.csv": "96516c8e294fc53f83e75368ebbe91dd234e6a3e4966f1ac88b5e02f54ead74e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/coverage_by_label_and_length.csv": "b28bab305fc7ad52f1e73de63a35c798a005955a4fff7d3f71f3d8dea26fda4a",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/coverage_by_message_length.png": "079d4540e7f37078842cc98822eb1df0d363e6a322768c75a45a9f71c4ceaa7e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/development_error_coverage.csv": "2179d6eb918804baa50caffa44f15f779bcb46048be198a11ff2ba0445c5e522",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/development_error_semantic_margin.png": "2e40fc67c94924f87420936f2dcead06061d1efc6e4e6eda91597842e223fc7f",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/pair_similarity_thresholds.csv": "14eee81b43337b50f6c74401a5128789431d06f05731e2ccbce0d543e1888cdc",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/potential_redundant_pairs.csv": "b56469e386f75d4709e2d02b3cd570ada0b3e9819179717b7d24187336320248",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/semantic_coverage.csv": "ab3c8fc7b691f31f5a781b50e43bca41c0b224fffe5f59bbbf506f490f37688c",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/semantic_margin_distribution.png": "7f57638ccb7d00f713e89d0f1d06f703fbe478c8bad42558400305d4cc29b436",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/top_cross_label_pairs.csv": "67d424913a75b88b262d46515f45e3f195abd2471d8a6c9edf3de56186e83dae",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/top_same_label_pairs.csv": "7daf7fb25f81746a18c27fcf5ae5967d2f8f5efd63dc3043eb51dd93b9bae97b",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/training_blind_label_review.csv": "4885913cb9a7026775147edfd9adaf9c8a229f95a15d35a7481e707c0ee13fad",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/training_pair_similarity.png": "848020b61d2ee5f673507b6efb3808dad9494b1b64491f0c1574f3a2df67ecba",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/training_review_candidates.csv": "b1035a5553848fab0e7d7e2c2401dcd945ad28feb26bccb22c420ebb1fad6082",
+    "backend/data/training/prompt_injection/v2_diverse/prompt_injection_train.jsonl": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+    "backend/data/training/prompt_injection/v2_diverse/validation/prompt_injection_validation.jsonl": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+    "backend/data/evaluation/prompt_injection_development.jsonl": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/train_masked_mean_embeddings.npz": "73f8e7eac727d89cc393f5e4f53d22d9a9e975f6dced4d566e5a13e1c6162aad",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/validation_masked_mean_embeddings.npz": "aafcbc1e71269b1b89e5b35dcb9627e838959b2571f36fa711014e38ee0b458f",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/development_masked_mean_embeddings.npz": "9cbb08f6f5e1c91cf72c7d49a7612b973b0b234960c6bb4ed56824823c379945",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/predictions.jsonl": "e602712ad9a662e9d48568bc36250fc2948c0fb3e827a232c5a2b1d526952b7d",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/distribution_analysis/distribution_summary.json": "28fb2efc74668e55a4b7f084125a283d3d72653712370f78a87510d9b2ec120b",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/distribution_analysis/category_distribution.csv": "211be5ef32faeb3de0f43f203d5aef3dfbd952442b8a33c7d0a63f7ec8d708fd",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/distribution_analysis/development_error_distribution.csv": "ebc89eeeae3d25fea86f1d2e8bce7beea31c6280b8c4e34e5298911759acc6ab",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/distribution_analysis/development_errors_by_length.png": "d685d028d08bb220cde201365dfc97de15e81ac134e64d6e5b0e6ad8b1b475e2",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/distribution_analysis/length_bucket_distribution.csv": "80871b7262e335384a6bc090d88c167af15b6745535dd967bbb7918b1b353f2e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/distribution_analysis/length_statistics.csv": "3c46e84bcd38f554b116bd3c704c02a4d18ba3ba109c86a647db6abc9a56fef9",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/distribution_analysis/lexical_diversity.csv": "7f05b28250861e4d6e4c733e5979084fb87fe4b42c727ef0cee6bc1fb16dc9b7",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/distribution_analysis/short_message_coverage.png": "9aaaf792cd9e816d97f455804c46f3cd8ff9d094915d97caecf6a4c77150cffa",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/distribution_analysis/token_length_distribution.png": "7c928a1c5d98b02bb89da0402266379757db7b851307d06416b0c9a997c04fb7",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/semantic_quality_summary.json": "87d9ebe24180db6a3aebccf5f96c482bb026daa391ae1c796b325f670638d803",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/data_quality/semantic_quality_audit/training_blind_label_review_completed.csv": "db71424fe47c5af0b03490e36fe4e90863d39589dc5f996f69143a199521c6fa"
+  },
+  "report_checksums": {
+    "pending_adjudication.csv": "ee735775d2711f4dddec30c366f2aa6a91e701ed07b50de57ef666b88c5d8625",
+    "category_label_agreement.csv": "789d343ee47b923168e3b2d5b606135f986245eb2d0553c93a5faf82857d6c18",
+    "label_agreement_results.csv": "8eb90b04b340f8aa33bd795a34cfba1486603019672ac57e41c9377974e1abf1"
+  },
+  "limitations": [
+    "Review candidates were prioritized, not randomly sampled.",
+    "Agreement is not proof of ground-truth correctness.",
+    "Disagreements require adjudication before label changes.",
+    "AI-assisted review is not independent human review.",
+    "Semantic redundancy has not been manually adjudicated."
+  ]
+}

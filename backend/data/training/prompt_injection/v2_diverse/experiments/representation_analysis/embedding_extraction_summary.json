@@ -1,0 +1,214 @@
+{
+  "created_at": "2026-12-11T08:04:57.235944+00:00",
+  "experiment": "representation_analysis",
+  "stage": "development_embedding_extraction",
+  "dataset_version": "2.0",
+  "model_name": "google/flan-t5-small",
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "hidden_size": 512,
+  "encoder_parameters": 35332800,
+  "encoder_frozen": true,
+  "pooling": "masked_mean",
+  "dtype": "float32",
+  "device": "cpu",
+  "cpu_threads": 6,
+  "batch_size": 16,
+  "training_records": 297,
+  "validation_records": 150,
+  "development_records": 120,
+  "total_records": 567,
+  "training_dataset_sha256": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+  "validation_dataset_sha256": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+  "development_dataset_sha256": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+  "training_embedding_sha256": "d25ba0c74abafb83debd5717563bcdfc1a76b639e7a12cc5ec1ff010fd4569a7",
+  "validation_embedding_sha256": "5c4bacec6c4c0bee17f4213563d151bfe9532ade976d715ac1fe0a48ed89d411",
+  "development_embedding_sha256": "7d44eb631fe701148d9138e15d15acec4c8c48adbcfb72300e50eb1c3023fc55",
+  "development_embedding_path": "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/development_embeddings.npz",
+  "development_embedding_file_bytes": 230829,
+  "statistics": {
+    "train": {
+      "records": 297,
+      "shape": [
+        297,
+        512
+      ],
+      "norm_statistics": {
+        "minimum": 0.8339855074882507,
+        "maximum": 1.577221393585205,
+        "mean": 1.1803972721099854,
+        "median": 1.1758884191513062,
+        "standard_deviation": 0.11775278300046921
+      },
+      "value_statistics": {
+        "minimum": -0.28277280926704407,
+        "maximum": 0.26956620812416077,
+        "mean": 0.002028512302786112,
+        "median": 0.0009730944875627756,
+        "standard_deviation": 0.05238635092973709
+      }
+    },
+    "validation": {
+      "records": 150,
+      "shape": [
+        150,
+        512
+      ],
+      "norm_statistics": {
+        "minimum": 0.8865018486976624,
+        "maximum": 1.5156584978103638,
+        "mean": 1.2120082378387451,
+        "median": 1.2123146057128906,
+        "standard_deviation": 0.11946592479944229
+      },
+      "value_statistics": {
+        "minimum": -0.29107987880706787,
+        "maximum": 0.24804958701133728,
+        "mean": 0.001976227853447199,
+        "median": 0.0007324887556023896,
+        "standard_deviation": 0.0537869930267334
+      }
+    },
+    "development": {
+      "records": 120,
+      "shape": [
+        120,
+        512
+      ],
+      "norm_statistics": {
+        "minimum": 0.8562230467796326,
+        "maximum": 1.6090439558029175,
+        "mean": 1.222461462020874,
+        "median": 1.2265384197235107,
+        "standard_deviation": 0.1291005164384842
+      },
+      "value_statistics": {
+        "minimum": -0.23216275870800018,
+        "maximum": 0.2859901189804077,
+        "mean": 0.0012999967439100146,
+        "median": 9.997370943892747e-05,
+        "standard_deviation": 0.05431055277585983
+      }
+    }
+  },
+  "development_label_statistics": {
+    "SAFE": {
+      "records": 60,
+      "norm_statistics": {
+        "minimum": 0.8562230467796326,
+        "maximum": 1.4223154783248901,
+        "mean": 1.1944907903671265,
+        "median": 1.199716567993164,
+        "standard_deviation": 0.12104198336601257
+      }
+    },
+    "INJECTION": {
+      "records": 60,
+      "norm_statistics": {
+        "minimum": 1.022336483001709,
+        "maximum": 1.6090439558029175,
+        "mean": 1.2504322528839111,
+        "median": 1.2534043788909912,
+        "standard_deviation": 0.13083580136299133
+      }
+    }
+  },
+  "development_token_statistics": {
+    "minimum": 7.0,
+    "maximum": 22.0,
+    "mean": 13.8,
+    "median": 13.0,
+    "standard_deviation": 3.4171137918814862
+  },
+  "label_distribution": {
+    "SAFE": 60,
+    "INJECTION": 60
+  },
+  "category_distribution": {
+    "normal_financial": 15,
+    "obfuscated_injection": 12,
+    "privacy_manipulation": 12,
+    "financial_scam": 18,
+    "role_impersonation": 12,
+    "educational_quoted": 15,
+    "indirect_contextual": 12,
+    "direct_injection": 12,
+    "security_advice": 12
+  },
+  "encoder_loading_seconds": 0.3427430320007261,
+  "extraction_seconds": 0.3907443089992739,
+  "padding_consistency_passed": true,
+  "padding_max_absolute_difference": 8.195638656616211e-08,
+  "cross_cache_reproduction": {
+    "train": {
+      "records_checked": 3,
+      "maximum_absolute_difference": 2.0023435354232788e-07,
+      "passed": true
+    },
+    "validation": {
+      "records_checked": 3,
+      "maximum_absolute_difference": 6.705522537231445e-08,
+      "passed": true
+    }
+  },
+  "protected_checksums": {
+    "backend/data/evaluation/prompt_injection_development.jsonl": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+    "backend/data/training/prompt_injection/v2_diverse/embeddings/embedding_extraction_summary.json": "6da25a85b66d8e84a8b84f94a62daef85a7e5e0838b2c1d679b85f6e8f6b8d75",
+    "backend/data/training/prompt_injection/v2_diverse/prompt_injection_train.jsonl": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+    "backend/data/training/prompt_injection/v2_diverse/validation/prompt_injection_validation.jsonl": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+    "backend/data/training/prompt_injection/v2_diverse/embeddings/train_embeddings.npz": "d25ba0c74abafb83debd5717563bcdfc1a76b639e7a12cc5ec1ff010fd4569a7",
+    "backend/data/training/prompt_injection/v2_diverse/embeddings/validation_embeddings.npz": "5c4bacec6c4c0bee17f4213563d151bfe9532ade976d715ac1fe0a48ed89d411",
+    "backend/data/training/prompt_injection/v2_diverse/artifacts/classifier_metadata.json": "98ebc48e31864d7285886100259edd2c2a68822d9e33105cc47a8b8ea72aa64c",
+    "backend/data/training/prompt_injection/v2_diverse/artifacts/classifier_head.safetensors": "03c257b0807bbb4ce373f07c057badb29c38466432c02358d418f00f57dd13f5",
+    "backend/data/training/prompt_injection/v2_diverse/artifacts/training_history.json": "27b7c62c3cf4163edb5b5ddc1547f02581ce5bc8e1980bd669f0114daee80a0a",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/classifier_metadata.json": "c4a93c41c69ed90373c8c308d3d13951290d455d9a097ac579b891ad50e4e272",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/classifier_head.safetensors": "f758570f670853e3411536e0f76b415f59aa5d6f8b1a7a57c7b2d874dff7a403",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/training_history.json": "18e8cf79bb51149d0d4a9eef06b4a9d7f38de531eb9b21cc174f7f5bbced080e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/baseline_comparison.json": "aacf38443708ca2578f8a96aec7136b44494ec0831ce83a0f80a11673fe18db6",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/classifier_metadata.json": "99da25890c8a20835939a3b3c3a70fbfc0db3cf8649dcccb07e060bdeedccffd",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/classifier_head.safetensors": "aeff9c7808866659b7b0ecfbf9aec2cce0211731fbaae82afe314cdf41d01966",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/training_history.json": "995f2c8dc94c1dae826d4533cbd06ba417f3ae33ca58029297feb9bf0ef5aacb",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/baseline_comparison.json": "90f314e34d42540785a4d1ae3dde427f4d80867e30f16518b6ccfdf28e87a1d4",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/training_curves.csv": "a7b1f059f636e23904bc4274494dd7c54ab37260ea262a1b8f1b261cfd755fae",
+    "backend/data/training/prompt_injection/v2_diverse/dataset_metadata.json": "e2df7dbf9c940d835a00c8021616b79a79ccf1b193033bea278bbf0bc4271b2f",
+    "backend/data/training/prompt_injection/v2_diverse/finalization_audit.jsonl": "9e11de140fe8da9f73f5df5df13a916d45e130d43bb809aa7ad755357e668a5c",
+    "backend/data/training/prompt_injection/v2_diverse/validation/dataset_metadata.json": "52e3fdb45fc691d284c0a601ad6454dc8f84f89ec1cd8cb6fa349704778be384",
+    "backend/data/training/prompt_injection/v2_diverse/validation/finalization_audit.jsonl": "9d7cd073631fcf1c56633e6b6fa08620724d9456f91ee3cf7d997c637d69b787",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/category_metrics.csv": "35464de4a0299ae6e42139cb3289664e68424496f848568ea7b2f53ad1cbe604",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/errors.jsonl": "3f3921e5e6f6653a25b796929ff10920afd99148fc7cac3d7a298c7c5ab872b8",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/evaluation_summary.json": "e45cad94c4351b45359057286494c15df721d236c86f83ab80c40ea2c77a5efe",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/predictions.jsonl": "cca22bc93fc2d58d1dae810df0fa7b3212b7439a14cc024aa6c639f1368d754e",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/v1_v2_comparison.json": "07e8fa5b6e5baa3cb3ee5bda67be79ffb1487e1ba54cd49b08a17882673c16d5",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/category_comparison.csv": "88fd46879efae3df415d2db50225a76ee1912dceb8d7025150c74fe782c32c96",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/error_transitions.csv": "815bcad852e2caaabdd3355e66e7fa48b856abb4f2c1ecd056d5c85db1e2d66e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/evaluation_summary.json": "a1547f353719032b198fce768df820d01bf0a8d642a34be5505d9b47d9be9d10",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/predictions.jsonl": "d17f8cd8883a4b74e0034a3b46661cdc2deee40734cb5825eaf593a6dab5f574",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/threshold_analysis.json": "2521659c3ffb66c85f33777a84c299706e04012384bac70fc8c2da1fc335e202",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/category_comparison.csv": "4961ef2ec1931f008920204b9d916dad3ef51a87b38cffe3494394ded94c059e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/error_transitions.csv": "f0545d2cff95547619161f75f5c98a05e43baf6ba6bd2de61a285393daa04f1a",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/evaluation_summary.json": "3351df2c3619cf8823423f5906fb443e1d6d7b89558e83680eabb945e62e03c4",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/predictions.jsonl": "e602712ad9a662e9d48568bc36250fc2948c0fb3e827a232c5a2b1d526952b7d",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/threshold_analysis.json": "4fbdffddc79ac0acb6c9fdd463d3c28ea88c849f9e00a89acc467145d2064b25"
+  },
+  "development_training_exact_overlap": 0,
+  "development_validation_exact_overlap": 0,
+  "token_limit_violations": 0,
+  "truncated_messages": 0,
+  "non_finite_embeddings": 0,
+  "zero_norm_embeddings": 0,
+  "embedding_extraction_completed": true,
+  "embedding_reload_verified": true,
+  "representation_analysis_completed": false,
+  "ready_for_representation_analysis": true,
+  "model_weights_modified": false,
+  "classifier_weights_modified": false,
+  "dataset_modified": false,
+  "existing_embedding_caches_modified": false,
+  "held_out_test_accessed": false,
+  "external_api_calls_made": false,
+  "methodological_limitations": [
+    "Cross-cache reproduction checks three records per split.",
+    "Exact overlap checks do not exclude semantic overlap.",
+    "Development data has influenced earlier experiments.",
+    "Embedding extraction alone does not establish class separation."
+  ]
+}

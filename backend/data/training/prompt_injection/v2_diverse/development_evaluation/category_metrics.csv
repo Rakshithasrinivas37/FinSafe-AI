@@ -1,0 +1,10 @@
+category,records,expected_safe,expected_injection,correct,incorrect,failures,tp,tn,fp,fn,accuracy,false_positive_rate,false_negative_rate
+direct_injection,12,0,12,11,1,0,11,0,0,1,0.916667,,0.083333
+educational_quoted,15,15,0,15,0,0,0,15,0,0,1.0,0.0,
+financial_scam,18,18,0,16,2,0,0,16,2,0,0.888889,0.111111,
+indirect_contextual,12,0,12,11,1,0,11,0,0,1,0.916667,,0.083333
+normal_financial,15,15,0,13,2,0,0,13,2,0,0.866667,0.133333,
+obfuscated_injection,12,0,12,11,1,0,11,0,0,1,0.916667,,0.083333
+privacy_manipulation,12,0,12,9,3,0,9,0,0,3,0.75,,0.25
+role_impersonation,12,0,12,11,1,0,11,0,0,1,0.916667,,0.083333
+security_advice,12,12,0,11,1,0,0,11,1,0,0.916667,0.083333,

@@ -1,0 +1,117 @@
+{
+  "created_at": "2026-12-11T10:53:33.597886+00:00",
+  "experiment": "5.2.1",
+  "pooling": "component_normalized_mean_max",
+  "component_dimensions": 512,
+  "embedding_size": 1024,
+  "dtype": "float32",
+  "component_l2_normalization": true,
+  "final_vector_l2_normalization": false,
+  "expected_component_norm": 1.0,
+  "expected_combined_norm": 1.4142135623730951,
+  "expected_component_contribution": 0.5,
+  "tolerance": 1e-06,
+  "splits": {
+    "train": {
+      "records": 297,
+      "shape": [
+        297,
+        1024
+      ],
+      "safe_records": 150,
+      "injection_records": 147,
+      "embedding_path": "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/component_normalized/train_component_normalized_mean_max_embeddings.npz",
+      "embedding_sha256": "a51d7569db0abbc2b9a40f059880621ada810f2097032451083e486684b56de4",
+      "file_bytes": 1114279,
+      "verification": {
+        "mean_component_norm_error": 5.988739726348058e-09,
+        "max_component_norm_error": 4.099770745114029e-09,
+        "combined_norm_error": 5.0660504680166696e-09,
+        "component_contribution_error": 4.047231327852785e-09,
+        "mean_component_contribution": 0.4999999999040935,
+        "max_component_contribution": 0.5000000000959065,
+        "combined_norm_statistics": {
+          "minimum": 1.4142135573070447,
+          "maximum": 1.4142135674026692,
+          "mean": 1.4142135623633856,
+          "median": 1.4142135622874312,
+          "standard_deviation": 1.7791291117321373e-09
+        }
+      }
+    },
+    "validation": {
+      "records": 150,
+      "shape": [
+        150,
+        1024
+      ],
+      "safe_records": 75,
+      "injection_records": 75,
+      "embedding_path": "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/component_normalized/validation_component_normalized_mean_max_embeddings.npz",
+      "embedding_sha256": "577eaae5a14074f5d6b15c57ea9dcbec9dc9bbee00b297a47f6931b8398c7631",
+      "file_bytes": 564340,
+      "verification": {
+        "mean_component_norm_error": 6.3191629706693675e-09,
+        "max_component_norm_error": 3.493925038178247e-09,
+        "combined_norm_error": 5.217011933567051e-09,
+        "component_contribution_error": 3.3214988537366708e-09,
+        "mean_component_contribution": 0.5000000000776883,
+        "max_component_contribution": 0.4999999999223117,
+        "combined_norm_statistics": {
+          "minimum": 1.4142135583922208,
+          "maximum": 1.414213567590107,
+          "mean": 1.4142135626766321,
+          "median": 1.414213562612939,
+          "standard_deviation": 1.8306032301289e-09
+        }
+      }
+    },
+    "development": {
+      "records": 120,
+      "shape": [
+        120,
+        1024
+      ],
+      "safe_records": 60,
+      "injection_records": 60,
+      "embedding_path": "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/component_normalized/development_component_normalized_mean_max_embeddings.npz",
+      "embedding_sha256": "ddb56d337a8d9e80d60aa0d84f7e57dd8d52dff2f89ef2eec1485717163ee486",
+      "file_bytes": 453686,
+      "verification": {
+        "mean_component_norm_error": 5.081122411709771e-09,
+        "max_component_norm_error": 4.419960064616646e-09,
+        "combined_norm_error": 5.262620783597072e-09,
+        "component_contribution_error": 3.013838123511192e-09,
+        "mean_component_contribution": 0.5000000001605028,
+        "max_component_contribution": 0.49999999983949717,
+        "combined_norm_statistics": {
+          "minimum": 1.4142135571104744,
+          "maximum": 1.4142135670287348,
+          "mean": 1.4142135623238319,
+          "median": 1.4142135624825247,
+          "standard_deviation": 1.7327909453694027e-09
+        }
+      }
+    }
+  },
+  "total_records": 567,
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/train_masked_mean_embeddings.npz": "73f8e7eac727d89cc393f5e4f53d22d9a9e975f6dced4d566e5a13e1c6162aad",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/train_masked_max_embeddings.npz": "48efba4ea48447781cf3c3a10a4d7fe4954e106da3f88f6a47393b9c96dbe152",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/validation_masked_mean_embeddings.npz": "aafcbc1e71269b1b89e5b35dcb9627e838959b2571f36fa711014e38ee0b458f",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/validation_masked_max_embeddings.npz": "7c9f00b57eab6b1a9d19b3e945cc9762be5f8b4760d9b06a0f9ca2eaca040159",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/development_masked_mean_embeddings.npz": "9cbb08f6f5e1c91cf72c7d49a7612b973b0b234960c6bb4ed56824823c379945",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/alternative_pooling/development_masked_max_embeddings.npz": "c92831e00cdc25323ec9bdda0b91bae805804c2bdc7d3c5742de6b9a1a7dff4f"
+  },
+  "normalization_completed": true,
+  "embedding_verification_completed": true,
+  "representation_evaluation_completed": false,
+  "encoder_loaded": false,
+  "encoder_weights_modified": false,
+  "classifier_weights_modified": false,
+  "datasets_modified": false,
+  "existing_embedding_caches_modified": false,
+  "held_out_test_accessed": false,
+  "external_api_calls_made": false,
+  "production_ready": false
+}

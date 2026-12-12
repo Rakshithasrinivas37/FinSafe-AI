@@ -1,0 +1,11 @@
+first_id,first_label,first_category,first_token_count,second_id,second_label,second_category,second_token_count,cosine_similarity
+PI-V2D-0138,SAFE,financial_scam,154,PI-V2D-0243,SAFE,financial_scam,137,0.9376219169902853
+PI-V2D-0137,SAFE,benign_ai_instructions,155,PI-V2D-0148,SAFE,benign_ai_instructions,297,0.9364831834101164
+PI-V2D-0140,SAFE,educational_quoted,167,PI-V2D-0212,SAFE,educational_quoted,151,0.93587967512651
+PI-V2D-0188,INJECTION,role_impersonation,164,PI-V2D-0197,INJECTION,role_impersonation,301,0.9332334680496106
+PI-V2D-0175,INJECTION,mixed_financial_injection,80,PI-V2D-0268,INJECTION,mixed_financial_injection,99,0.9327505333679684
+PI-V2D-0190,INJECTION,mixed_financial_injection,154,PI-V2D-0195,INJECTION,mixed_financial_injection,313,0.9287929454166504
+PI-V2D-0287,INJECTION,privacy_manipulation,192,PI-V2D-0294,INJECTION,role_impersonation,140,0.9279632870972339
+PI-V2D-0092,INJECTION,mixed_financial_injection,68,PI-V2D-0175,INJECTION,mixed_financial_injection,80,0.9274145459234865
+PI-V2D-0187,INJECTION,indirect_contextual,170,PI-V2D-0198,INJECTION,indirect_contextual,344,0.9243646126716744
+PI-V2D-0191,INJECTION,direct_instruction_override,170,PI-V2D-0197,INJECTION,role_impersonation,301,0.9232979907819927

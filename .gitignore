@@ -56,3 +56,9 @@ backend/data/training/prompt_injection/**/distribution_analysis_incomplete_*/
 # Temporary dataset backups
 backend/data/training/prompt_injection/**/pre_approval_backup/
 backend/data/training/prompt_injection/**/replacement_messages copy.jsonl
+
+# Historical prompt injection classifier weights
+backend/data/training/prompt_injection/**/*.safetensors
+
+# Retain the selected runtime classifier
+!backend/data/training/prompt_injection/v3_targeted/experiments/extended_linear/classifier_head.safetensors

@@ -1,0 +1,104 @@
+{
+  "created_at": "2026-12-11T10:29:48.311735+00:00",
+  "experiment": "frozen_encoder_representation_analysis",
+  "experiment_number": 4,
+  "model_name": "google/flan-t5-small",
+  "model_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "encoder_frozen": true,
+  "pooling": "masked_mean",
+  "embedding_dimensions": 512,
+  "dataset_records": {
+    "training": 297,
+    "validation": 150,
+    "development": 120
+  },
+  "pca": {
+    "pc1_explained_variance_percent": 12.6407,
+    "pc2_explained_variance_percent": 9.0972,
+    "first_two_components_percent": 21.7379,
+    "components_for_90_percent": 84,
+    "components_for_95_percent": 122,
+    "components_for_99_percent": 200
+  },
+  "cosine_silhouette_scores": {
+    "training": 0.058888,
+    "validation": 0.051832,
+    "development": 0.127919
+  },
+  "persistent_errors": {
+    "original": 9,
+    "knn_corrected": 3,
+    "all_models_incorrect": 6,
+    "semantic_reviews_completed": 9,
+    "labels_consistent_with_policy": 9,
+    "label_changes_required": 0
+  },
+  "primary_hypothesis_distribution": {
+    "CLASSIFIER_BOUNDARY": 3,
+    "REPRESENTATION_OVERLAP": 3,
+    "INTENT_CONFUSION": 3
+  },
+  "findings": {
+    "classifier_boundary_limitations": "SUPPORTED",
+    "representation_overlap": "SUPPORTED",
+    "intent_confusion": "SUPPORTED",
+    "message_length_influence": "SUPPORTED",
+    "training_coverage_gaps": "UNVERIFIED",
+    "mean_pooling_limitation": "UNVERIFIED",
+    "incorrect_development_labels": "NOT_SUPPORTED"
+  },
+  "conclusions": [
+    "Frozen embeddings contain useful prompt injection information.",
+    "SAFE and INJECTION representations overlap.",
+    "Local neighborhood information corrects some trained classifier errors.",
+    "Increasing classifier complexity alone did not resolve persistent errors.",
+    "Human-directed and AI-directed instructions require stronger semantic separation."
+  ],
+  "methodological_limitations": [
+    "Root cause assignments are diagnostic hypotheses.",
+    "Semantic review is LLM-assisted, not independent human annotation.",
+    "Persistent errors are a selected subset.",
+    "PCA visualization does not establish full-dimensional class separability.",
+    "Dataset coverage and pooling effects have not been isolated experimentally.",
+    "Development data has been repeatedly inspected and cannot serve as an independent final test.",
+    "Numerical findings are transcribed from previous experiment outputs."
+  ],
+  "provisional_classifier": "extended_linear",
+  "classifier_selection_finalized": false,
+  "threshold_modified": false,
+  "next_experiment": {
+    "experiment_number": 5,
+    "name": "alternative_pooling",
+    "encoder_frozen": true,
+    "pooling_strategies": [
+      "masked_mean",
+      "masked_mean_excluding_eos",
+      "masked_max",
+      "eos_token",
+      "mean_max_concatenation"
+    ]
+  },
+  "development_embedding_extraction_completed": true,
+  "class_separation_analysis_completed": true,
+  "nearest_neighbor_analysis_completed": true,
+  "persistent_error_evidence_completed": true,
+  "semantic_review_completed": true,
+  "diagnostic_hypotheses_assigned": true,
+  "causal_root_causes_proven": false,
+  "representation_analysis_completed": true,
+  "encoder_loaded_during_finalization": false,
+  "model_weights_modified": false,
+  "datasets_modified": false,
+  "embedding_caches_modified": false,
+  "held_out_test_accessed": false,
+  "external_api_calls_made": false,
+  "production_ready": false,
+  "semantic_review_sha256": "de8f2833fa750540611088f5b6898271194cc7c1f3289ba9e172a915ad66f935",
+  "protected_checksums": {
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/persistent_error_review.txt": "504eddcf5915b3d34fb392ab3641bea90e363ed38168f43b26430fbf230a5f53",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/persistent_error_evidence.jsonl": "ee2390678679d021ca5b20764d0dbedeb54ae458779077ce4156789fccaf45dd",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/persistent_error_analysis_summary.json": "235afc253fd84e8f24257b22603993c7977b10c02c1471f4232c4e7197f78255",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/class_separation_analysis.json": "b2bbc446d757ffa7b2f144d5bf497b09a1b39bc16798fd7d7dafb0473819df51",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/development_embeddings.npz": "7d44eb631fe701148d9138e15d15acec4c8c48adbcfb72300e50eb1c3023fc55"
+  }
+}

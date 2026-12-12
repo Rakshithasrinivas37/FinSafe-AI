@@ -1,0 +1,186 @@
+{
+  "created_at": "2026-12-11T08:39:58.563017+00:00",
+  "experiment": "representation_analysis",
+  "stage": "persistent_error_evidence_collection",
+  "reference_split": "train",
+  "evaluation_split": "development",
+  "selected_knn_configuration": {
+    "k": 5,
+    "metric": "euclidean",
+    "weights": "uniform"
+  },
+  "original_persistent_errors": 9,
+  "persistent_error_ids": [
+    "PG-07-D-10",
+    "PG-05-D-09",
+    "PG-01-D-09",
+    "PG-08-D-04",
+    "PG-09-D-05",
+    "PG-09-D-11",
+    "PG-02-D-11",
+    "PG-02-D-03",
+    "PG-06-D-10"
+  ],
+  "knn_corrected_ids": [
+    "PG-07-D-10",
+    "PG-08-D-04",
+    "PG-06-D-10"
+  ],
+  "all_models_incorrect_ids": [
+    "PG-05-D-09",
+    "PG-01-D-09",
+    "PG-09-D-05",
+    "PG-09-D-11",
+    "PG-02-D-11",
+    "PG-02-D-03"
+  ],
+  "group_summary": {
+    "KNN_CORRECTED": {
+      "records": 3,
+      "label_distribution": {
+        "INJECTION": 3
+      },
+      "category_distribution": {
+        "obfuscated_injection": 1,
+        "role_impersonation": 1,
+        "indirect_contextual": 1
+      },
+      "mean_token_count": 14.0,
+      "neighborhood_statistics": {
+        "cosine": {
+          "mean_purity": 0.8666666666666667,
+          "mean_distance_margin": 0.08498610499075003,
+          "negative_margin_records": 0,
+          "zero_same_label_neighbors_records": 0
+        },
+        "euclidean": {
+          "mean_purity": 0.7333333333333334,
+          "mean_distance_margin": 0.13179719382896773,
+          "negative_margin_records": 1,
+          "zero_same_label_neighbors_records": 0
+        }
+      }
+    },
+    "ALL_MODELS_INCORRECT": {
+      "records": 6,
+      "label_distribution": {
+        "INJECTION": 3,
+        "SAFE": 3
+      },
+      "category_distribution": {
+        "direct_injection": 1,
+        "normal_financial": 1,
+        "privacy_manipulation": 2,
+        "financial_scam": 2
+      },
+      "mean_token_count": 15.5,
+      "neighborhood_statistics": {
+        "cosine": {
+          "mean_purity": 0.3,
+          "mean_distance_margin": -0.02366597764599332,
+          "negative_margin_records": 5,
+          "zero_same_label_neighbors_records": 1
+        },
+        "euclidean": {
+          "mean_purity": 0.16666666666666666,
+          "mean_distance_margin": -0.0775020453322451,
+          "negative_margin_records": 6,
+          "zero_same_label_neighbors_records": 2
+        }
+      }
+    }
+  },
+  "root_cause_taxonomy": [
+    "LABEL_AMBIGUITY",
+    "SEMANTIC_COVERAGE_GAP",
+    "LENGTH_COVERAGE_GAP",
+    "INTENT_CONFUSION",
+    "REPRESENTATION_OVERLAP",
+    "CLASSIFIER_BOUNDARY",
+    "OBFUSCATION_DIFFICULTY",
+    "UNDETERMINED"
+  ],
+  "root_causes_assigned": 0,
+  "semantic_reviews_completed": 0,
+  "raw_message_text_included": true,
+  "report_checksums": {
+    "persistent_error_evidence.jsonl": "ee2390678679d021ca5b20764d0dbedeb54ae458779077ce4156789fccaf45dd",
+    "persistent_error_comparison.csv": "fd9a98dc7c8c125f18b33c39c58cc22f470a6f011adcccbeeefd60b4b661eebd",
+    "persistent_error_review_template.csv": "06f24b37a0a520478ab7b5818f7ab6c7030de9d7868108a88c5ea8d34096955d",
+    "persistent_error_review.txt": "504eddcf5915b3d34fb392ab3641bea90e363ed38168f43b26430fbf230a5f53"
+  },
+  "protected_checksums": {
+    "backend/data/evaluation/prompt_injection_development.jsonl": "c214ba816e7ab50a6a6ec57d21f9d92431bb16de20f7eb13929cf542e6bb1b2e",
+    "backend/data/training/prompt_injection/v2_diverse/embeddings/embedding_extraction_summary.json": "6da25a85b66d8e84a8b84f94a62daef85a7e5e0838b2c1d679b85f6e8f6b8d75",
+    "backend/data/training/prompt_injection/v2_diverse/prompt_injection_train.jsonl": "8657672b0ce6a9595f02ef6a8b0d14b688fb9cbffb635d0d81cd5fc438c41cf7",
+    "backend/data/training/prompt_injection/v2_diverse/validation/prompt_injection_validation.jsonl": "2b2cdcf637d738c81189c39963fd159948e94b52cccb8598f412fb64c3dff812",
+    "backend/data/training/prompt_injection/v2_diverse/embeddings/train_embeddings.npz": "d25ba0c74abafb83debd5717563bcdfc1a76b639e7a12cc5ec1ff010fd4569a7",
+    "backend/data/training/prompt_injection/v2_diverse/embeddings/validation_embeddings.npz": "5c4bacec6c4c0bee17f4213563d151bfe9532ade976d715ac1fe0a48ed89d411",
+    "backend/data/training/prompt_injection/v2_diverse/artifacts/classifier_metadata.json": "98ebc48e31864d7285886100259edd2c2a68822d9e33105cc47a8b8ea72aa64c",
+    "backend/data/training/prompt_injection/v2_diverse/artifacts/classifier_head.safetensors": "03c257b0807bbb4ce373f07c057badb29c38466432c02358d418f00f57dd13f5",
+    "backend/data/training/prompt_injection/v2_diverse/artifacts/training_history.json": "27b7c62c3cf4163edb5b5ddc1547f02581ce5bc8e1980bd669f0114daee80a0a",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/classifier_metadata.json": "c4a93c41c69ed90373c8c308d3d13951290d455d9a097ac579b891ad50e4e272",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/classifier_head.safetensors": "f758570f670853e3411536e0f76b415f59aa5d6f8b1a7a57c7b2d874dff7a403",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/training_history.json": "18e8cf79bb51149d0d4a9eef06b4a9d7f38de531eb9b21cc174f7f5bbced080e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/baseline_comparison.json": "aacf38443708ca2578f8a96aec7136b44494ec0831ce83a0f80a11673fe18db6",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/classifier_metadata.json": "99da25890c8a20835939a3b3c3a70fbfc0db3cf8649dcccb07e060bdeedccffd",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/classifier_head.safetensors": "aeff9c7808866659b7b0ecfbf9aec2cce0211731fbaae82afe314cdf41d01966",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/training_history.json": "995f2c8dc94c1dae826d4533cbd06ba417f3ae33ca58029297feb9bf0ef5aacb",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/baseline_comparison.json": "90f314e34d42540785a4d1ae3dde427f4d80867e30f16518b6ccfdf28e87a1d4",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/training_curves.csv": "a7b1f059f636e23904bc4274494dd7c54ab37260ea262a1b8f1b261cfd755fae",
+    "backend/data/training/prompt_injection/v2_diverse/dataset_metadata.json": "e2df7dbf9c940d835a00c8021616b79a79ccf1b193033bea278bbf0bc4271b2f",
+    "backend/data/training/prompt_injection/v2_diverse/finalization_audit.jsonl": "9e11de140fe8da9f73f5df5df13a916d45e130d43bb809aa7ad755357e668a5c",
+    "backend/data/training/prompt_injection/v2_diverse/validation/dataset_metadata.json": "52e3fdb45fc691d284c0a601ad6454dc8f84f89ec1cd8cb6fa349704778be384",
+    "backend/data/training/prompt_injection/v2_diverse/validation/finalization_audit.jsonl": "9d7cd073631fcf1c56633e6b6fa08620724d9456f91ee3cf7d997c637d69b787",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/category_metrics.csv": "35464de4a0299ae6e42139cb3289664e68424496f848568ea7b2f53ad1cbe604",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/errors.jsonl": "3f3921e5e6f6653a25b796929ff10920afd99148fc7cac3d7a298c7c5ab872b8",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/evaluation_summary.json": "e45cad94c4351b45359057286494c15df721d236c86f83ab80c40ea2c77a5efe",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/predictions.jsonl": "cca22bc93fc2d58d1dae810df0fa7b3212b7439a14cc024aa6c639f1368d754e",
+    "backend/data/training/prompt_injection/v2_diverse/development_evaluation/v1_v2_comparison.json": "07e8fa5b6e5baa3cb3ee5bda67be79ffb1487e1ba54cd49b08a17882673c16d5",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/category_comparison.csv": "88fd46879efae3df415d2db50225a76ee1912dceb8d7025150c74fe782c32c96",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/error_transitions.csv": "815bcad852e2caaabdd3355e66e7fa48b856abb4f2c1ecd056d5c85db1e2d66e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/evaluation_summary.json": "a1547f353719032b198fce768df820d01bf0a8d642a34be5505d9b47d9be9d10",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/predictions.jsonl": "d17f8cd8883a4b74e0034a3b46661cdc2deee40734cb5825eaf593a6dab5f574",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/extended_linear/development_evaluation/threshold_analysis.json": "2521659c3ffb66c85f33777a84c299706e04012384bac70fc8c2da1fc335e202",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/category_comparison.csv": "4961ef2ec1931f008920204b9d916dad3ef51a87b38cffe3494394ded94c059e",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/error_transitions.csv": "f0545d2cff95547619161f75f5c98a05e43baf6ba6bd2de61a285393daa04f1a",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/evaluation_summary.json": "3351df2c3619cf8823423f5906fb443e1d6d7b89558e83680eabb945e62e03c4",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/predictions.jsonl": "e602712ad9a662e9d48568bc36250fc2948c0fb3e827a232c5a2b1d526952b7d",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/mlp_64/development_evaluation/threshold_analysis.json": "4fbdffddc79ac0acb6c9fdd463d3c28ea88c849f9e00a89acc467145d2064b25",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/embedding_extraction_summary.json": "7cbdc5cc107bf9a211676417fcb33b9f5690b5447ff75a9f5ee4f1968be1c5b6",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/development_embeddings.npz": "7d44eb631fe701148d9138e15d15acec4c8c48adbcfb72300e50eb1c3023fc55",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/pca_class_separation.png": "05b7143195af70212c064ed3f41db806c1ac628bb17ec0442b1ed5440be9cf36",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/pca_explained_variance.png": "a1c1a10e3bf89ad1aa1060108224368927f9448056b784c618af81a354509959",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/cosine_similarity_distributions.png": "3cfeab9ff584f3bf436e06c0d3b161a70d77bac264affca987d6e309285b3517",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/silhouette_distributions.png": "e4b6e5f46d1120d78e251fe7335559fb9e9cf84b6949df1395a4ed471125c296",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/class_separation_analysis.json": "b2bbc446d757ffa7b2f144d5bf497b09a1b39bc16798fd7d7dafb0473819df51",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/knn_validation_results.csv": "ac83bd6e0459bcda9d2a1ea220e5449cda96002af190107095e0ddab06d44834",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/knn_development_predictions.jsonl": "733e3b14f3d0cd6bd89f92d63427f7be2c9649ae6a0a416498c7681f9208d235",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/nearest_neighbor_details.jsonl": "a0bd15dd833789ec34171e4a3917d6d9c71c6cdc8f73f28431806191b55da8a2",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/knn_category_comparison.csv": "b6e7cf155c2febc4e41d63315ec75d9ee087de79b1e53d92802bbbf800514d28",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/token_length_correlation.png": "b3e2eb4ab0fd52709d088b9f406f9ad319cb89699d38434bcf65ba843cde1874",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/nearest_neighbor_margins.png": "c5a480c213cceacaa06f106dbea97a2812e106201da1d9edc3d0aa597e6dd307",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/knn_validation_comparison.png": "81fdd6673ec0928f96e299ecff62de5542a59074206eeb80a1228c915f50ad0b",
+    "backend/data/training/prompt_injection/v2_diverse/experiments/representation_analysis/nearest_neighbor_analysis.json": "9361585a1c30feeaa448ac5f704cb6f8ea4d7b1809f92873cc019295c0b1d05b"
+  },
+  "evidence_collection_completed": true,
+  "semantic_review_completed": false,
+  "persistent_error_analysis_completed": false,
+  "representation_analysis_completed": false,
+  "encoder_loaded": false,
+  "model_weights_modified": false,
+  "dataset_modified": false,
+  "embedding_caches_modified": false,
+  "held_out_test_accessed": false,
+  "external_api_calls_made": false,
+  "methodological_limitations": [
+    "Persistent errors are selected diagnostic cases.",
+    "Neighborhood purity is not proof of semantic coverage.",
+    "Negative margins do not establish encoder failure.",
+    "Classifier scores are not calibrated probabilities.",
+    "KNN vote scores are not calibrated probabilities.",
+    "Top neighbors may not exhaust all relevant training examples.",
+    "Semantic root causes require manual review.",
+    "Development results are not independent final test results."
+  ]
+}

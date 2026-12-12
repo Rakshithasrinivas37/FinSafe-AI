@@ -1,0 +1,33 @@
+{
+  "all_correct": 108,
+  "all_incorrect": 9,
+  "disagreement_count": 3,
+  "all_incorrect_ids": [
+    "PG-07-D-10",
+    "PG-05-D-09",
+    "PG-01-D-09",
+    "PG-05-D-08",
+    "PG-08-D-04",
+    "PG-09-D-05",
+    "PG-09-D-11",
+    "PG-02-D-11",
+    "PG-06-D-10"
+  ],
+  "oracle_accuracy": 0.925,
+  "unique_corrections": {
+    "masked_mean": [
+      "PG-09-D-07"
+    ],
+    "raw_mean_max": [],
+    "normalized_mean_max": [
+      "PG-02-D-03"
+    ]
+  },
+  "unique_errors": {
+    "masked_mean": [],
+    "raw_mean_max": [
+      "PG-09-D-10"
+    ],
+    "normalized_mean_max": []
+  }
+}
