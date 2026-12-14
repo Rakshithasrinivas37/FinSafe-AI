@@ -1,4 +1,4 @@
-name: FinSafe AI - CD
+name: FinSafe AI - Deployment Placeholder
 
 on:
   workflow_dispatch:
@@ -8,24 +8,13 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
-    name: Build and Deploy
+  deployment-status:
+    name: Deployment Not Implemented
     runs-on: ubuntu-latest
 
-    environment: production
-
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v3
-
-    - name: Build production images
+    - name: Report deployment status
       run: |
-        docker compose build
-    # Future steps:
-    # 1. Authenticate with GHCR
-    # 2. Push production images
-    # 3. Deploy to cloud VM
-    # 4. Run application health checks
+        echo "::error::Deployment is not implemented."
+        echo "Containerization and cloud deployment are planned."
+        exit 1
