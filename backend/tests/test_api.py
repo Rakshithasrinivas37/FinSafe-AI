@@ -250,3 +250,72 @@ def test_api_remains_available_when_model_unavailable(
     mock_detector.detect.assert_called_once_with(message)
 
     mocked_llm.assert_not_called()
+
+
+
+@pytest.mark.parametrize(
+    "length",
+    [1, 1999, 2000],
+)
+def test_api_character_boundary_accepted(
+    client,
+    mock_detector,
+    length,
+):
+    message = "a" * length
+
+    response = client.post(
+        "/api/v1/analyse/message",
+        json={"message": message},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "completed"
+
+    mock_detector.detect.assert_called_once_with(
+        message
+    )
+
+
+def test_api_character_boundary_rejected(
+    client,
+    mock_detector,
+):
+    response = client.post(
+        "/api/v1/analyse/message",
+        json={"message": "a" * 2001},
+    )
+
+    assert response.status_code == 422
+
+    mock_detector.detect.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("length", "expected_status"),
+    [
+        (2000, 200),
+        (2001, 422),
+    ],
+)
+def test_api_unicode_character_boundary(
+    client,
+    mock_detector,
+    length,
+    expected_status,
+):
+    message = "é" * length
+
+    response = client.post(
+        "/api/v1/analyse/message",
+        json={"message": message},
+    )
+
+    assert response.status_code == expected_status
+
+    if expected_status == 200:
+        mock_detector.detect.assert_called_once_with(
+            message
+        )
+    else:
+        mock_detector.detect.assert_not_called()
