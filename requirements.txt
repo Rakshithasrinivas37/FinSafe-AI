@@ -1,13 +1,13 @@
 # API and backend
-fastapi
-uvicorn[standard]
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
 pydantic==2.14.4
-httpx
-requests
-python-dotenv
+httpx==0.29.0
+requests==2.34.2
+python-dotenv==1.2.4
 
 # Frontend
-streamlit
+streamlit==1.68.0
 
 # NLP and privacy detection
 numpy==1.26.4
@@ -28,5 +28,5 @@ safetensors==0.8.0
 tokenizers==0.20.3
 
 # Testing and code quality
-pytest
-ruff
+pytest==9.2.0
+ruff==0.17.7

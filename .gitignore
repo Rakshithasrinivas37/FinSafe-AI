@@ -62,3 +62,14 @@ backend/data/training/prompt_injection/**/*.safetensors
 
 # Retain the selected runtime classifier
 !backend/data/training/prompt_injection/v3_targeted/experiments/extended_linear/classifier_head.safetensors
+
+# Local Phase 1 verification reports
+/phase1_configuration_review.txt
+/phase1_dependency_update.txt
+/phase1_final_verification.txt
+/guardrail_integration_tests_review.txt
+
+# Unapproved public prompt injection dataset research
+/backend/data/training/prompt_injection/public_dataset_review/
+/backend/data/training/prompt_injection/experiment_7_3_2_license_provenance.txt
+/backend/data/training/prompt_injection/experiment_7_3_3_source_exclusion.txt

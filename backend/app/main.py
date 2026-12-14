@@ -28,12 +28,32 @@ async def root():
         "version": "0.1.0",
     }
 
+
 @app.get("/health")
-async def health_check():
+async def health_check(request: Request):
+    detector = getattr(
+        request.app.state,
+        "prompt_injection_detector",
+        None,
+    )
+
+    detector_ready = (
+        detector is not None
+        and detector.is_ready is True
+    )
+
     return {
-        "status": "healthy",
+        "status": (
+            "healthy" if detector_ready else "degraded"
+        ),
         "application": "FinSafe AI",
+        "components": {
+            "prompt_injection_detector": (
+                "ready" if detector_ready else "unavailable"
+            ),
+        },
     }
+
 
 @app.get("/api/v1/info")
 async def application_info():
