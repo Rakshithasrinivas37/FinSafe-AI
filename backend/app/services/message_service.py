@@ -48,6 +48,16 @@ def analyze_message(
             detection_result
         )
 
+        logger.info(
+            "Prompt injection assessment: "
+            "status=%s, reason=%s, "
+            "token_count=%s, latency_ms=%.2f",
+            detection_result.status,
+            detection_result.reason,
+            detection_result.token_count,
+            detection_result.latency_ms,
+        )
+
     except Exception as exc:  # noqa: BLE001
         logger.warning(
             "Input security assessment failed: %s",
@@ -122,6 +132,10 @@ def analyze_message(
                 has_urls=bool(url_results),
             )
 
+            logger.info(
+                "LLM explanation generated successfully."
+            )
+
         except EvidencePreparationError:
             logger.warning(
                 "Evidence preparation failed; "
@@ -132,7 +146,7 @@ def analyze_message(
             logger.warning(
                 "LLM explanation failed: %s. "
                 "Using deterministic fallback.",
-                str(exc),
+                type(exc).__name__,
             )
 
     else:
