@@ -73,3 +73,8 @@ backend/data/training/prompt_injection/**/*.safetensors
 /backend/data/training/prompt_injection/public_dataset_review/
 /backend/data/training/prompt_injection/experiment_7_3_2_license_provenance.txt
 /backend/data/training/prompt_injection/experiment_7_3_3_source_exclusion.txt
+
+# Local real-world evaluation data
+backend/data/evaluation/real_world/raw/
+backend/data/evaluation/real_world/processed/
+backend/evaluation/results/real_world/

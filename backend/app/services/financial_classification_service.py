@@ -1,0 +1,157 @@
+import os
+from dataclasses import dataclass
+from hashlib import sha256
+from time import perf_counter
+
+import httpx
+from dotenv import load_dotenv
+
+from backend.app.guardrails.classification_payload_guardrail import (
+    prepare_classification_payload,
+)
+from backend.app.guardrails.policy import evaluate_guardrail_policy
+from backend.app.schemas.financial_classification import FinancialClassification
+from backend.app.schemas.prompt_injection import PromptInjectionResult
+from backend.app.services.financial_classification_policy import (
+    ClassificationPolicyError,
+    unavailable_assessment,
+    validate_classification,
+)
+from backend.app.services.llm.classification_prompts import get_system_prompt
+from backend.app.services.llm.retry_service import execute_with_retry
+
+MODEL = 'openai/gpt-oss-120b'
+URL = 'https://api.groq.com/openai/v1/chat/completions'
+
+
+@dataclass(frozen=True)
+class ClassificationRun:
+    assessment: FinancialClassification
+    status: str
+    injection_status: str
+    attempts: int
+    latency_ms: float
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    failure_reason: str | None = None
+    validation_error_types: tuple[str, ...] = ()
+    finish_reason: str | None = None
+    http_status: int | None = None
+    provider_latency_ms: float | None = None
+
+
+def classify_message(
+    message: str, *, detector, allow_external: bool = False,
+    prompt_version: str = "v1",
+    approved_payload_sha256: str | None = None,
+    enable_prompt_injection_detection: bool = True,
+) -> ClassificationRun:
+    """Experimental entry point; external execution requires explicit opt-in."""
+    system_prompt = get_system_prompt(prompt_version)
+    started = perf_counter()
+    attempts = 0
+    injection_status = 'NOT_RUN'
+
+    prompt_tokens = completion_tokens = None
+    finish_reason = http_status = provider_latency_ms = None
+
+    def finish(status, assessment=None, *, reason=None, error_types=()):
+        return ClassificationRun(
+            assessment or unavailable_assessment(), status, injection_status,
+            attempts, (perf_counter() - started) * 1000, prompt_tokens, completion_tokens,
+            reason or (status if status != 'completed' else None), error_types,
+            finish_reason, http_status, provider_latency_ms,
+        )
+
+    if not isinstance(message, str) or not message.strip() or len(message) > 2000:
+        return finish('invalid_input')
+    if not enable_prompt_injection_detection:
+        injection_status = "SKIPPED"
+        if not approved_payload_sha256:
+            return finish("approval_mismatch")
+    else:
+        try:
+            result = PromptInjectionResult.model_validate(detector.detect(message).model_dump())
+            injection_status = result.status
+            if not evaluate_guardrail_policy(result).allow_external_llm:
+                return finish('blocked_injection')
+        except Exception:  # noqa: BLE001
+            return finish('guardrail_failure')
+    try:
+        screened, payload = prepare_classification_payload(message)
+        # Recheck transformed content if redaction changed it.
+        if enable_prompt_injection_detection and screened != message:
+            result = PromptInjectionResult.model_validate(detector.detect(screened).model_dump())
+            injection_status = result.status
+            if not evaluate_guardrail_policy(result).allow_external_llm:
+                return finish('blocked_injection')
+    except Exception:  # noqa: BLE001
+        return finish('screening_failure')
+    if approved_payload_sha256 is not None and (
+        sha256(payload.encode("utf-8")).hexdigest() != approved_payload_sha256
+    ):
+        return finish("approval_mismatch")
+    if not allow_external:
+        return finish('external_disabled')
+    load_dotenv()
+    key = os.getenv('GROQ_API_KEY')
+    if not key:
+        return finish('missing_api_key')
+
+    def request():
+        nonlocal attempts
+        attempts += 1
+        return httpx.post(
+            URL, headers={'Authorization': f'Bearer {key}'},
+            json={'model': MODEL, 'messages': [
+                {'role': 'system', 'content': system_prompt},
+                {'role': 'user', 'content': payload},
+            ], 'temperature': 0.2, 'max_tokens': 3000,
+                'response_format': {'type': 'json_object'}},
+            timeout=30.0, follow_redirects=False,
+        )
+
+    provider_started = perf_counter()
+    try:
+        response = execute_with_retry(request)
+        if not response.is_success:
+            response.raise_for_status()
+    except Exception as exc:  # noqa: BLE001
+        provider_latency_ms = (perf_counter() - provider_started) * 1000
+        reason = 'provider_error'
+        if isinstance(exc, httpx.HTTPStatusError):
+            http_status = exc.response.status_code
+            reason = 'rate_limit_exceeded' if http_status == 429 else 'provider_http_error'
+        elif isinstance(exc, httpx.TimeoutException):
+            reason = 'provider_timeout'
+        elif isinstance(exc, httpx.RequestError):
+            reason = 'provider_connection_failed'
+        return finish('provider_failure', reason=reason)
+    provider_latency_ms = (perf_counter() - provider_started) * 1000
+    http_status = response.status_code
+    try:
+        if len(response.content) > 262144:
+            return finish('invalid_response', reason='response_size_exceeded')
+        data = response.json()
+        if not isinstance(data, dict):
+            return finish('invalid_response', reason='invalid_provider_structure')
+        usage = data.get('usage')
+        if isinstance(usage, dict):
+            tokens = [usage.get(k) for k in ('prompt_tokens', 'completion_tokens')]
+            prompt_tokens, completion_tokens = [v if type(v) is int and v >= 0 else None for v in tokens]
+        choice = data['choices'][0]
+        raw_finish = choice['finish_reason']
+        finish_reason = raw_finish if raw_finish in ('stop', 'length', 'content_filter', 'tool_calls', 'function_call') else 'other'
+        if raw_finish != 'stop':
+            return finish('invalid_response', reason='incomplete_response')
+        content = choice['message']['content']
+        if content is None or isinstance(content, str) and not content.strip():
+            return finish('invalid_response', reason='empty_response')
+        if not isinstance(content, str):
+            return finish('invalid_response', reason='invalid_provider_structure')
+        assessment = validate_classification(content, screened_message=screened)
+    except ClassificationPolicyError as exc:
+        return finish('invalid_response', reason=exc.reason, error_types=exc.error_types)
+    except Exception:  # noqa: BLE001
+        return finish('invalid_response', reason='invalid_provider_structure')
+    return finish('completed', assessment)
