@@ -17,6 +17,9 @@ from backend.app.services.financial_classification_policy import (
     ClassificationPolicyError,
     unavailable_assessment,
 )
+from backend.app.services.llm.few_shot_classification_prompts import (
+    SYSTEM_PROMPT_FEW_SHOT_REFERENCE,
+)
 from backend.app.services.llm.reference_classification_prompts import (
     SYSTEM_PROMPT_REFERENCE,
 )
@@ -53,10 +56,15 @@ def classify_reference_message(
     enable_prompt_injection_detection: bool = True,
 ) -> ClassificationRun:
     """Experimental entry point; external execution requires explicit opt-in."""
-    if prompt_version != "v2_reference":
-        raise ValueError("Unsupported reference prompt version.")
+    if prompt_version == "v2_reference":
+        system_prompt = SYSTEM_PROMPT_REFERENCE
 
-    system_prompt = SYSTEM_PROMPT_REFERENCE
+    elif prompt_version == "v3_few_shot_reference":
+        system_prompt = SYSTEM_PROMPT_FEW_SHOT_REFERENCE
+
+    else:
+        raise ValueError("Unsupported reference prompt version.")
+    
     started = perf_counter()
     attempts = 0
     injection_status = 'NOT_RUN'
