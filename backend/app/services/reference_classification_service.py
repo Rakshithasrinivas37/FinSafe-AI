@@ -29,8 +29,14 @@ from backend.app.services.reference_classification_policy import (
     validate_reference_classification,
 )
 
-MODEL = 'openai/gpt-oss-120b'
-URL = 'https://api.groq.com/openai/v1/chat/completions'
+MODEL = "openai/gpt-oss-120b"
+
+SUPPORTED_MODELS = frozenset({
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+})
+
+URL = "https://api.groq.com/openai/v1/chat/completions"
 
 
 @dataclass(frozen=True)
@@ -50,12 +56,20 @@ class ClassificationRun:
 
 
 def classify_reference_message(
-    message: str, *, detector, allow_external: bool = False,
+    message: str,
+    *,
+    detector,
+    allow_external: bool = False,
     prompt_version: str = "v2_reference",
     approved_payload_sha256: str | None = None,
     enable_prompt_injection_detection: bool = True,
+    model: str = MODEL,
 ) -> ClassificationRun:
     """Experimental entry point; external execution requires explicit opt-in."""
+
+    if not isinstance(model, str) or model not in SUPPORTED_MODELS:
+        raise ValueError("Unsupported classification model.")
+
     if prompt_version == "v2_reference":
         system_prompt = SYSTEM_PROMPT_REFERENCE
 
@@ -64,8 +78,9 @@ def classify_reference_message(
 
     else:
         raise ValueError("Unsupported reference prompt version.")
-    
+
     started = perf_counter()
+
     attempts = 0
     injection_status = 'NOT_RUN'
 
@@ -121,14 +136,32 @@ def classify_reference_message(
     def request():
         nonlocal attempts
         attempts += 1
+
         return httpx.post(
-            URL, headers={'Authorization': f'Bearer {key}'},
-            json={'model': MODEL, 'messages': [
-                {'role': 'system', 'content': system_prompt},
-                {'role': 'user', 'content': payload},
-            ], 'temperature': 0.2, 'max_tokens': 3000,
-                'response_format': {'type': 'json_object'}},
-            timeout=30.0, follow_redirects=False,
+            URL,
+            headers={
+                "Authorization": f"Bearer {key}",
+            },
+            json={
+                "model": model,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": system_prompt,
+                    },
+                    {
+                        "role": "user",
+                        "content": payload,
+                    },
+                ],
+                "temperature": 0.2,
+                "max_tokens": 3000,
+                "response_format": {
+                    "type": "json_object",
+                },
+            },
+            timeout=30.0,
+            follow_redirects=False,
         )
 
     provider_started = perf_counter()
