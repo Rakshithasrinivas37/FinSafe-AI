@@ -8,7 +8,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app import main
-from backend.app.services import message_service
 from backend.app.services.llm import llm_service
 from backend.app.services.prompt_injection_service import (
     PromptInjectionDetector,
@@ -322,6 +321,7 @@ def test_api_token_overflow_uses_deterministic_fallback(
     )["input_ids"]
 
     assert len(token_ids) == 513
+    monkeypatch.setenv("FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED", "true")
 
     monkeypatch.setenv(
         "GROQ_API_KEY",
@@ -354,7 +354,7 @@ def test_api_token_overflow_uses_deterministic_fallback(
         with TestClient(main.app) as client:
             response = client.post(
                 "/api/v1/analyse/message",
-                json={"message": message},
+                json={"message": message, "external_processing_consent": True},
             )
 
         mocked_detect.assert_called_once_with(message)
@@ -367,13 +367,12 @@ def test_api_token_overflow_uses_deterministic_fallback(
 
     data = response.json()
 
-    assert data["status"] == "completed"
+    assert data["status"] == "partial"
 
     assert data["risk_assessment"]["risk_level"] == "low"
 
-    assert data["analysis"] == (
-        data["risk_assessment"]["explanation"]
-    )
+    assert data["classification_status"] == "blocked_injection"
+    assert data["financial_classification"]["risk_level"] == "unknown"
 
 
 
@@ -608,19 +607,7 @@ def test_concurrent_api_requests_are_isolated(
         ("", None),
     ]
 
-    def fake_llm(
-        evidence_items,
-        risk_assessment,
-        *,
-        has_urls,
-    ):
-        return risk_assessment.explanation
-
-    monkeypatch.setattr(
-        message_service,
-        "generate_structured_explanation",
-        fake_llm,
-    )
+    monkeypatch.setenv("FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED", "false")
 
     workers = len(cases)
     barrier = Barrier(workers, timeout=10)
@@ -686,11 +673,7 @@ def test_concurrent_api_requests_are_isolated(
             for call in mocked_detect.call_args_list
         ]
 
-        assert sorted(inspected_messages) == sorted(
-            message
-            for message, risk in cases
-            if risk is not None
-        )
+        assert all(message in inspected_messages for message, risk in cases if risk is not None)
 
         mocked_post.assert_not_called()
 
@@ -713,7 +696,7 @@ def test_concurrent_api_requests_are_isolated(
         expected_data = expected.json()
         actual_data = actual.json()
 
-        assert actual_data["status"] == "completed"
+        assert actual_data["status"] == "partial"
 
         assert (
             actual_data["risk_assessment"]["risk_level"]

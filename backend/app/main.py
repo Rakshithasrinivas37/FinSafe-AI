@@ -1,24 +1,33 @@
+import logging
 from contextlib import asynccontextmanager
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 
 from backend.app.schemas.message import MessageAnalysisRequest, MessageAnalysisResponse
 from backend.app.services.message_service import analyze_message
 from backend.app.services.prompt_injection_service import PromptInjectionDetector
 
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.prompt_injection_detector = PromptInjectionDetector()
+    load_dotenv()
+
+    app.state.prompt_injection_detector = (
+        PromptInjectionDetector()
+    )
 
     try:
         yield
     finally:
         del app.state.prompt_injection_detector
 
-
 app = FastAPI(lifespan=lifespan)
-
 
 @app.get("/")
 async def root():

@@ -1,17 +1,10 @@
+from unittest.mock import Mock
+
 import pytest
 
 from backend.app.schemas.message import MessageAnalysisRequest
 from backend.app.services import message_service
-
-
-@pytest.fixture(autouse=True)
-def mock_llm(monkeypatch):
-    monkeypatch.setattr(
-        message_service,
-        "generate_structured_explanation",
-        lambda evidence_items, risk_assessment, *, has_urls:
-            risk_assessment.explanation,
-    )
+from backend.app.services import reference_classification_service as reference_service
 
 
 def test_message_without_urls(mock_detector):
@@ -21,7 +14,7 @@ def test_message_without_urls(mock_detector):
 
     response = message_service.analyze_message(request, detector=mock_detector)
 
-    assert response.status == "completed"
+    assert response.status == "partial"
     assert response.url_results == []
 
 
@@ -32,7 +25,7 @@ def test_message_with_url(mock_detector):
 
     response = message_service.analyze_message(request, detector=mock_detector)
 
-    assert response.status == "completed"
+    assert response.status == "partial"
     assert len(response.url_results) == 1
 
     result = response.url_results[0]
@@ -116,7 +109,7 @@ def test_invalid_url_does_not_interrupt_message_analysis(mock_detector):
 
     response = message_service.analyze_message(request, detector=mock_detector)
 
-    assert response.status == "completed"
+    assert response.status == "partial"
     assert len(response.url_results) == 2
 
     assert response.url_results[0].analysis.status == (
@@ -154,3 +147,12 @@ def test_url_indicators_influence_risk_assessment(mock_detector):
     )
 
     assert result.risk_assessment.risk_level == "medium"
+
+
+@pytest.fixture(autouse=True)
+def disable_external(monkeypatch):
+    monkeypatch.setenv("FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED", "false")
+    post = Mock()
+    monkeypatch.setattr(reference_service.httpx, "post", post)
+    yield
+    post.assert_not_called()

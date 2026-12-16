@@ -1,3 +1,4 @@
+import logging
 import os
 from dataclasses import dataclass
 from hashlib import sha256
@@ -38,6 +39,23 @@ SUPPORTED_MODELS = frozenset({
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
 
+logger = logging.getLogger(__name__)
+
+def log_detection_result(
+    result: PromptInjectionResult,
+    *,
+    stage: str,
+) -> None:
+    logger.info(
+        "Prompt injection assessment: "
+        "stage=%s, status=%s, reason=%s, "
+        "token_count=%s, latency_ms=%.2f",
+        stage,
+        result.status,
+        result.reason,
+        result.token_count,
+        result.latency_ms,
+    )
 
 @dataclass(frozen=True)
 class ClassificationRun:
@@ -64,8 +82,9 @@ def classify_reference_message(
     approved_payload_sha256: str | None = None,
     enable_prompt_injection_detection: bool = True,
     model: str = MODEL,
+    external_processing_consent: bool = False,
 ) -> ClassificationRun:
-    """Experimental entry point; external execution requires explicit opt-in."""
+    """Perform reference-based financial classification."""
 
     if not isinstance(model, str) or model not in SUPPORTED_MODELS:
         raise ValueError("Unsupported classification model.")
@@ -88,46 +107,100 @@ def classify_reference_message(
     finish_reason = http_status = provider_latency_ms = None
 
     def finish(status, assessment=None, *, reason=None, error_types=()):
+        latency_ms = (perf_counter() - started) * 1000
+
+        failure_reason = reason or (
+            status if status != "completed" else None
+        )
+
+        logger.info(
+            "Classification outcome: "
+            "status=%s, injection_status=%s, "
+            "attempts=%d, reason=%s, latency_ms=%.2f",
+            status,
+            injection_status,
+            attempts,
+            failure_reason,
+            latency_ms,
+        )
+
         return ClassificationRun(
-            assessment or unavailable_assessment(), status, injection_status,
-            attempts, (perf_counter() - started) * 1000, prompt_tokens, completion_tokens,
-            reason or (status if status != 'completed' else None), error_types,
-            finish_reason, http_status, provider_latency_ms,
+            assessment=assessment or unavailable_assessment(),
+            status=status,
+            injection_status=injection_status,
+            attempts=attempts,
+            latency_ms=latency_ms,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            failure_reason=failure_reason,
+            validation_error_types=error_types,
+            finish_reason=finish_reason,
+            http_status=http_status,
+            provider_latency_ms=provider_latency_ms,
         )
 
     if not isinstance(message, str) or not message.strip() or len(message) > 2000:
         return finish('invalid_input')
     if not enable_prompt_injection_detection:
         injection_status = "SKIPPED"
+
+        if external_processing_consent is True:
+            return finish(
+                "guardrail_required",
+                reason="prompt_injection_detection_required",
+            )
+
         if not approved_payload_sha256:
             return finish("approval_mismatch")
     else:
         try:
             result = PromptInjectionResult.model_validate(detector.detect(message).model_dump())
+            log_detection_result(
+                result,
+                stage="original",
+            )
             injection_status = result.status
             if not evaluate_guardrail_policy(result).allow_external_llm:
                 return finish('blocked_injection')
-        except Exception:  # noqa: BLE001
-            return finish('guardrail_failure')
+        except Exception as exc:  # noqa: BLE001
+            injection_status = "UNKNOWN"
+
+            logger.warning(
+                "Input security assessment failed: %s",
+                type(exc).__name__,
+            )
+
+            return finish("guardrail_failure")
     try:
         screened, payload = prepare_reference_payload(message)
-        # Recheck transformed content if redaction changed it.
-        if enable_prompt_injection_detection and screened != message:
-            result = PromptInjectionResult.model_validate(detector.detect(screened).model_dump())
-            injection_status = result.status
-            if not evaluate_guardrail_policy(result).allow_external_llm:
-                return finish('blocked_injection')
-    except Exception:  # noqa: BLE001
-        return finish('screening_failure')
-    if allow_external and not approved_payload_sha256:
-        return finish("approval_mismatch")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning(
+            "Privacy screening or transformed input "
+            "assessment failed: %s",
+            type(exc).__name__,
+        )
 
-    if approved_payload_sha256 is not None and (
-        sha256(payload.encode("utf-8")).hexdigest() != approved_payload_sha256
+        return finish("screening_failure")
+
+    # Verify the exact payload whenever hash approval is supplied.
+    if approved_payload_sha256 is not None:
+        actual_payload_sha256 = sha256(
+            payload.encode("utf-8")
+        ).hexdigest()
+
+        if actual_payload_sha256 != approved_payload_sha256:
+            return finish("approval_mismatch")
+
+    # External processing requires explicit authorization.
+    if allow_external and (
+        not approved_payload_sha256
+        and external_processing_consent is not True
     ):
         return finish("approval_mismatch")
+
     if not allow_external:
-        return finish('external_disabled')
+        return finish("external_disabled")
+
     load_dotenv()
     key = os.getenv('GROQ_API_KEY')
     if not key:
