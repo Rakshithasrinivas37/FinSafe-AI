@@ -1,4 +1,3 @@
-
 import json
 from unittest.mock import Mock
 
@@ -355,9 +354,10 @@ def test_outgoing_payload_excludes_sensitive_data(
     monkeypatch,
     mock_detector
 ):
+    monkeypatch.setenv("FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED", "true")
     captured = {}
 
-    def fake_post(url, *, headers, json, timeout):
+    def fake_post(url, *, headers, json, timeout, follow_redirects=False):
         captured["payload"] = json
 
         return create_provider_response(
@@ -372,6 +372,7 @@ def test_outgoing_payload_excludes_sensitive_data(
 
     result = message_service.analyze_message(
         MessageAnalysisRequest(
+        external_processing_consent=True,
             message=(
                 "Transfer $500 immediately. "
                 "Send your OTP 654321. "
@@ -401,14 +402,12 @@ def test_outgoing_payload_excludes_sensitive_data(
 
     assert "transaction_request" in serialized
     assert "sensitive_information_request" in serialized
-    assert "url_shortener" in serialized
-    assert "evidence_id" in serialized
+    assert "evidence_candidates" in serialized
 
-    assert result.status == "completed"
+    assert result.status == "partial"
 
-    assert result.analysis == (
-        result.risk_assessment.explanation
-    )
+    assert result.financial_classification.risk_level == "unknown"
+
 
 
 
@@ -707,7 +706,9 @@ def test_pipeline_fallback_after_retry_exhaustion(
         mocked_post,
     )
 
+    monkeypatch.setenv("FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED", "true")
     request = MessageAnalysisRequest(
+        external_processing_consent=True,
         message="Send your OTP immediately.",
         jurisdiction="Singapore",
     )
@@ -717,12 +718,7 @@ def test_pipeline_fallback_after_retry_exhaustion(
     assert mocked_post.call_count == 3
     assert mocked_sleep.call_count == 2
 
-    assert result.status == "completed"
+    assert result.status == "partial"
     assert result.risk_assessment.risk_level == "high"
 
-    assert (
-        result.analysis
-        == result.risk_assessment.explanation
-    )
-
-
+    assert result.financial_classification.risk_level == "unknown"

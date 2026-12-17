@@ -27,3 +27,18 @@ def mock_detector():
     )
 
     return detector
+
+
+@pytest.fixture
+def semantic_provider(monkeypatch):
+    import json
+
+    import httpx
+
+    from backend.app.services import reference_classification_service as service
+    monkeypatch.setenv("FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED", "true")
+    monkeypatch.setenv("GROQ_API_KEY", "synthetic-test-key")
+    content = {"classification": "suspicious", "risk_level": "medium", "scam_types": ["unknown"], "indicators": [{"category": "urgency", "evidence_ids": ["E001"], "explanation": "Synthetic test assessment."}], "summary": "Synthetic assessment.", "recommended_actions": ["Verify independently."], "limitations": ["Synthetic test response."]}
+    post = Mock(return_value=httpx.Response(200, request=httpx.Request("POST", service.URL), json={"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(content)}}]}))
+    monkeypatch.setattr(service.httpx, "post", post)
+    return post

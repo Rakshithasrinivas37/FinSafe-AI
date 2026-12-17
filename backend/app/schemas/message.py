@@ -1,5 +1,8 @@
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, StrictBool, field_validator
 
+from backend.app.schemas.financial_classification import (
+    FinancialClassification,
+)
 from backend.app.schemas.indicators import DetectedIndicator
 from backend.app.schemas.risk import RiskAssessment
 from backend.app.schemas.url_detection import URLDetectionResult
@@ -16,6 +19,14 @@ class MessageAnalysisRequest(BaseModel):
     jurisdiction: str | None = Field(
         default=None,
         description="Optional jursidiction or Country code"
+    )
+
+    external_processing_consent: StrictBool = Field(
+        default=False,
+        description=(
+            "Consent to send privacy-screened message "
+            "content to an external AI provider."
+        ),
     )
 
     @field_validator("message")
@@ -44,3 +55,7 @@ class MessageAnalysisResponse(BaseModel):
         default_factory=list,
         exclude=True,
     )
+
+    classification_status: str
+
+    financial_classification: FinancialClassification

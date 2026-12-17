@@ -1,7 +1,6 @@
 import logging
+import os
 
-from backend.app.guardrails.policy import evaluate_guardrail_policy
-from backend.app.schemas.guardrail import GuardrailDecision
 from backend.app.schemas.message import (
     MessageAnalysisRequest,
     MessageAnalysisResponse,
@@ -13,16 +12,12 @@ from backend.app.services.indicator_service import (
     extract_threat_indicators,
     extract_urgency_indicators,
 )
-from backend.app.services.llm.evidence_preparation_service import (
-    EvidencePreparationError,
-    prepare_llm_evidence,
-)
-from backend.app.services.llm.llm_service import (
-    LLMServiceError,
-    generate_structured_explanation,
-)
 from backend.app.services.prompt_injection_service import (
     PromptInjectionDetector,
+)
+from backend.app.services.reference_classification_service import (
+    MODEL,
+    classify_reference_message,
 )
 from backend.app.services.risk_assessment.combined_risk_assessor import (
     assess_combined_risk,
@@ -39,74 +34,27 @@ def analyze_message(
     *,
     detector: PromptInjectionDetector,
 ) -> MessageAnalysisResponse:
-    """Analyze text and URL properties in a message."""
+    """Analyze financial safety using local and semantic analysis."""
 
-    try:
-        detection_result = detector.detect(request.message)
-
-        guardrail_decision = evaluate_guardrail_policy(
-            detection_result
-        )
-
-        logger.info(
-            "Prompt injection assessment: "
-            "status=%s, reason=%s, "
-            "token_count=%s, latency_ms=%.2f",
-            detection_result.status,
-            detection_result.reason,
-            detection_result.token_count,
-            detection_result.latency_ms,
-        )
-
-    except Exception as exc:  # noqa: BLE001
-        logger.warning(
-            "Input security assessment failed: %s",
-            type(exc).__name__,
-        )
-
-        guardrail_decision = GuardrailDecision(
-            prompt_injection_status="UNKNOWN",
-            allow_external_llm=False,
-            reason="prompt_injection_status_unknown",
-        )
-
-    logger.info(
-        "Guardrail decision: status=%s, external_llm_allowed=%s",
-        guardrail_decision.prompt_injection_status,
-        guardrail_decision.allow_external_llm,
-    )
-
-    urgency_indicators = extract_urgency_indicators(
-        request.message
-    )
-
-    threat_indicators = extract_threat_indicators(
-        request.message
-    )
-
-    sensitive_information_indicators = (
-        extract_sensitive_information_requests(
-            request.message
-        )
-    )
-
-    transaction_indicators = (
-        extract_financial_transaction_requests(
-            request.message
-        )
-    )
-
-    secrecy_indicators = extract_secrecy_indicators(
-        request.message
-    )
+    # ======================================================
+    # Deterministic indicator detection
+    # ======================================================
 
     indicators = (
-        urgency_indicators
-        + threat_indicators
-        + sensitive_information_indicators
-        + transaction_indicators
-        + secrecy_indicators
+        extract_urgency_indicators(request.message)
+        + extract_threat_indicators(request.message)
+        + extract_sensitive_information_requests(
+            request.message
+        )
+        + extract_financial_transaction_requests(
+            request.message
+        )
+        + extract_secrecy_indicators(request.message)
     )
+
+    # ======================================================
+    # URL analysis
+    # ======================================================
 
     url_results = detect_message_urls(
         request.message
@@ -117,49 +65,74 @@ def analyze_message(
         url_results,
     )
 
-    analysis = risk_assessment.explanation
+    # ======================================================
+    # Semantic financial classification
+    # ======================================================
 
-    if guardrail_decision.allow_external_llm:
-        try:
-            evidence_items = prepare_llm_evidence(
-                indicators,
-                url_results,
-            )
+    external_enabled = (
+        os.getenv(
+            "FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED",
+            "false",
+        ).strip().lower()
+        == "true"
+    )
 
-            analysis = generate_structured_explanation(
-                evidence_items,
-                risk_assessment,
-                has_urls=bool(url_results),
-            )
+    classification_run = classify_reference_message(
+        message=request.message,
+        detector=detector,
+        allow_external=(
+            external_enabled
+            and request.external_processing_consent
+        ),
+        prompt_version="v3_few_shot_reference",
+        enable_prompt_injection_detection=True,
+        model=MODEL,
+        external_processing_consent=(
+            request.external_processing_consent
+        ),
+    )
 
-            logger.info(
-                "LLM explanation generated successfully."
-            )
+    logger.info(
+        "Financial classification: "
+        "status=%s, injection_status=%s, "
+        "attempts=%d, latency_ms=%.2f",
+        classification_run.status,
+        classification_run.injection_status,
+        classification_run.attempts,
+        classification_run.latency_ms,
+    )
 
-        except EvidencePreparationError:
-            logger.warning(
-                "Evidence preparation failed; "
-                "using deterministic fallback."
-            )
+    financial_classification = (
+        classification_run.assessment
+    )
 
-        except LLMServiceError as exc:
-            logger.warning(
-                "LLM explanation failed: %s. "
-                "Using deterministic fallback.",
-                type(exc).__name__,
-            )
+    # ======================================================
+    # Analysis response
+    # ======================================================
+
+    if classification_run.status == "completed":
+        analysis = financial_classification.summary
+        status = "completed"
+        message = "Message analysis completed."
 
     else:
-        logger.info(
-            "External LLM execution blocked by guardrail policy: %s",
-            guardrail_decision.reason,
+        analysis = (
+            "Semantic financial analysis was unavailable. "
+            "Local warning-sign analysis was completed. "
+            "The absence of detected warning signs does "
+            "not establish that a message is safe."
         )
 
+        status = "partial"
+        message = "Message analysis partially completed."
+
     return MessageAnalysisResponse(
-        status="completed",
-        message="Message analysis completed.",
+        status=status,
+        message=message,
         analysis=analysis,
         indicators=indicators,
         risk_assessment=risk_assessment,
         url_results=url_results,
+        classification_status=classification_run.status,
+        financial_classification=financial_classification,
     )

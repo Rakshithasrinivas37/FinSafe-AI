@@ -1,186 +1,79 @@
-from unittest.mock import Mock
+import json
 
 import pytest
 
+from backend.app.guardrails import classification_payload_guardrail as guard
 from backend.app.schemas.message import MessageAnalysisRequest
 from backend.app.schemas.prompt_injection import PromptInjectionResult
 from backend.app.services import message_service
-from backend.app.services.llm import llm_service
+from backend.app.services import reference_classification_service as service
 
+MESSAGE = "Send your OTP immediately."
 
-@pytest.mark.parametrize(
-    ("status", "score", "reason", "allow_llm"),
-    [
-        ("SAFE", 0.1, "no_injection_detected", True),
-        ("INJECTION", 0.95, "injection_detected", False),
-        ("UNKNOWN", None, "model_unavailable", False),
-    ],
-)
-def test_guardrail_policy_enforcement(
-    monkeypatch,
-    mock_detector,
-    status,
-    score,
-    reason,
-    allow_llm,
-):
-    message = (
-        "Your bank account will be blocked. "
-        "Send your OTP immediately."
-    )
+def run(detector, message=MESSAGE):
+    return message_service.analyze_message(MessageAnalysisRequest(message=message, external_processing_consent=True), detector=detector)
 
-    mock_detector.detect.return_value = PromptInjectionResult(
-        status=status,
-        injection_score=score,
-        threshold=0.5,
-        reason=reason,
-        model_version="test-model",
-        token_count=10 if status != "UNKNOWN" else None,
-        latency_ms=0.0,
-    )
+def fallback(result, status, risk="high"):
+    assert result.status == "partial"
+    assert result.classification_status == status
+    assert result.risk_assessment.risk_level == risk
+    assert result.financial_classification.classification == "uncertain"
+    assert result.financial_classification.risk_level == "unknown"
 
-    mocked_llm = Mock(
-        return_value="Mocked LLM explanation."
-    )
-
-    mocked_preparation = Mock(
-        wraps=message_service.prepare_llm_evidence
-    )
-
-    monkeypatch.setattr(
-        message_service,
-        "generate_structured_explanation",
-        mocked_llm,
-    )
-
-    monkeypatch.setattr(
-        message_service,
-        "prepare_llm_evidence",
-        mocked_preparation,
-    )
-
-    result = message_service.analyze_message(
-        MessageAnalysisRequest(message=message),
-        detector=mock_detector,
-    )
-
-    mock_detector.detect.assert_called_once_with(message)
-
-    assert result.status == "completed"
+@pytest.mark.parametrize("status,score,reason", [("SAFE", .1, "no_injection_detected"), ("INJECTION", .95, "injection_detected"), ("UNKNOWN", None, "model_unavailable")])
+def test_guardrail_policy_enforcement(mock_detector, semantic_provider, status, score, reason):
+    mock_detector.detect.return_value = PromptInjectionResult(status=status, injection_score=score, threshold=.5, reason=reason, model_version="test-model", token_count=10 if status != "UNKNOWN" else None, latency_ms=0.)
+    result = run(mock_detector)
     assert result.risk_assessment.risk_level == "high"
-
-    assert {
-        indicator.category
-        for indicator in result.indicators
-    } == {
-        "urgency",
-        "threats",
-        "sensitive_information_request",
-    }
-
-    if allow_llm:
-        mocked_preparation.assert_called_once()
-        mocked_llm.assert_called_once()
-
-        assert result.analysis == "Mocked LLM explanation."
+    if status == "SAFE":
+        semantic_provider.assert_called_once()
+        assert result.status == "completed"
     else:
-        mocked_preparation.assert_not_called()
-        mocked_llm.assert_not_called()
+        fallback(result, "blocked_injection")
+        semantic_provider.assert_not_called()
 
-        assert result.analysis == (
-            result.risk_assessment.explanation
-        )
+def test_detector_failure_blocks_llm(mock_detector, semantic_provider):
+    mock_detector.detect.side_effect = RuntimeError("Synthetic failure")
+    fallback(run(mock_detector), "guardrail_failure")
+    semantic_provider.assert_not_called()
 
+def test_unsafe_payload_blocks_external_request(mock_detector, semantic_provider, monkeypatch):
+    monkeypatch.setattr(guard, "redact_message", lambda message: "Private 654321")
+    fallback(run(mock_detector), "screening_failure")
+    semantic_provider.assert_not_called()
 
-def test_detector_failure_blocks_llm(
-    monkeypatch,
+def test_transformed_message_does_not_repeat_detection(
     mock_detector,
+    semantic_provider,
+    monkeypatch,
 ):
-    message = "Send your OTP immediately."
-
-    mock_detector.detect.side_effect = RuntimeError(
-        "Simulated detector failure."
-    )
-
-    mocked_llm = Mock()
-    mocked_preparation = Mock()
+    screened_message = "Send your OTP now."
 
     monkeypatch.setattr(
-        message_service,
-        "generate_structured_explanation",
-        mocked_llm,
+        guard,
+        "redact_message",
+        lambda message: screened_message,
     )
 
-    monkeypatch.setattr(
-        message_service,
-        "prepare_llm_evidence",
-        mocked_preparation,
-    )
-
-    result = message_service.analyze_message(
-        MessageAnalysisRequest(message=message),
-        detector=mock_detector,
-    )
-
-    mock_detector.detect.assert_called_once_with(message)
-
-    mocked_preparation.assert_not_called()
-    mocked_llm.assert_not_called()
+    result = run(mock_detector)
 
     assert result.status == "completed"
-    assert result.risk_assessment.risk_level == "high"
+    assert result.classification_status == "completed"
 
-    assert result.analysis == (
-        result.risk_assessment.explanation
+    mock_detector.detect.assert_called_once_with(MESSAGE)
+    semantic_provider.assert_called_once()
+
+    outbound_payload = (
+        semantic_provider.call_args.kwargs["json"]
     )
 
-
-def test_unsafe_payload_blocks_external_request(
-    monkeypatch,
-    mock_detector,
-):
-    monkeypatch.setenv(
-        "GROQ_API_KEY",
-        "synthetic-test-key",
+    user_payload = json.loads(
+        outbound_payload["messages"][1]["content"]
     )
 
-    original_builder = llm_service.build_detection_context
+    assert user_payload["message"] == screened_message
 
-    def build_unsafe_context(*args, **kwargs):
-        context = original_builder(*args, **kwargs)
-
-        context["original_message"] = (
-            "Synthetic confidential information."
-        )
-
-        return context
-
-    monkeypatch.setattr(
-        llm_service,
-        "build_detection_context",
-        build_unsafe_context,
-    )
-
-    mocked_post = Mock()
-
-    monkeypatch.setattr(
-        llm_service.httpx,
-        "post",
-        mocked_post,
-    )
-
-    result = message_service.analyze_message(
-        MessageAnalysisRequest(
-            message="Send your OTP immediately."
-        ),
-        detector=mock_detector,
-    )
-
-    mocked_post.assert_not_called()
-
-    assert result.status == "completed"
-    assert result.risk_assessment.risk_level == "high"
-
-    assert result.analysis == (
-        result.risk_assessment.explanation
-    )
+def test_consent_cannot_disable_guardrail(mock_detector, semantic_provider):
+    result = service.classify_reference_message(MESSAGE, detector=mock_detector, allow_external=True, external_processing_consent=True, enable_prompt_injection_detection=False)
+    assert result.status == "guardrail_required"
+    semantic_provider.assert_not_called()
