@@ -14,9 +14,14 @@ MAX_PAYLOAD_BYTES = 65536
 
 def prepare_reference_payload(
     message: str,
+    *,
+    context_aware: bool = False,
 ) -> tuple[str, str]:
 
-    screened, _ = prepare_classification_payload(message)
+    screened, _ = prepare_classification_payload(
+        message,
+        context_aware=context_aware,
+    )
 
     candidates = generate_evidence_candidates(screened)
 
