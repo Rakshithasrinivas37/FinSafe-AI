@@ -90,6 +90,31 @@ jobs:
       run: |
         python -m ruff check .
 
+    - name: Provision atomic approval manifest
+      env:
+        APPROVAL_MANIFEST: ${{ secrets.FINSAFE_ATOMIC_APPROVAL_MANIFEST }}
+      run: |
+        if [ -z "$APPROVAL_MANIFEST" ]; then
+          echo "::error::Required approval manifest is unavailable."
+          exit 1
+        fi
+
+        umask 077
+
+        mkdir -p backend/data/knowledge_base
+
+        printf '%s' "$APPROVAL_MANIFEST" \
+          > backend/data/knowledge_base/atomic_action_approval_v1.json
+
+        python - <<'PY'
+        from backend.app.services.retrieval.atomic_approval_service import (
+            load_approval_manifest,
+        )
+
+        load_approval_manifest()
+        print("Approval manifest integrity verified.")
+        PY
+
     - name: Run unit tests
       env:
         HF_HUB_OFFLINE: "1"

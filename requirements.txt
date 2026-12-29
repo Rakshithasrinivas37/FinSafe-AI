@@ -30,3 +30,6 @@ tokenizers==0.20.3
 # Testing and code quality
 pytest==9.2.0
 ruff==0.17.7
+
+# RAG and vector database
+qdrant-client==1.14.3

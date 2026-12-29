@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request
 from backend.app.schemas.message import MessageAnalysisRequest, MessageAnalysisResponse
 from backend.app.services.message_service import analyze_message
 from backend.app.services.prompt_injection_service import PromptInjectionDetector
+from backend.app.services.retrieval.guidance_runtime import GuidanceRuntime
 
 logging.basicConfig(
     level=logging.INFO,
@@ -22,9 +23,14 @@ async def lifespan(app: FastAPI):
         PromptInjectionDetector()
     )
 
+    runtime = GuidanceRuntime.from_environment()
+    app.state.grounded_guidance_runtime = runtime
     try:
+        runtime.start()
         yield
     finally:
+        runtime.close()
+        del app.state.grounded_guidance_runtime
         del app.state.prompt_injection_detector
 
 app = FastAPI(lifespan=lifespan)
@@ -46,6 +52,8 @@ async def health_check(request: Request):
         None,
     )
 
+    runtime = getattr(request.app.state, "grounded_guidance_runtime", None)
+
     detector_ready = (
         detector is not None
         and detector.is_ready is True
@@ -60,6 +68,7 @@ async def health_check(request: Request):
             "prompt_injection_detector": (
                 "ready" if detector_ready else "unavailable"
             ),
+            "grounded_guidance": runtime.status if runtime is not None else "disabled",
         },
     }
 
@@ -82,6 +91,15 @@ def analyse_user_message(
     http_request: Request,
 ):
     detector = http_request.app.state.prompt_injection_detector
+
+    runtime = getattr(http_request.app.state, "grounded_guidance_runtime", None)
+
+    if runtime is not None and runtime.enabled:
+        return analyze_message(
+            request,
+            detector=detector,
+            guidance_runtime=runtime,
+        )
 
     return analyze_message(
         request,
