@@ -78,3 +78,32 @@ backend/data/training/prompt_injection/**/*.safetensors
 backend/data/evaluation/real_world/raw/
 backend/data/evaluation/real_world/processed/
 backend/evaluation/results/real_world/
+
+# Generated Qdrant runtime storage
+/backend/data/knowledge_base/index/qdrant/
+
+# Local privacy evaluation outputs - pending publication review
+/backend/evaluation/results/privacy/
+
+# Temporary review and diagnostic files
+/*_review.txt
+/context_aware_redaction_interfaces.txt
+/finsafe_existing_constraints.txt
+*.bak
+
+# Local knowledge base artifacts
+/backend/data/knowledge_base/
+
+# Local evaluation scripts and artifacts
+/backend/evaluation/
+/backend/data/evaluation/
+/backend/data/training/prompt_injection/v4_financial_hard_negative_experiment/
+
+# Local evaluation-dependent tests
+/backend/tests/test_groundedness_nli.py
+/backend/tests/test_evaluate_retrieval.py
+/backend/tests/test_deterministic_atomic_guidance.py
+/backend/tests/test_atomic_generative_guidance_service.py
+/backend/tests/test_claim_groundedness.py
+/backend/tests/test_generative_guidance_service.py
+/backend/tests/test_atomic_catalog_nli.py

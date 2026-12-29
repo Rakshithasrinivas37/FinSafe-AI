@@ -19,6 +19,7 @@ from backend.app.services.reference_classification_service import (
     MODEL,
     classify_reference_message,
 )
+from backend.app.services.retrieval.guidance_runtime import GuidanceRuntime
 from backend.app.services.risk_assessment.combined_risk_assessor import (
     assess_combined_risk,
 )
@@ -28,11 +29,31 @@ from backend.app.services.url_analysis.url_detection_service import (
 
 logger = logging.getLogger(__name__)
 
+CLASSIFICATION_PROMPT_ENV = "FINSAFE_CLASSIFICATION_PROMPT_VERSION"
+DEFAULT_CLASSIFICATION_PROMPT = "v3_few_shot_reference"
+LIVE_CLASSIFICATION_PROMPTS = frozenset({
+    DEFAULT_CLASSIFICATION_PROMPT,
+    "v4_multilabel_reference",
+})
+
+
+def resolve_classification_prompt_version() -> str | None:
+    """Allow only evaluated runtime prompt versions; invalid config is disabled."""
+    version = os.getenv(
+        CLASSIFICATION_PROMPT_ENV, DEFAULT_CLASSIFICATION_PROMPT,
+    ).strip()
+    if version not in LIVE_CLASSIFICATION_PROMPTS:
+        # Do not log arbitrary environment variable content.
+        logger.warning("Invalid classification prompt configuration; external classification disabled.")
+        return None
+    return version
+
 
 def analyze_message(
     request: MessageAnalysisRequest,
     *,
     detector: PromptInjectionDetector,
+    guidance_runtime: GuidanceRuntime | None = None,
 ) -> MessageAnalysisResponse:
     """Analyze financial safety using local and semantic analysis."""
 
@@ -77,6 +98,12 @@ def analyze_message(
         == "true"
     )
 
+    prompt_version = resolve_classification_prompt_version()
+    if prompt_version is None:
+        # Preserve local analysis and guardrail behaviour, but never send a
+        # provider request or route guidance on an invalid configuration.
+        external_enabled = False
+
     classification_run = classify_reference_message(
         message=request.message,
         detector=detector,
@@ -84,7 +111,7 @@ def analyze_message(
             external_enabled
             and request.external_processing_consent
         ),
-        prompt_version="v3_few_shot_reference",
+        prompt_version=prompt_version or DEFAULT_CLASSIFICATION_PROMPT,
         enable_prompt_injection_detection=True,
         model=MODEL,
         external_processing_consent=(
@@ -94,8 +121,9 @@ def analyze_message(
 
     logger.info(
         "Financial classification: "
-        "status=%s, injection_status=%s, "
+        "prompt_version=%s, status=%s, injection_status=%s, "
         "attempts=%d, latency_ms=%.2f",
+        prompt_version or "invalid_configuration",
         classification_run.status,
         classification_run.injection_status,
         classification_run.attempts,
@@ -105,6 +133,32 @@ def analyze_message(
     financial_classification = (
         classification_run.assessment
     )
+
+    # ======================================================
+    # Optional source-grounded guidance (local, labels only)
+    # ======================================================
+
+    grounded_guidance = None
+    if guidance_runtime is not None:
+        guidance_status = (
+            classification_run.status
+            if external_enabled and request.external_processing_consent
+            else "external_disabled"
+        )
+        grounded_guidance = guidance_runtime.guide(
+            classification=financial_classification.classification,
+            scam_types=financial_classification.scam_types,
+            classification_status=guidance_status,
+            injection_status=classification_run.injection_status,
+            jurisdiction=request.jurisdiction,
+        )
+        if grounded_guidance is not None:
+            logger.info(
+                "Grounded guidance: status=%s, reason=%s, citations=%d",
+                grounded_guidance.status,
+                grounded_guidance.reason,
+                len(grounded_guidance.citations),
+            )
 
     # ======================================================
     # Analysis response
@@ -135,4 +189,5 @@ def analyze_message(
         url_results=url_results,
         classification_status=classification_run.status,
         financial_classification=financial_classification,
+        grounded_guidance=grounded_guidance,
     )

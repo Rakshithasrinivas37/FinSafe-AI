@@ -1,3 +1,7 @@
+import hashlib
+import json
+import re
+
 import requests
 import streamlit as st
 
@@ -42,6 +46,62 @@ CLASSIFICATION_STATUS_MESSAGES = {
     "invalid_response": (
         "The AI response did not pass validation."
     ),
+}
+
+
+# Pilot citation allowlist. Only these exact source/title/publisher/URL
+# combinations can become clickable links. Update when the curated
+# knowledge base and its reviewed action catalog are extended.
+SCAMSHIELD_GUIDANCE_URL = (
+    "https://www.scamshield.gov.sg/i-want-protection-from-scams/"
+    "learn-to-recognise-scams/"
+)
+GUIDANCE_SOURCES = {
+    "SG-001": (
+        "Phishing Scams",
+        "ScamShield",
+        f"{SCAMSHIELD_GUIDANCE_URL}phishing-scams/",
+    ),
+    "SG-002": (
+        "Job Scams",
+        "ScamShield",
+        f"{SCAMSHIELD_GUIDANCE_URL}job-scams/",
+    ),
+    "SG-004": (
+        "Government Officials Impersonation Scams",
+        "ScamShield",
+        f"{SCAMSHIELD_GUIDANCE_URL}government-officials-impersonation-scams/",
+    ),
+    "SG-005": (
+        "How to spot an investment scam",
+        "MoneySense",
+        "https://www.moneysense.gov.sg/how-to-spot-an-investment-scam/",
+    ),
+}
+
+LEGACY_GUIDANCE_METHOD = "extractive_curated_actions"
+ATOMIC_GUIDANCE_METHOD = "deterministic_approved_atomic_actions"
+ATOMIC_CATALOG_VERSION = "atomic_action_catalog_v1"
+
+GUIDANCE_UNAVAILABLE_MESSAGES = {
+    "unsupported_jurisdiction": (
+        "Source-backed guidance is currently available only for Singapore."
+    ),
+    "classification_unavailable": (
+        "Source-backed guidance requires a completed semantic assessment."
+    ),
+    "uncertain_classification": (
+        "The assessment is uncertain, so no topic-specific guidance was selected."
+    ),
+    "not_applicable": (
+        "No topic-specific guidance was selected for this assessment. "
+        "This does not establish that the message is safe."
+    ),
+    "no_supported_topic": (
+        "The current knowledge base does not cover the identified scam type."
+    ),
+    "validation_failed": "The retrieved guidance could not be validated.",
+    "retrieval_error": "The guidance service is temporarily unavailable.",
 }
 
 
@@ -242,6 +302,277 @@ def display_semantic_assessment(result):
         "independently verify the sender or establish "
         "that every AI interpretation is correct."
     )
+
+
+def nonempty_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def is_sha256(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def validate_atomic_action(recommendation, citation):
+    """Check the V1 wire binding; approval authority remains on the backend."""
+    action_id = recommendation["recommendation_id"]
+    source_id = citation["source_id"]
+    quote = recommendation.get("evidence_quote")
+    if (
+        re.fullmatch(re.escape(source_id) + r"-A[0-9]{2}", action_id) is None
+        or not nonempty_text(quote)
+        or quote not in citation["summary"]
+        or not is_sha256(recommendation.get("action_binding_sha256"))
+    ):
+        return False
+
+    binding = {
+        "catalog_version": ATOMIC_CATALOG_VERSION,
+        "action_id": action_id,
+        "source_id": source_id,
+        "source_sha256": citation["text_sha256"],
+        "canonical_action": recommendation["text"],
+        "evidence_quote": quote,
+    }
+    encoded = json.dumps(
+        binding, sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest() == recommendation["action_binding_sha256"]
+
+
+def validate_guidance_for_display(guidance):
+    """Check citation links and relationships before rendering any advice."""
+    if not isinstance(guidance, dict):
+        return False
+
+    method = guidance.get("generation_method", LEGACY_GUIDANCE_METHOD)
+    if method not in (LEGACY_GUIDANCE_METHOD, ATOMIC_GUIDANCE_METHOD):
+        return False
+    atomic = method == ATOMIC_GUIDANCE_METHOD
+    if atomic:
+        if (
+            guidance.get("human_content_approval_verified") is not True
+            or not is_sha256(guidance.get("approval_manifest_sha256"))
+            or guidance.get("production_approved") is not False
+            or guidance.get("live_source_verification_performed") is not False
+            or guidance.get("external_llm_called_by_service") is not False
+        ):
+            return False
+    elif (
+        guidance.get("human_content_approval_verified") is not None
+        or guidance.get("approval_manifest_sha256") is not None
+    ):
+        # Do not silently interpret a damaged atomic response as legacy advice.
+        return False
+
+    if guidance.get("jurisdiction") != "Singapore":
+        return False
+
+    status = guidance.get("status")
+    if status not in ("available", "partial"):
+        return False
+
+    expected_reason = (
+        "matched_topics" if status == "available" else "partial_route"
+    )
+    if guidance.get("reason") != expected_reason:
+        return False
+
+    unmapped = guidance.get("unmapped_scam_types")
+    if not isinstance(unmapped, list) or not all(
+        nonempty_text(item) for item in unmapped
+    ):
+        return False
+    if bool(unmapped) != (status == "partial"):
+        return False
+
+    recommendations = guidance.get("recommendations")
+    citations = guidance.get("citations")
+
+    if not isinstance(recommendations, list) or not recommendations:
+        return False
+    if not isinstance(citations, list) or not citations:
+        return False
+
+    sources = {}
+    for citation in citations:
+        if not isinstance(citation, dict):
+            return False
+
+        source_id = citation.get("source_id")
+        if (
+            not isinstance(source_id, str)
+            or source_id not in GUIDANCE_SOURCES
+            or source_id in sources
+        ):
+            return False
+
+        metadata = (
+            citation.get("title"),
+            citation.get("publisher"),
+            citation.get("url"),
+        )
+        if metadata != GUIDANCE_SOURCES[source_id]:
+            return False
+
+        if (
+            citation.get("jurisdiction") != "Singapore"
+            or citation.get("content_kind") != "curated_paraphrase"
+            or not nonempty_text(citation.get("summary"))
+            or not nonempty_text(citation.get("reviewed_on"))
+        ):
+            return False
+
+        if atomic:
+            digest = hashlib.sha256(citation["summary"].encode("utf-8")).hexdigest()
+            if citation.get("text_sha256") != digest:
+                return False
+
+        sources[source_id] = citation
+
+    used_sources = set()
+    recommendation_ids = set()
+    for recommendation in recommendations:
+        if not isinstance(recommendation, dict):
+            return False
+
+        source_id = recommendation.get("source_id")
+        recommendation_id = recommendation.get("recommendation_id")
+        action = recommendation.get("text")
+
+        if (
+            not isinstance(source_id, str)
+            or source_id not in sources
+            or not nonempty_text(recommendation_id)
+            or recommendation_id in recommendation_ids
+            or not nonempty_text(action)
+        ):
+            return False
+
+        if atomic:
+            if not validate_atomic_action(recommendation, sources[source_id]):
+                return False
+        elif (
+            action not in sources[source_id]["summary"]
+            or "evidence_quote" in recommendation
+            or "action_binding_sha256" in recommendation
+        ):
+            return False
+
+        recommendation_ids.add(recommendation_id)
+        used_sources.add(source_id)
+
+    return used_sources == set(sources)
+
+
+def display_grounded_guidance(result, jurisdiction):
+    """Display optional local knowledge-base advice separately from the LLM."""
+    guidance = result.get("grounded_guidance")
+
+    # Older backends and disabled guidance return no guidance object.
+    if guidance is None:
+        return
+
+    st.subheader("Source-Backed Safety Guidance")
+
+    if not isinstance(guidance, dict):
+        st.warning("Source-backed guidance could not be validated.")
+        return
+
+    if guidance.get("status") == "unavailable":
+        reason = guidance.get("reason")
+        st.info(
+            GUIDANCE_UNAVAILABLE_MESSAGES.get(
+                reason if isinstance(reason, str) else "",
+                "No source-backed guidance is available for this result.",
+            )
+        )
+        return
+
+    assessment = result.get("financial_classification")
+    if (
+        jurisdiction != "Singapore"
+        or result.get("classification_status") != "completed"
+        or not isinstance(assessment, dict)
+        or assessment.get("classification") not in ("likely_scam", "suspicious")
+        or not validate_guidance_for_display(guidance)
+    ):
+        st.warning("Source-backed guidance could not be validated.")
+        return
+
+    st.caption(
+        "These actions come from FinSafe AI's curated Singapore "
+        "knowledge base, not from the AI-generated assessment. "
+        "They do not verify the sender or establish that the "
+        "message is fraudulent."
+    )
+
+    atomic = guidance.get("generation_method") == ATOMIC_GUIDANCE_METHOD
+    if atomic:
+        st.caption(
+            "Human-reviewed catalog actions (approval verified by the backend). "
+            "Content review does not verify this assessment or approve "
+            "the application for production use."
+        )
+
+    if guidance["status"] == "partial":
+        st.warning(
+            "Only some identified scam types are covered by the "
+            "current knowledge base."
+        )
+        st.text(
+            "Not covered: "
+            + ", ".join(
+                format_label(item) for item in guidance["unmapped_scam_types"]
+            )
+        )
+
+    st.markdown("**Recommended Safety Actions**")
+
+    sources = {citation["source_id"]: citation for citation in guidance["citations"]}
+    for index, recommendation in enumerate(
+        guidance["recommendations"], start=1
+    ):
+        if atomic:
+            citation = sources[recommendation["source_id"]]
+            with st.container(border=True):
+                st.text(f"{index}. {recommendation['text']}")
+                st.text(f"Source: {citation['title']} — {citation['publisher']}")
+                with st.expander(f"View supporting evidence (action {index})"):
+                    st.caption(
+                        "Excerpt from a curated paraphrase, not an official quotation."
+                    )
+                    st.text(recommendation["evidence_quote"])
+                st.link_button(
+                    f"Open official source for action {index}", citation["url"]
+                )
+        else:
+            st.text(f"{index}. {recommendation['text']}")
+            st.caption(f"Source: {recommendation['source_id']}")
+
+    st.subheader("Supporting Official Sources")
+    st.caption(
+        "Open the official pages to check the guidance independently. "
+        "The summaries below are curated paraphrases, not official "
+        "quotations. Live pages have not been rechecked by the service."
+    )
+
+    for citation in guidance["citations"]:
+        with st.container(border=True):
+            st.text(f"{citation['source_id']} — {citation['title']}")
+            st.text(
+                f"{citation['publisher']} | "
+                f"Reviewed: {citation['reviewed_on']}"
+            )
+
+            with st.expander("View curated source summary"):
+                st.text(citation["summary"])
+
+            if not atomic:
+                st.link_button(
+                    f"Open {citation['title']} (official site)",
+                    citation["url"],
+                )
 
 
 def display_rule_based_assessment(result):
@@ -490,6 +821,8 @@ if submitted:
                 display_semantic_assessment(result)
 
                 st.divider()
+
+                display_grounded_guidance(result, jurisdiction)
 
                 display_rule_based_assessment(result)
 

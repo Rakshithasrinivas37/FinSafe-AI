@@ -21,6 +21,9 @@ from backend.app.services.financial_classification_policy import (
 from backend.app.services.llm.few_shot_classification_prompts import (
     SYSTEM_PROMPT_FEW_SHOT_REFERENCE,
 )
+from backend.app.services.llm.multilabel_classification_prompts import (
+    SYSTEM_PROMPT_MULTILABEL_REFERENCE,
+)
 from backend.app.services.llm.reference_classification_prompts import (
     SYSTEM_PROMPT_REFERENCE,
 )
@@ -94,6 +97,9 @@ def classify_reference_message(
 
     elif prompt_version == "v3_few_shot_reference":
         system_prompt = SYSTEM_PROMPT_FEW_SHOT_REFERENCE
+
+    elif prompt_version == "v4_multilabel_reference":
+        system_prompt = SYSTEM_PROMPT_MULTILABEL_REFERENCE
 
     else:
         raise ValueError("Unsupported reference prompt version.")

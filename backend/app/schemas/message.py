@@ -1,8 +1,12 @@
+from typing import Annotated
+
 from pydantic import BaseModel, Field, StrictBool, field_validator
 
 from backend.app.schemas.financial_classification import (
     FinancialClassification,
 )
+from backend.app.schemas.deterministic_atomic_guidance import DeterministicAtomicGuidance
+from backend.app.schemas.grounded_guidance import GroundedGuidance
 from backend.app.schemas.indicators import DetectedIndicator
 from backend.app.schemas.risk import RiskAssessment
 from backend.app.schemas.url_detection import URLDetectionResult
@@ -59,3 +63,8 @@ class MessageAnalysisResponse(BaseModel):
     classification_status: str
 
     financial_classification: FinancialClassification
+
+    grounded_guidance: Annotated[
+        GroundedGuidance | DeterministicAtomicGuidance,
+        Field(discriminator="generation_method"),
+    ] | None = None
