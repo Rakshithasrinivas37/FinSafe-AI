@@ -6,7 +6,10 @@ from pydantic import model_validator
 from backend.app.schemas.atomic_approval import SHA256
 from backend.app.schemas.atomic_guidance import ActionID
 from backend.app.schemas.generated_guidance import EvidenceText, SourceID
-from backend.app.schemas.grounded_guidance import GroundedGuidance, GuidanceRecommendation
+from backend.app.schemas.grounded_guidance import (
+    GroundedGuidance,
+    GuidanceRecommendation,
+)
 
 
 class ApprovedAtomicRecommendation(GuidanceRecommendation):

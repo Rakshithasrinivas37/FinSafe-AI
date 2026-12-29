@@ -7,11 +7,11 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
+from backend.app.schemas.financial_classification import FinancialClassification
 from backend.app.services.message_service import (
     CLASSIFICATION_PROMPT_ENV,
     resolve_classification_prompt_version,
 )
-from backend.app.schemas.financial_classification import FinancialClassification
 
 CLASSIFICATION_PATH = "backend.app.services.message_service.classify_reference_message"
 DETECTOR_PATH = "backend.app.main.PromptInjectionDetector"

@@ -20,7 +20,9 @@ from backend.app.services.retrieval.atomic_approval_service import (
     load_approval_manifest,
     resolve_approved_candidates,
 )
-from backend.app.services.retrieval.generative_guidance_service import build_generation_context
+from backend.app.services.retrieval.generative_guidance_service import (
+    build_generation_context,
+)
 from backend.app.services.retrieval.grounded_guidance_service import LIMITATIONS
 
 logger = logging.getLogger(__name__)

@@ -14,7 +14,12 @@ from backend.app.services.retrieval.atomic_approval_service import (
 )
 from backend.app.services.retrieval.guidance_runtime import GuidanceRuntime
 from backend.tests.test_atomic_approval_service import baseline_for, reviewed_context
-from backend.tests.test_grounded_guidance_api import CLASSIFICATION_PATH, DETECTOR_PATH, post, run
+from backend.tests.test_grounded_guidance_api import (
+    CLASSIFICATION_PATH,
+    DETECTOR_PATH,
+    post,
+    run,
+)
 
 OPEN_PATH = "backend.app.services.retrieval.guidance_runtime.open_local_retriever"
 BASELINE_PATH = "backend.app.services.retrieval.guidance_runtime.generate_guidance"
@@ -118,9 +123,12 @@ class TestAtomicGuidanceAPI(TestCase):
             patch(OPEN_PATH, side_effect=open_fixture),
             patch(BASELINE_PATH, return_value=self.baseline),
             TestClient(app) as client,
+            patch(
+                REQUEST_APPROVAL_PATH,
+                side_effect=AtomicApprovalError("synthetic"),
+            ),
         ):
-            with patch(REQUEST_APPROVAL_PATH, side_effect=AtomicApprovalError("synthetic")):
-                response = post(client)
+            response = post(client)
         guidance = response.json()["grounded_guidance"]
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["status"], "completed")

@@ -76,9 +76,14 @@ class TestAtomicApprovalService(unittest.TestCase):
         self.assertEqual(self.load_temporary(self.data), self.manifest)
 
     def test_missing_manifest_fails_closed(self):
-        with tempfile.TemporaryDirectory() as directory:
-            with self.assertRaisesRegex(service.AtomicApprovalError, "approval_manifest_unavailable"):
-                service.load_approval_manifest(Path(directory) / "absent.json")
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            self.assertRaisesRegex(
+                service.AtomicApprovalError,
+                "approval_manifest_unavailable",
+            ),
+        ):
+            service.load_approval_manifest(Path(directory) / "absent.json")
 
     def test_changed_source_url_or_approval_status_breaks_pin(self):
         self.data["sources"][0]["url"] = "https://example.invalid"
@@ -168,11 +173,18 @@ class TestAtomicApprovalService(unittest.TestCase):
         ctx = reviewed_context("SG-002")
         baseline = baseline_for(ctx, self.manifest)
         for update in ({"jurisdiction": "India"}, {"status": "unavailable"}):
-            with self.subTest(update=update):
-                with self.assertRaisesRegex(service.AtomicApprovalError, "approval_baseline_unavailable"):
-                    service.resolve_approved_candidates(
-                        context=ctx, baseline=baseline.model_copy(update=update), manifest=self.manifest,
-                    )
+            with (
+                self.subTest(update=update),
+                self.assertRaisesRegex(
+                    service.AtomicApprovalError,
+                    "approval_baseline_unavailable",
+                ),
+            ):
+                service.resolve_approved_candidates(
+                    context=ctx,
+                    baseline=baseline.model_copy(update=update),
+                    manifest=self.manifest,
+                )
 
 
 if __name__ == "__main__":

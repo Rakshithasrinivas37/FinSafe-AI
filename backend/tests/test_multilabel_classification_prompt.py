@@ -1,10 +1,10 @@
 """Regression tests for the opt-in V4 prompt; no live provider calls."""
-from hashlib import sha256
 import os
-
-import httpx
+from hashlib import sha256
 from unittest import TestCase
 from unittest.mock import patch
+
+import httpx
 
 from backend.app.guardrails.reference_payload_guardrail import prepare_reference_payload
 from backend.app.services.llm.few_shot_classification_prompts import (
@@ -15,7 +15,9 @@ from backend.app.services.llm.multilabel_classification_prompts import (
     SYSTEM_PROMPT_MULTILABEL_REFERENCE,
     get_multilabel_prompt_sha256,
 )
-from backend.app.services.reference_classification_service import classify_reference_message
+from backend.app.services.reference_classification_service import (
+    classify_reference_message,
+)
 
 
 class TestMultilabelPrompt(TestCase):
