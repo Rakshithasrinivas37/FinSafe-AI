@@ -53,13 +53,17 @@ jobs:
           repo="ghcr.io/$owner/finsafe-$service"
           tag="$repo:$GITHUB_SHA"
           docker tag "finsafe-$service:0.2.0" "$tag"
-          docker push "$tag"
-          digest="$(docker image inspect "$tag" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep -F "$repo@" | head -n 1)"
+          push_log="$(mktemp)"
+          docker push --platform linux/amd64 "$tag" | tee "$push_log"
+          published_digest="$(awk '$2 == "digest:" {print $3}' "$push_log" | tail -n 1)"
+          rm -f "$push_log"
+          digest="$repo@$published_digest"
           [[ "$digest" =~ ^ghcr\.io/[a-z0-9-]+/finsafe-(backend|frontend)@sha256:[0-9a-f]{64}$ ]]
           printf '%s=%s\n' "$service" "$digest" >> "$GITHUB_OUTPUT"
         done
 
   deploy:
+    if: vars.AWS_DEPLOY_ENABLED == 'true'
     name: Deploy to EC2 using Systems Manager
     needs: publish
     runs-on: ubuntu-latest
