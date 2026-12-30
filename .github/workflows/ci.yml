@@ -1,6 +1,8 @@
 name: FinSafe AI - CI
 
 on:
+  workflow_dispatch:
+
   push:
     branches:
     - "**"
@@ -107,3 +109,13 @@ jobs:
         TRANSFORMERS_OFFLINE: "1"
       run: |
         python -m pytest backend/tests/ -v
+
+  cd:
+    name: Build, Publish and Deploy
+    needs: ci
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    uses: ./.github/workflows/cd.yml

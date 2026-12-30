@@ -1,20 +1,103 @@
-name: FinSafe AI - Deployment Placeholder
+name: FinSafe AI - EC2 Delivery
 
 on:
-  workflow_dispatch:
-
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
-  deployment-status:
-    name: Deployment Not Implemented
+  publish:
+    name: Build, Smoke Test and Publish Images
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      backend: ${{ steps.publish.outputs.backend }}
+      frontend: ${{ steps.publish.outputs.frontend }}
 
     steps:
-    - name: Report deployment status
+    - name: Checkout tested revision
+      uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+
+    - name: Build Linux amd64 containers
+      run: docker compose -f deployment/docker/compose.yaml build
+
+    - name: Start and smoke-test the full pipeline
       run: |
-        echo "::error::Deployment is not implemented."
-        echo "Containerization and cloud deployment are planned."
-        exit 1
+        docker compose -f deployment/docker/compose.yaml up -d --no-build --wait --wait-timeout 240
+        python3 deployment/container_smoke.py
+        curl --fail --silent --show-error http://127.0.0.1:8502/_stcore/health
+
+    - name: Stop integration containers
+      if: always()
+      run: docker compose -f deployment/docker/compose.yaml down
+
+    - name: Publish exactly the tested images
+      id: publish
+      env:
+        GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        set -euo pipefail
+        export DOCKER_CONFIG="$(mktemp -d)"
+        trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+        printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+        unset GHCR_TOKEN
+        owner="${GITHUB_REPOSITORY_OWNER,,}"
+        for service in backend frontend; do
+          repo="ghcr.io/$owner/finsafe-$service"
+          tag="$repo:$GITHUB_SHA"
+          docker tag "finsafe-$service:0.2.0" "$tag"
+          docker push "$tag"
+          digest="$(docker image inspect "$tag" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep -F "$repo@" | head -n 1)"
+          [[ "$digest" =~ ^ghcr\.io/[a-z0-9-]+/finsafe-(backend|frontend)@sha256:[0-9a-f]{64}$ ]]
+          printf '%s=%s\n' "$service" "$digest" >> "$GITHUB_OUTPUT"
+        done
+
+  deploy:
+    name: Deploy to EC2 using Systems Manager
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      group: finsafe-ec2-deployment
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+    - name: Checkout tested revision
+      uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+
+    - name: Reject superseded builds
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+        if [[ "$current" != "$GITHUB_SHA" ]]; then
+          echo "::error::This revision is no longer the main branch head. Deploy the current revision instead."
+          exit 1
+        fi
+
+    - name: Authenticate to AWS using OIDC
+      uses: aws-actions/configure-aws-credentials@v5
+      with:
+        role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        aws-region: ${{ vars.AWS_REGION }}
+        role-session-name: finsafe-${{ github.run_id }}
+        allowed-account-ids: '668867049482'
+
+    - name: Deploy and wait for verification
+      env:
+        EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+        FINSAFE_BACKEND_IMAGE: ${{ needs.publish.outputs.backend }}
+        FINSAFE_FRONTEND_IMAGE: ${{ needs.publish.outputs.frontend }}
+      run: python3 deployment/aws/send_deployment.py
