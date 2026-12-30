@@ -42,10 +42,11 @@ CLASSIFICATION_STATUS_MESSAGES = {
         "External processing authorization failed."
     ),
     "missing_api_key": (
-        "The AI provider is not configured."
+        "Enter your Groq API key in the sidebar to enable semantic analysis."
     ),
     "provider_failure": (
-        "The AI provider is temporarily unavailable."
+        "The AI provider request failed. Check your Groq API key, "
+        "usage limits, or try again later."
     ),
     "invalid_response": (
         "The AI response did not pass validation."
@@ -678,6 +679,15 @@ def display_assessment_disagreement(result):
         "unknown",
     )
 
+    if result.get("classification_status") != "completed":
+        if local_risk in ("medium", "high"):
+            st.warning(
+                "Local analysis detected financial warning signs. "
+                "Semantic analysis was not completed. "
+                "Treat the message cautiously and verify it independently."
+            )
+        return
+
     if (
         local_risk in ("medium", "high")
         and semantic_risk in ("low", "unknown")
@@ -709,10 +719,38 @@ def display_assessment_disagreement(result):
         )
 
 
+def clear_groq_api_key():
+    st.session_state["finsafe_groq_api_key"] = ""
+
+
 st.set_page_config(
     page_title="FinSafe AI",
     page_icon="🛡️",
     layout="centered",
+)
+
+st.sidebar.header("Configurations")
+raw_key = st.sidebar.text_input(
+    "Groq API Key",
+    type="password",
+    key="finsafe_groq_api_key",
+    max_chars=512,
+    placeholder="Enter your Groq API key",
+)
+groq_api_key = raw_key.strip() if isinstance(raw_key, str) else ""
+if groq_api_key:
+    st.sidebar.success("API key entered (not yet verified)")
+else:
+    st.sidebar.info("No API key configured. Local analysis is available.")
+st.sidebar.button(
+    "Clear API key",
+    on_click=clear_groq_api_key,
+    disabled=not bool(groq_api_key),
+)
+st.sidebar.markdown("[Get a Groq API key](https://console.groq.com/keys)")
+st.sidebar.caption(
+    "Your key is held in the current session, not saved to disk. "
+    "It is used only when you consent to external AI processing."
 )
 
 st.title("🛡️ FinSafe AI")
@@ -757,7 +795,7 @@ with st.form("message_analysis_form"):
         "Groq. If you consent, privacy-screened message "
         "content and supporting evidence may be sent "
         "to this external provider. Local rule-based "
-        "analysis remains available without consent."
+        "analysis remains available without consent or an API key."
     )
 
     external_processing_consent = st.checkbox(
@@ -781,6 +819,12 @@ if submitted:
             with st.spinner(
                 "Analysing your message..."
             ):
+                provider_credentials = {}
+                if external_processing_consent and groq_api_key:
+                    provider_credentials = {
+                        "headers": {"Authorization": f"Bearer {groq_api_key}"},
+                        "allow_redirects": False,
+                    }
                 response = requests.post(
                     API_URL,
                     json={
@@ -791,6 +835,7 @@ if submitted:
                         ),
                     },
                     timeout=REQUEST_TIMEOUT,
+                    **provider_credentials,
                 )
 
             if response.status_code == 200:

@@ -86,6 +86,8 @@ def classify_reference_message(
     enable_prompt_injection_detection: bool = True,
     model: str = MODEL,
     external_processing_consent: bool = False,
+    groq_api_key: str | None = None,
+    use_environment_key: bool = True,
 ) -> ClassificationRun:
     """Perform reference-based financial classification."""
 
@@ -207,8 +209,11 @@ def classify_reference_message(
     if not allow_external:
         return finish("external_disabled")
 
-    load_dotenv()
-    key = os.getenv('GROQ_API_KEY')
+    key = groq_api_key
+    if key is None and use_environment_key:
+        # Retained for direct, explicitly authorized evaluation callers only.
+        load_dotenv()
+        key = os.getenv("GROQ_API_KEY")
     if not key:
         return finish('missing_api_key')
 

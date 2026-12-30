@@ -11,7 +11,6 @@ services:
       FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED: "true"
       FINSAFE_GROUNDED_GUIDANCE_ENABLED: "true"
       FINSAFE_ATOMIC_GUIDANCE_ENABLED: "true"
-      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY in your shell or local .env}
     ports:
       - "127.0.0.1:8001:8000"
 
