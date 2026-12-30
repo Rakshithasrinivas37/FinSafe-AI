@@ -1,5 +1,5 @@
 # Local full-pipeline integration environment.
-# AWS ECS will use the same immutable images and supply secrets separately.
+# AWS EC2 deployment uses deployment/aws/compose.yaml with immutable image digests.
 services:
   backend:
     image: finsafe-backend:0.2.0

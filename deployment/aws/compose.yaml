@@ -1,0 +1,33 @@
+# EC2 runtime: use only smoke-tested, digest-pinned registry images.
+services:
+  backend:
+    image: "${FINSAFE_BACKEND_IMAGE:?Backend image digest required}"
+    restart: unless-stopped
+    environment:
+      FINSAFE_CLASSIFICATION_PROMPT_VERSION: v4_multilabel_reference
+      FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED: "true"
+      FINSAFE_GROUNDED_GUIDANCE_ENABLED: "true"
+      FINSAFE_ATOMIC_GUIDANCE_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8001:8000"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    image: "${FINSAFE_FRONTEND_IMAGE:?Frontend image digest required}"
+    restart: unless-stopped
+    environment:
+      FINSAFE_API_URL: http://backend:8000/api/v1/analyse/message
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8502:8501"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
