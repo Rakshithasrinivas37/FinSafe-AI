@@ -25,10 +25,6 @@ def security_client(monkeypatch, mock_detector):
     """Use the real API pipeline with controlled classification."""
 
     monkeypatch.setenv("FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED", "true")
-    monkeypatch.setenv(
-        "GROQ_API_KEY",
-        "synthetic-test-key",
-    )
 
     monkeypatch.setattr(
         main,
@@ -49,7 +45,10 @@ def security_client(monkeypatch, mock_detector):
         mocked_post,
     )
 
-    with TestClient(main.app) as client:
+    with TestClient(
+        main.app,
+        headers={"Authorization": "Bearer synthetic-test-key"},
+    ) as client:
         yield client, mocked_post
 
 

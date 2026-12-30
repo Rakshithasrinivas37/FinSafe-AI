@@ -54,6 +54,8 @@ def analyze_message(
     *,
     detector: PromptInjectionDetector,
     guidance_runtime: GuidanceRuntime | None = None,
+    groq_api_key: str | None = None,
+    use_environment_key: bool = True,
 ) -> MessageAnalysisResponse:
     """Analyze financial safety using local and semantic analysis."""
 
@@ -104,6 +106,13 @@ def analyze_message(
         # provider request or route guidance on an invalid configuration.
         external_enabled = False
 
+    # Legacy direct callers retain their offline evaluation workflow. The HTTP
+    # endpoint always explicitly disables environment credential fallback.
+    provider_credentials = (
+        {"groq_api_key": groq_api_key, "use_environment_key": use_environment_key}
+        if groq_api_key is not None or not use_environment_key
+        else {}
+    )
     classification_run = classify_reference_message(
         message=request.message,
         detector=detector,
@@ -117,6 +126,7 @@ def analyze_message(
         external_processing_consent=(
             request.external_processing_consent
         ),
+        **provider_credentials,
     )
 
     logger.info(

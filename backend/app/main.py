@@ -82,6 +82,23 @@ async def application_info():
         "status": "development",
     }
 
+def request_groq_api_key(http_request: Request) -> str | None:
+    """Read one well-formed bearer credential without exposing it in validation errors."""
+    values = http_request.headers.getlist("authorization")
+    if len(values) != 1:
+        return None
+    scheme, separator, key = values[0].partition(" ")
+    if (
+        scheme.lower() != "bearer"
+        or not separator
+        or not 1 <= len(key) <= 512
+        or not all(33 <= ord(char) <= 126 for char in key)
+        or "," in key
+    ):
+        return None
+    return key
+
+
 @app.post(
     "/api/v1/analyse/message",
     response_model=MessageAnalysisResponse,
@@ -94,14 +111,16 @@ def analyse_user_message(
 
     runtime = getattr(http_request.app.state, "grounded_guidance_runtime", None)
 
-    if runtime is not None and runtime.enabled:
-        return analyze_message(
-            request,
-            detector=detector,
-            guidance_runtime=runtime,
-        )
-
+    # A public request must never inherit a deployment or developer's key.
+    api_key = (
+        request_groq_api_key(http_request)
+        if request.external_processing_consent
+        else None
+    )
     return analyze_message(
         request,
         detector=detector,
+        guidance_runtime=runtime if runtime is not None and runtime.enabled else None,
+        groq_api_key=api_key,
+        use_environment_key=False,
     )
