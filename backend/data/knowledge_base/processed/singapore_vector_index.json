@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "finsafe_sg_seed_v1",
+  "jurisdiction": "Singapore",
+  "source_sha256": "920e6cb81411372135729b305e4b879fe2550af39b1541286be236e30944aae4",
+  "chunk_manifest_sha256": "e02dba7f6c3f800cc0e3145b109f209e9cdd17d6ccc81cf9c3ff20a0302e447b",
+  "embedding_manifest_sha256": "291e4f325b760732efa41b54df196e4f38868c2c2fece8e9bb1f7ce4e9b3fb7e",
+  "collection_name": "finsafe_sg_291e4f325b760732efa4",
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "dimension": 384,
+  "distance": "Cosine",
+  "point_count": 7,
+  "link_only_references": 4,
+  "deployment_approved": false,
+  "backend": "qdrant_local",
+  "qdrant_client_version": "1.14.3"
+}

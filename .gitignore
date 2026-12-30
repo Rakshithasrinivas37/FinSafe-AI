@@ -92,7 +92,6 @@ backend/evaluation/results/real_world/
 *.bak
 
 # Local knowledge base artifacts
-/backend/data/knowledge_base/
 
 # Local evaluation scripts and artifacts
 /backend/evaluation/
