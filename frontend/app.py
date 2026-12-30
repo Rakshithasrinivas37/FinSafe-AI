@@ -1,11 +1,15 @@
 import hashlib
 import json
+import os
 import re
 
 import requests
 import streamlit as st
 
-API_URL = "http://127.0.0.1:8000/api/v1/analyse/message"
+API_URL = os.getenv(
+    "FINSAFE_API_URL",
+    "http://127.0.0.1:8000/api/v1/analyse/message",
+)
 
 REQUEST_TIMEOUT = 150
 

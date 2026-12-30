@@ -1,0 +1,4 @@
+# Only the frontend source and dependency manifest are required.
+**
+!requirements.txt
+!frontend/app.py

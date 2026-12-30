@@ -1,0 +1,32 @@
+# Deny everything except the backend runtime source and requirements.
+**
+!requirements.txt
+!backend/__init__.py
+!backend/app/
+!backend/app/**
+!backend/data/training/prompt_injection/selected_classifier.json
+!backend/data/training/prompt_injection/v3_targeted/experiments/extended_linear/classifier_metadata.json
+!backend/data/training/prompt_injection/v3_targeted/experiments/extended_linear/classifier_head.safetensors
+
+# Reviewed, versioned knowledge base inputs; generated Qdrant storage stays excluded.
+!backend/data/knowledge_base/atomic_action_approval_v1.json
+!backend/data/knowledge_base/raw/singapore_sources.json
+!backend/data/knowledge_base/processed/singapore_documents.json
+!backend/data/knowledge_base/processed/singapore_chunks.json
+!backend/data/knowledge_base/processed/singapore_embeddings.json
+!backend/data/knowledge_base/processed/singapore_vector_index.json
+
+# Defensive exclusions, including nested files within application source.
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.env
+**/.env.*
+**/.git/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.log
+**/*.bak
+**/*.tmp
