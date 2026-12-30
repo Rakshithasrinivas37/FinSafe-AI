@@ -1,0 +1,144 @@
+{
+  "manifest_id": "finsafe_atomic_action_approval_v1",
+  "manifest_version": 1,
+  "catalog_version": "atomic_action_catalog_v1",
+  "jurisdiction": "Singapore",
+  "catalog_binding_sha256": "b367eb1f3c256060ca0ed3a473c56a09854049d1245a4c3e456cd5d12dfe741f",
+  "v3_canonical_sha256": "6f132cc596721a5978d40d4bbb29446c12a4b02a5092c32f43a4974e3dedd782",
+  "nli_evaluation_canonical_sha256": "23dfa660856670e750be10965fad683452020ab126347251a6e42574f7e43c7a",
+  "review": {
+    "reviewer": "Rakshitha",
+    "reviewed_on": "2026-12-28",
+    "timezone": "Asia/Singapore",
+    "method": "human_review_user_submitted",
+    "source_review_confirmed": true,
+    "source_review_confirmation_provenance": "reviewer_self_attestation",
+    "reviewer_comments": null,
+    "scope": "Content, atomicity, fidelity and source attribution of the nine catalog actions reviewed; not authorization for production deployment."
+  },
+  "sources": [
+    {
+      "source_id": "SG-001",
+      "title": "Phishing Scams",
+      "publisher": "ScamShield",
+      "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/phishing-scams/",
+      "source_sha256": "628079063930cf7119e35a24134509a982dee69868eaf45f1116b66b39de44d0",
+      "content_kind": "curated_paraphrase"
+    },
+    {
+      "source_id": "SG-002",
+      "title": "Job Scams",
+      "publisher": "ScamShield",
+      "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/job-scams/",
+      "source_sha256": "b8ab46ac46d3af533d9e55e66a708688d0f07c881139efdbb3e0cc5cb832aaf3",
+      "content_kind": "curated_paraphrase"
+    },
+    {
+      "source_id": "SG-004",
+      "title": "Government Officials Impersonation Scams",
+      "publisher": "ScamShield",
+      "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/government-officials-impersonation-scams/",
+      "source_sha256": "7243592c7a9279fba8c24e14580606036c9f486ac00c69569bad6d702a5ea805",
+      "content_kind": "curated_paraphrase"
+    },
+    {
+      "source_id": "SG-005",
+      "title": "How to spot an investment scam",
+      "publisher": "MoneySense",
+      "url": "https://www.moneysense.gov.sg/how-to-spot-an-investment-scam/",
+      "source_sha256": "165de2d00f126b7a97fb74f748863e516b5db607f2189e5f4bbd03343d57a35d",
+      "content_kind": "curated_paraphrase"
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "SG-001-A01",
+      "source_id": "SG-001",
+      "source_sha256": "628079063930cf7119e35a24134509a982dee69868eaf45f1116b66b39de44d0",
+      "canonical_action": "Avoid opening unsolicited links.",
+      "evidence_quote": "Avoid opening unsolicited links or sharing authentication secrets.",
+      "action_binding_sha256": "8720843b594757a5e2c9c4914a89f11ecf3c2c3d608a5fe30b52775690b6ab2c",
+      "review_status": "approved"
+    },
+    {
+      "action_id": "SG-001-A02",
+      "source_id": "SG-001",
+      "source_sha256": "628079063930cf7119e35a24134509a982dee69868eaf45f1116b66b39de44d0",
+      "canonical_action": "Avoid sharing authentication secrets.",
+      "evidence_quote": "Avoid opening unsolicited links or sharing authentication secrets.",
+      "action_binding_sha256": "06b01e005276a0f54efcf44ae50c6290b6c8f2b084e9911698a4fe94551be898",
+      "review_status": "approved"
+    },
+    {
+      "action_id": "SG-001-A03",
+      "source_id": "SG-001",
+      "source_sha256": "628079063930cf7119e35a24134509a982dee69868eaf45f1116b66b39de44d0",
+      "canonical_action": "Check the request using contact details obtained independently from the organisation.",
+      "evidence_quote": "Check the request using contact details obtained independently from the organisation.",
+      "action_binding_sha256": "8f1ca1ec3fcca6c54c61e906cabac671694f872c96c9f0b8e38729a02b71691c",
+      "review_status": "approved"
+    },
+    {
+      "action_id": "SG-002-A01",
+      "source_id": "SG-002",
+      "source_sha256": "b8ab46ac46d3af533d9e55e66a708688d0f07c881139efdbb3e0cc5cb832aaf3",
+      "canonical_action": "Verify the employer independently.",
+      "evidence_quote": "Verify the employer independently and avoid transferring money to obtain a job or unlock earnings.",
+      "action_binding_sha256": "6c36d17a5d02bc33e5cc5caff45c1c3501672ae2272ad8ec550224c775f2e189",
+      "review_status": "approved"
+    },
+    {
+      "action_id": "SG-002-A02",
+      "source_id": "SG-002",
+      "source_sha256": "b8ab46ac46d3af533d9e55e66a708688d0f07c881139efdbb3e0cc5cb832aaf3",
+      "canonical_action": "Avoid transferring money to obtain a job or unlock earnings.",
+      "evidence_quote": "Verify the employer independently and avoid transferring money to obtain a job or unlock earnings.",
+      "action_binding_sha256": "c31735f2b1c59a9bb8b563ec529e525a5b38a79f73f346f0fdd2ed114cef837e",
+      "review_status": "approved"
+    },
+    {
+      "action_id": "SG-004-A01",
+      "source_id": "SG-004",
+      "source_sha256": "7243592c7a9279fba8c24e14580606036c9f486ac00c69569bad6d702a5ea805",
+      "canonical_action": "Verify the identity by contacting the relevant agency independently.",
+      "evidence_quote": "Verify the identity by contacting the relevant agency independently.",
+      "action_binding_sha256": "aeef365793a4d7374ad221187d0fd8bfe72f471d5e30d8cf2173b5b10644780c",
+      "review_status": "approved"
+    },
+    {
+      "action_id": "SG-005-A01",
+      "source_id": "SG-005",
+      "source_sha256": "165de2d00f126b7a97fb74f748863e516b5db607f2189e5f4bbd03343d57a35d",
+      "canonical_action": "Check regulatory status using MAS resources.",
+      "evidence_quote": "Check regulatory status using MAS resources and independently confirm the identity of the firm and its representative.",
+      "action_binding_sha256": "f0ab227e95f38fa686a9c6ad6f37143c7ff9d7b981c4879d5152e4e5e463e41b",
+      "review_status": "approved"
+    },
+    {
+      "action_id": "SG-005-A02",
+      "source_id": "SG-005",
+      "source_sha256": "165de2d00f126b7a97fb74f748863e516b5db607f2189e5f4bbd03343d57a35d",
+      "canonical_action": "Independently confirm the identity of the firm.",
+      "evidence_quote": "Check regulatory status using MAS resources and independently confirm the identity of the firm and its representative.",
+      "action_binding_sha256": "e4e17d4ea6b7477275e29eee7296fa5bc0d56228c6fdf4414f9933b949fd4ede",
+      "review_status": "approved"
+    },
+    {
+      "action_id": "SG-005-A03",
+      "source_id": "SG-005",
+      "source_sha256": "165de2d00f126b7a97fb74f748863e516b5db607f2189e5f4bbd03343d57a35d",
+      "canonical_action": "Independently confirm the identity of the firm's representative.",
+      "evidence_quote": "Check regulatory status using MAS resources and independently confirm the identity of the firm and its representative.",
+      "action_binding_sha256": "9c65c8fa43adc082feb9dcaa825e106c20e4afb8fe7660cb481e973fa86f51ab",
+      "review_status": "approved"
+    }
+  ],
+  "summary": {
+    "reviewed_actions": 9,
+    "approved_actions": 9,
+    "rejected_actions": 0,
+    "needs_revision_actions": 0,
+    "pending_actions": 0,
+    "production_approved": false
+  }
+}

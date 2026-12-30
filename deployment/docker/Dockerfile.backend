@@ -1,0 +1,121 @@
+# syntax=docker/dockerfile:1
+# Backend with verified offline injection and retrieval models.
+FROM python:3.11-slim-bookworm
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    HF_HOME=/home/finsafe/.cache/huggingface \
+    HF_HUB_DISABLE_TELEMETRY=1 \
+    TOKENIZERS_PARALLELISM=false
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 finsafe \
+    && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin finsafe
+
+COPY requirements.txt ./
+
+# Install the CPU wheel first, matching the existing CI configuration.
+RUN python -m pip install --no-cache-dir torch==2.2.2 \
+      --index-url https://download.pytorch.org/whl/cpu \
+    && python -m pip install --no-cache-dir -r requirements.txt \
+    && python -m pip install --no-cache-dir \
+      https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl \
+      https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl \
+    && python -m pip check
+
+# Cache the exact selected encoder during build, as the runtime cannot download it.
+USER 10001:10001
+ENV HOME=/home/finsafe
+RUN python - <<'PY'
+from transformers import AutoTokenizer, T5EncoderModel
+model_name = "google/flan-t5-small"
+revision = "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab"
+AutoTokenizer.from_pretrained(
+    model_name, revision=revision, trust_remote_code=False,
+)
+T5EncoderModel.from_pretrained(
+    model_name, revision=revision, use_safetensors=True, trust_remote_code=False,
+)
+PY
+
+# Download the pinned retrieval encoder separately to preserve the FLAN-T5 cache layer.
+# All files are verified against the committed embedding metadata below.
+RUN python - <<'PY'
+from huggingface_hub import snapshot_download
+snapshot_download(
+    repo_id="sentence-transformers/all-MiniLM-L6-v2",
+    revision="c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+    allow_patterns=[
+        "config.json", "model.safetensors", "sentence_bert_config.json",
+        "special_tokens_map.json", "tokenizer.json", "tokenizer_config.json",
+        "vocab.txt",
+    ],
+    token=False,
+)
+PY
+
+ENV HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1 \
+    FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED=false \
+    FINSAFE_GROUNDED_GUIDANCE_ENABLED=false \
+    FINSAFE_ATOMIC_GUIDANCE_ENABLED=false
+
+# Include only application source, selected classifier and reviewed knowledge base.
+COPY backend/ ./backend/
+
+# Prove the selected manifest, checksums, weights and cached encoder initialize.
+RUN python - <<'PY'
+from backend.app.services.prompt_injection_service import PromptInjectionDetector
+detector = PromptInjectionDetector()
+if not detector.is_ready:
+    raise SystemExit("Selected injection detector failed to initialize")
+print("Selected prompt injection detector ready")
+PY
+
+# Create only the local Qdrant storage directory as writable for the runtime user.
+# Source files and committed approval metadata remain root-owned.
+USER root
+
+RUN chown -R root:10001 /app/backend/data/knowledge_base \
+    && find /app/backend/data/knowledge_base \
+        -type d -exec chmod 0750 {} + \
+    && find /app/backend/data/knowledge_base \
+        -type f -exec chmod 0640 {} + \
+    && install -d -m 0750 -o 10001 -g 10001 \
+        /app/backend/data/knowledge_base/index
+
+USER 10001:10001
+
+# Build the database from reviewed inputs rather than copying host SQLite files.
+RUN python -m backend.app.services.retrieval.vector_store \
+      --output /tmp/finsafe-index-report.json \
+    && python - <<'PY'
+import json
+from pathlib import Path
+from backend.app.services.retrieval.atomic_approval_service import load_approval_manifest
+from backend.app.services.retrieval.retrieval_service import open_local_retriever
+
+root = Path("/app/backend/data/knowledge_base")
+committed = json.loads((root / "processed/singapore_vector_index.json").read_text())
+rebuilt = json.loads(Path("/tmp/finsafe-index-report.json").read_text())
+if committed != rebuilt:
+    raise SystemExit("Rebuilt Qdrant index report differs from committed metadata")
+load_approval_manifest()
+# Opening the retriever verifies model file hashes, vector database contents,
+# collection identity and the committed embedding metadata.
+with open_local_retriever():
+    print("Reviewed approval manifest and offline retrieval runtime verified")
+Path("/tmp/finsafe-index-report.json").unlink()
+PY
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
+    CMD ["python", "-c", "import json, os, urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)); c=d['components']; assert d['status']=='healthy' and c['prompt_injection_detector']=='ready' and (os.getenv('FINSAFE_GROUNDED_GUIDANCE_ENABLED','false').strip().lower()!='true' or c['grounded_guidance']=='ready')"]
+
+CMD ["python", "-m", "uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

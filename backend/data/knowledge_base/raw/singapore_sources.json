@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "finsafe_sg_seed_v1",
+  "jurisdiction": "Singapore",
+  "reviewed_on": "2026-12-25",
+  "review_method": "Curated from official web search excerpts and selected page views; not a full-text crawl or automated link availability audit.",
+  "content_policy": {
+    "summary": "Original short factual paraphrases for a pilot knowledge base; not official quotations.",
+    "link_only": "Resource descriptions for navigation; do not ingest dynamic lists or treat them as substantive retrieved evidence.",
+    "refresh_policy": "Recheck before deployment and periodically thereafter; refer users to live official pages for current contacts and regulatory status.",
+    "usage_limit": "Full-page reproduction, automated bulk ingestion and republication rights have not been assessed."
+  },
+  "sources": [
+    {
+      "source_id": "SG-001",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "ScamShield",
+      "title": "Phishing Scams",
+      "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/phishing-scams/",
+      "topics": [
+        "phishing",
+        "bank_impersonation",
+        "credential_request",
+        "suspicious_link"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "summary",
+      "summary": "Unexpected messages and calls may impersonate trusted organisations to obtain account access or card information. Avoid opening unsolicited links or sharing authentication secrets. Check the request using contact details obtained independently from the organisation."
+    },
+    {
+      "source_id": "SG-002",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "ScamShield",
+      "title": "Job Scams",
+      "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/job-scams/",
+      "topics": [
+        "job_scam",
+        "task_scam",
+        "advance_fee"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "summary",
+      "summary": "A remote job offering commissions for easy tasks may be fraudulent, particularly when applicants must deposit money first or use their own funds to complete assignments. Verify the employer independently and avoid transferring money to obtain a job or unlock earnings."
+    },
+    {
+      "source_id": "SG-003",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "ScamShield",
+      "title": "E-Commerce Scams",
+      "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/e-commerce-scams/",
+      "topics": [
+        "ecommerce_scam",
+        "refund_scam",
+        "delivery_fee",
+        "payment_request"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "summary",
+      "summary": "Suspicious marketplace transactions may involve unusual discounts, requests to pay outside the marketplace or unexpected extra charges. Keep payments within the platform's protected process where available. Sellers should confirm funds in their actual account instead of relying on a payment screenshot."
+    },
+    {
+      "source_id": "SG-004",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "ScamShield",
+      "title": "Government Officials Impersonation Scams",
+      "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/government-officials-impersonation-scams/",
+      "topics": [
+        "government_impersonation",
+        "authority_threat",
+        "credential_request",
+        "payment_request"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "summary",
+      "summary": "Knowledge of a person's private details is not proof that a caller represents the government. Requests for transfers or banking information from someone claiming to be a police officer by phone or text are warning signs. Verify the identity by contacting the relevant agency independently."
+    },
+    {
+      "source_id": "SG-005",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "MoneySense",
+      "title": "How to spot an investment scam",
+      "url": "https://www.moneysense.gov.sg/how-to-spot-an-investment-scam/",
+      "topics": [
+        "investment_scam",
+        "guaranteed_returns",
+        "financial_impersonation",
+        "urgency"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "summary",
+      "summary": "Unsolicited investment pitches promising unusually high returns with minimal risk or pushing for a rapid commitment deserve scrutiny. Check regulatory status using MAS resources and independently confirm the identity of the firm and its representative. A familiar company name alone does not establish authenticity."
+    },
+    {
+      "source_id": "SG-006",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "ScamShield",
+      "title": "Verify with official sources",
+      "url": "https://www.scamshield.gov.sg/i-want-protection-from-scams/more-ways-to-protect-yourself/verify-with-official-sources/",
+      "topics": [
+        "independent_verification",
+        "general_scam",
+        "rental_deposit",
+        "job_scam",
+        "investment_scam"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "summary",
+      "summary": "Confirm doubtful requests through contact channels obtained independently from the relevant organisation. For a rental offer, see the property in person before sending a deposit. For job or investment offers, check the purported employer or financial provider through trusted official resources."
+    },
+    {
+      "source_id": "SG-007",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "ScamShield",
+      "title": "I've been scammed",
+      "url": "https://www.scamshield.gov.sg/i-have-been-scammed/",
+      "topics": [
+        "scam_recovery",
+        "financial_loss",
+        "account_compromise",
+        "reporting"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "summary",
+      "summary": "When money or account access may have been compromised, contact the bank promptly to limit further loss. Lodge a police report, take steps to secure affected accounts and notify the relevant platform. Consult the official page for the applicable recovery and reporting instructions."
+    },
+    {
+      "source_id": "SG-008",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "ScamShield",
+      "title": "Check for scams",
+      "url": "https://www.scamshield.gov.sg/check-for-scams/",
+      "topics": [
+        "general_scam",
+        "scam_check",
+        "helpline"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "link_only",
+      "summary": "Official scam-checking app and helpline information. Use the linked page for current contact details."
+    },
+    {
+      "source_id": "SG-009",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "ScamShield",
+      "title": "Bank's Anti-Scam Hotline",
+      "url": "https://www.scamshield.gov.sg/bank-s-anti-scam-hotline/",
+      "topics": [
+        "financial_loss",
+        "account_compromise",
+        "bank_contacts",
+        "scam_recovery"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "link_only",
+      "summary": "Official directory of bank fraud contact channels. Consult the live page or your bank's official website for current details."
+    },
+    {
+      "source_id": "SG-010",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "Financial Institutions Directory",
+      "url": "https://eservices.mas.gov.sg/fid",
+      "topics": [
+        "investment_scam",
+        "financial_provider_verification",
+        "financial_impersonation"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "link_only",
+      "summary": "Live directory of regulated financial institutions and licence information. A listing does not establish that a particular message or sender is authentic."
+    },
+    {
+      "source_id": "SG-011",
+      "jurisdiction": "Singapore",
+      "language": "en",
+      "publisher": "Monetary Authority of Singapore",
+      "title": "Investor Alert List",
+      "url": "https://www.mas.gov.sg/investor-alert-list",
+      "topics": [
+        "investment_scam",
+        "financial_provider_verification",
+        "financial_impersonation"
+      ],
+      "reviewed_on": "2026-12-25",
+      "content_mode": "link_only",
+      "summary": "Live, non-exhaustive alert resource. Absence from the list does not establish legitimacy; MAS states that certain impersonator names and identifiers are no longer published there."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Local full-pipeline integration environment.
+# AWS ECS will use the same immutable images and supply secrets separately.
+services:
+  backend:
+    image: finsafe-backend:0.2.0
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.backend
+    environment:
+      FINSAFE_CLASSIFICATION_PROMPT_VERSION: v4_multilabel_reference
+      FINSAFE_SEMANTIC_CLASSIFICATION_ENABLED: "true"
+      FINSAFE_GROUNDED_GUIDANCE_ENABLED: "true"
+      FINSAFE_ATOMIC_GUIDANCE_ENABLED: "true"
+      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY in your shell or local .env}
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  frontend:
+    image: finsafe-frontend:0.2.0
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.frontend
+    environment:
+      FINSAFE_API_URL: http://backend:8000/api/v1/analyse/message
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8502:8501"
