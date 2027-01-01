@@ -3,6 +3,7 @@
 import base64
 import json
 import os
+import shlex
 import subprocess
 import unittest
 from unittest.mock import patch
@@ -12,8 +13,9 @@ from deployment.aws import send_deployment as deploy
 REGION = "ap-southeast-1"
 INSTANCE = "i-0123456789abcdef0"
 SHA = "a" * 40
-BACKEND = "ghcr.io/rakshithasrinivas37/finsafe-backend@sha256:" + "b" * 64
-FRONTEND = "ghcr.io/rakshithasrinivas37/finsafe-frontend@sha256:" + "c" * 64
+REGISTRY = "668867049482.dkr.ecr.ap-southeast-1.amazonaws.com"
+BACKEND = f"{REGISTRY}/finsafe-backend@sha256:" + "b" * 64
+FRONTEND = f"{REGISTRY}/finsafe-frontend@sha256:" + "c" * 64
 
 
 def response(data=None, *, error=""):
@@ -48,17 +50,39 @@ class TestAwsDeployment(unittest.TestCase):
              deploy.ROOT.parent / "container_smoke.py"], start=4,
         ):
             self.assertEqual(base64.b64decode(commands[index].split()[2]), path.read_bytes())
-        self.assertIn(BACKEND, commands[-1])
-        self.assertIn(FRONTEND, commands[-1])
+        self.assertEqual(
+            shlex.split(commands[-1]),
+            ["bash", "$bundle/deploy.sh", "$bundle", SHA + "-123-1",
+             REGION, "668867049482", BACKEND, FRONTEND],
+        )
 
     def test_rejects_mutable_tag_before_aws_call(self):
         with (
-            patch.dict(os.environ, {"FINSAFE_BACKEND_IMAGE": "ghcr.io/example/finsafe-backend:latest"}),
+            patch.dict(os.environ, {"FINSAFE_BACKEND_IMAGE": f"{REGISTRY}/finsafe-backend:latest"}),
             patch.object(deploy, "aws") as aws,
             self.assertRaisesRegex(SystemExit, "FINSAFE_BACKEND_IMAGE"),
         ):
             deploy.main()
         aws.assert_not_called()
+
+    def test_rejects_unapproved_image_references_before_aws_call(self):
+        for name, value in [
+            ("FINSAFE_BACKEND_IMAGE", BACKEND.replace("668867049482", "111111111111")),
+            ("FINSAFE_BACKEND_IMAGE", BACKEND.replace(REGION, "us-east-1")),
+            ("FINSAFE_BACKEND_IMAGE", BACKEND.replace(REGISTRY, "ghcr.io/example")),
+            ("FINSAFE_BACKEND_IMAGE", FRONTEND),
+            ("FINSAFE_FRONTEND_IMAGE", BACKEND),
+            ("FINSAFE_FRONTEND_IMAGE", FRONTEND[:-1]),
+            ("FINSAFE_FRONTEND_IMAGE", f"{REGISTRY}/finsafe-frontend:latest"),
+        ]:
+            with (
+                self.subTest(name=name, value=value),
+                patch.dict(os.environ, {name: value}),
+                patch.object(deploy, "aws") as aws,
+                self.assertRaisesRegex(SystemExit, name),
+            ):
+                deploy.main()
+            aws.assert_not_called()
 
     def test_waits_for_eventual_consistency_and_completion(self):
         replies = [

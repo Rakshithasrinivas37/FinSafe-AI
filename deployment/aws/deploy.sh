@@ -6,14 +6,15 @@ umask 077
 bundle="$1"
 release_id="$2"
 region="$3"
-owner="$4"
+account="$4"
 backend="$5"
 frontend="$6"
 [[ "$release_id" =~ ^[0-9a-f]{40}-[0-9]+-[0-9]+$ ]]
-[[ "$region" == ap-southeast-1 && "$owner" == Rakshithasrinivas37 ]]
-[[ "$backend" =~ ^ghcr\.io/rakshithasrinivas37/finsafe-backend@sha256:[0-9a-f]{64}$ ]]
-[[ "$frontend" =~ ^ghcr\.io/rakshithasrinivas37/finsafe-frontend@sha256:[0-9a-f]{64}$ ]]
+[[ "$region" == ap-southeast-1 && "$account" == 668867049482 ]]
+[[ "$backend" =~ ^668867049482\.dkr\.ecr\.ap-southeast-1\.amazonaws\.com/finsafe-backend@sha256:[0-9a-f]{64}$ ]]
+[[ "$frontend" =~ ^668867049482\.dkr\.ecr\.ap-southeast-1\.amazonaws\.com/finsafe-frontend@sha256:[0-9a-f]{64}$ ]]
 [[ "$(uname -m)" == x86_64 ]]
+registry="$account.dkr.ecr.$region.amazonaws.com"
 
 root=/opt/finsafe
 install -d -m 0700 "$root" "$root/releases"
@@ -99,9 +100,8 @@ trap cleanup EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
 
-aws ssm get-parameter --region "$region" --name /finsafe/ghcr/token \
-    --with-decryption --query Parameter.Value --output text --no-cli-pager |
-    docker login ghcr.io --username "$owner" --password-stdin
+aws ecr get-login-password --region "$region" --no-cli-pager |
+    docker login "$registry" --username AWS --password-stdin
 compose "$release" config --quiet
 compose "$release" pull
 # Do not touch the running release until the new images are downloaded.
