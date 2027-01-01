@@ -1,4 +1,4 @@
-name: FinSafe AI - ECR Delivery
+name: FinSafe AI - ECR and EC2 Delivery
 
 on:
   workflow_call:
@@ -136,3 +136,47 @@ jobs:
           trap - EXIT
 
         done
+
+  deploy:
+    if: vars.AWS_DEPLOY_ENABLED == 'true'
+    name: Deploy to EC2 using Systems Manager
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      group: finsafe-ec2-deployment
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+    - name: Checkout tested revision
+      uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+
+    - name: Reject superseded builds
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+        if [[ "$current" != "$GITHUB_SHA" ]]; then
+          echo "::error::This revision is no longer the main branch head. Deploy the current revision instead."
+          exit 1
+        fi
+
+    - name: Authenticate to AWS using OIDC
+      uses: aws-actions/configure-aws-credentials@v5
+      with:
+        role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        aws-region: ${{ vars.AWS_REGION }}
+        role-session-name: finsafe-${{ github.run_id }}
+        allowed-account-ids: '668867049482'
+
+    - name: Deploy and wait for verification
+      env:
+        EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+        FINSAFE_BACKEND_IMAGE: ${{ needs.publish.outputs.backend }}
+        FINSAFE_FRONTEND_IMAGE: ${{ needs.publish.outputs.frontend }}
+      run: python3 deployment/aws/send_deployment.py

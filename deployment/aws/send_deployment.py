@@ -10,7 +10,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OWNER = "Rakshithasrinivas37"
+ACCOUNT_ID = "668867049482"
+REGISTRY = f"{ACCOUNT_ID}.dkr.ecr.ap-southeast-1.amazonaws.com"
 
 
 def checked_env(name, pattern):
@@ -40,7 +41,7 @@ def payload(region, instance, release_id, backend, frontend):
     for file in (ROOT / "deploy.sh", ROOT / "compose.yaml", ROOT.parent / "container_smoke.py"):
         encoded = base64.b64encode(file.read_bytes()).decode("ascii")
         commands.append(f'printf %s {shlex.quote(encoded)} | base64 -d > "$bundle/{file.name}"')
-    arguments = shlex.join([release_id, region, OWNER, backend, frontend])
+    arguments = shlex.join([release_id, region, ACCOUNT_ID, backend, frontend])
     commands.append(f'bash "$bundle/deploy.sh" "$bundle" {arguments}')
     return {
         "DocumentName": "AWS-RunShellScript",
@@ -59,11 +60,11 @@ def main():
     attempt = checked_env("GITHUB_RUN_ATTEMPT", r"[0-9]+")
     backend = checked_env(
         "FINSAFE_BACKEND_IMAGE",
-        r"ghcr\.io/rakshithasrinivas37/finsafe-backend@sha256:[0-9a-f]{64}",
+        rf"{re.escape(REGISTRY)}/finsafe-backend@sha256:[0-9a-f]{{64}}",
     )
     frontend = checked_env(
         "FINSAFE_FRONTEND_IMAGE",
-        r"ghcr\.io/rakshithasrinivas37/finsafe-frontend@sha256:[0-9a-f]{64}",
+        rf"{re.escape(REGISTRY)}/finsafe-frontend@sha256:[0-9a-f]{{64}}",
     )
     data = payload(region, instance, f"{sha}-{run_id}-{attempt}", backend, frontend)
     response = aws("send-command", "--region", region, "--cli-input-json", json.dumps(data))
