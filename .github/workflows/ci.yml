@@ -111,11 +111,10 @@ jobs:
         python -m pytest backend/tests/ -v
 
   cd:
-    name: Build, Publish and Deploy
+    name: Build and Publish to ECR
     needs: ci
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     permissions:
       contents: read
-      packages: write
       id-token: write
     uses: ./.github/workflows/cd.yml
