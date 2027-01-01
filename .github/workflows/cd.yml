@@ -1,4 +1,4 @@
-name: FinSafe AI - EC2 Delivery
+name: FinSafe AI - ECR Delivery
 
 on:
   workflow_call:
@@ -12,9 +12,11 @@ jobs:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 45
+
     permissions:
       contents: read
-      packages: write
+      id-token: write
+
     outputs:
       backend: ${{ steps.publish.outputs.backend }}
       frontend: ${{ steps.publish.outputs.frontend }}
@@ -31,77 +33,106 @@ jobs:
     - name: Start and smoke-test the full pipeline
       run: |
         docker compose -f deployment/docker/compose.yaml up -d --no-build --wait --wait-timeout 240
+
         python3 deployment/container_smoke.py
-        curl --fail --silent --show-error http://127.0.0.1:8502/_stcore/health
+
+        curl --fail --silent --show-error \
+          http://127.0.0.1:8502/_stcore/health
 
     - name: Stop integration containers
       if: always()
       run: docker compose -f deployment/docker/compose.yaml down
 
-    - name: Publish exactly the tested images
-      id: publish
-      env:
-        GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        set -euo pipefail
-        export DOCKER_CONFIG="$(mktemp -d)"
-        trap 'rm -rf "$DOCKER_CONFIG"' EXIT
-        printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-        unset GHCR_TOKEN
-        owner="${GITHUB_REPOSITORY_OWNER,,}"
-        for service in backend frontend; do
-          repo="ghcr.io/$owner/finsafe-$service"
-          tag="$repo:$GITHUB_SHA"
-          docker tag "finsafe-$service:0.2.0" "$tag"
-          push_log="$(mktemp)"
-          docker push --platform linux/amd64 "$tag" | tee "$push_log"
-          published_digest="$(awk '$2 == "digest:" {print $3}' "$push_log" | tail -n 1)"
-          rm -f "$push_log"
-          digest="$repo@$published_digest"
-          [[ "$digest" =~ ^ghcr\.io/[a-z0-9-]+/finsafe-(backend|frontend)@sha256:[0-9a-f]{64}$ ]]
-          printf '%s=%s\n' "$service" "$digest" >> "$GITHUB_OUTPUT"
-        done
-
-  deploy:
-    if: vars.AWS_DEPLOY_ENABLED == 'true'
-    name: Deploy to EC2 using Systems Manager
-    needs: publish
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    concurrency:
-      group: finsafe-ec2-deployment
-      cancel-in-progress: false
-    permissions:
-      contents: read
-      id-token: write
-
-    steps:
-    - name: Checkout tested revision
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: Reject superseded builds
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
-        if [[ "$current" != "$GITHUB_SHA" ]]; then
-          echo "::error::This revision is no longer the main branch head. Deploy the current revision instead."
-          exit 1
-        fi
-
     - name: Authenticate to AWS using OIDC
       uses: aws-actions/configure-aws-credentials@v5
       with:
-        role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        role-to-assume: ${{ vars.AWS_ECR_PUBLISH_ROLE_ARN }}
         aws-region: ${{ vars.AWS_REGION }}
-        role-session-name: finsafe-${{ github.run_id }}
+        role-session-name: finsafe-ecr-${{ github.run_id }}
         allowed-account-ids: '668867049482'
 
-    - name: Deploy and wait for verification
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v2
+      with:
+        mask-password: 'true'
+
+    - name: Publish exactly the tested images
+      id: publish
       env:
-        EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
-        FINSAFE_BACKEND_IMAGE: ${{ needs.publish.outputs.backend }}
-        FINSAFE_FRONTEND_IMAGE: ${{ needs.publish.outputs.frontend }}
-      run: python3 deployment/aws/send_deployment.py
+        ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        AWS_REGION: ${{ vars.AWS_REGION }}
+        AWS_PAGER: ''
+      run: |
+        set -euo pipefail
+
+        expected_registry="668867049482.dkr.ecr.${AWS_REGION}.amazonaws.com"
+
+        if [[ "$ECR_REGISTRY" != "$expected_registry" ]]; then
+          echo "::error::Unexpected ECR registry."
+          exit 1
+        fi
+
+        image_tag="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+        for service in backend frontend; do
+
+          repository="finsafe-$service"
+          repo="$ECR_REGISTRY/$repository"
+          image="$repo:$image_tag"
+
+          echo "Publishing $repository"
+
+          docker tag "finsafe-$service:0.2.0" "$image"
+
+          push_log="$(mktemp)"
+          trap 'rm -f "$push_log"' EXIT
+
+          docker push --platform linux/amd64 "$image" |
+            tee "$push_log"
+
+          published_digest="$(awk '$2 == "digest:" {print $3}' "$push_log" | tail -n 1)"
+
+          if [[ ! "$published_digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::Invalid published image digest."
+            exit 1
+          fi
+
+          registry_digest=""
+
+          for attempt in 1 2 3 4 5; do
+
+            if registry_digest="$(aws ecr describe-images \
+                --region "$AWS_REGION" \
+                --repository-name "$repository" \
+                --image-ids imageTag="$image_tag" \
+                --query 'imageDetails[0].imageDigest' \
+                --output text)"; then
+
+              if [[ "$registry_digest" == "$published_digest" ]]; then
+                break
+              fi
+
+            fi
+
+            sleep 3
+
+          done
+
+          if [[ "$registry_digest" != "$published_digest" ]]; then
+            echo "::error::Published digest verification failed."
+            exit 1
+          fi
+
+          digest="$repo@$registry_digest"
+
+          printf '%s=%s\n' "$service" "$digest" >> "$GITHUB_OUTPUT"
+
+          printf '%s: `%s`\n' "$service" "$digest" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "Successfully published and verified $repository"
+
+          rm -f "$push_log"
+          trap - EXIT
+
+        done
